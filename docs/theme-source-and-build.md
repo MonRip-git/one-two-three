@@ -1,6 +1,6 @@
-# Hai cách khai báo theme màu
+# Cấu trúc nguồn và quy trình build theme
 
-Tài liệu này so sánh cách MonRip từng khai báo theme trực tiếp bằng JSON hoàn chỉnh với quy trình source → build → JSON đầu ra đang dùng trong dự án.
+Tài liệu này mô tả cách định nghĩa theme MonRip, cách dùng chung quy tắc màu cú pháp và quy trình tạo JSON để VS Code sử dụng.
 
 ## 1. Khai báo trực tiếp bằng JSON hoàn chỉnh
 
@@ -27,44 +27,49 @@ flowchart LR
 
 File JSON hoàn chỉnh không phải là sai hoặc chưa build. Đây chính là định dạng đầu ra mà VS Code tiêu thụ.
 
-## 2. Định nghĩa nguồn rồi build thành JSON
+## 2. Bảng màu và bộ dựng dùng chung
 
-Trong quy trình hiện tại, các định nghĩa MonRip được lưu dưới dạng JavaScript trong `src/monrip/`. Mỗi file xuất ra một object chứa dữ liệu của một theme. `src/index.js` nhập các object này và tuần tự hóa chúng thành JSON trong `themes/`.
+Mỗi theme có một bảng màu riêng trong `src/monrip/colors/`. Phần `workbench` ánh xạ trực tiếp ID màu giao diện của VS Code đến màu cụ thể; phần `syntax` định nghĩa các vai trò như `blue`, `green` và `muted`.
+
+Các quy tắc TextMate và semantic token dùng chung nằm trong `src/monrip/token-colors.js`. Chúng tham chiếu vai trò màu bằng cú pháp `$syntax.<vai-trò>`. `src/monrip/theme.js` thay các tham chiếu này bằng màu của palette đã chọn và tạo object theme. Ba file `ivory.js`, `obsidian.js`, `vibrant.js` chỉ chọn tên, loại sáng/tối và palette tương ứng. Sau đó `src/index.js` ghi object thành JSON trong `themes/`.
 
 ```mermaid
 flowchart LR
-    A["src/monrip/ivory.js"] --> D["src/index.js<br/>tạo JSON"]
-    B["src/monrip/obsidian.js"] --> D
-    C["src/monrip/vibrant.js"] --> D
-    D --> E["themes/*.json<br/>file đầu ra"]
-    E --> F["VS Code đọc theme"]
+    A["src/monrip/colors/ivory.js"] --> D["src/monrip/theme.js<br/>dựng theme"]
+    B["src/monrip/colors/obsidian.js"] --> D
+    C["src/monrip/colors/vibrant.js"] --> D
+    E["src/monrip/token-colors.js<br/>quy tắc cú pháp dùng chung"] --> D
+    F["src/monrip/ivory.js<br/>obsidian.js / vibrant.js"] --> D
+    D --> G["src/index.js<br/>tạo JSON"]
+    G --> H["themes/*.json<br/>file đầu ra"]
+    H --> I["VS Code đọc theme"]
 ```
 
 Các theme GitHub vốn có cũng được tạo từ mã nguồn trong `src/` bằng các hàm tạo theme. Các file trong `themes/` là đầu ra của build và bị Git bỏ qua; không sửa chúng như nguồn chính vì lần build sau sẽ tạo lại.
 
+Nếu một quy tắc trong `token-colors.js` tham chiếu đến vai trò chưa được định nghĩa trong palette, bộ dựng báo lỗi thay vì âm thầm xuất màu thiếu. Còn các khóa `workbench` là ID màu VS Code được khai báo trực tiếp; cấu trúc này không tự quyết định khóa nào nên có hoặc nên bỏ.
+
 ### Ưu và nhược điểm
 
-- **Ưu:** có bước tạo đầu ra rõ ràng; có thể áp dụng logic hoặc dữ liệu dùng chung; thuận tiện để duy trì nhiều biến thể trong cùng một dự án.
+- **Ưu:** có bước tạo đầu ra rõ ràng; quy tắc cú pháp được định nghĩa một lần; mỗi theme có palette riêng nhưng chia sẻ cùng cấu trúc sinh theme.
 - **Nhược:** phải cài dependencies và chạy build; nếu build không chạy hoặc manifest trỏ sai file đầu ra thì VS Code không tải được theme.
-
-Trong trạng thái hiện tại, các file `src/monrip/*.js` vẫn chứa đầy đủ từng giá trị màu. Chuyển sang JavaScript giúp chúng tham gia quy trình build giống phần còn lại của repo, nhưng chưa tự động rút gọn số màu hay hợp nhất màu dùng chung.
 
 ## So sánh nhanh
 
 | Tiêu chí | JSON hoàn chỉnh | Source rồi build |
 |---|---|---|
-| Nơi chỉnh sửa chính | File JSON theme | `src/monrip/*.js` |
+| Nơi chỉnh sửa chính | File JSON theme | Palette trong `src/monrip/colors/` và quy tắc trong `src/monrip/token-colors.js` |
 | VS Code sử dụng | JSON theme | JSON theme được sinh ra |
 | Cần chạy build | Không, nếu JSON đã được đăng ký và có sẵn | Có, sau khi sửa nguồn |
 | Độ dài file | Có thể dài do toàn bộ dữ liệu và chú thích | Nguồn có thể gọn hơn, tùy cách tổ chức |
-| Phù hợp khi | Muốn sửa theme trực tiếp, độc lập | Muốn tích hợp vào build hoặc sinh biến thể bằng logic |
+| Phù hợp khi | Muốn sửa theme trực tiếp, độc lập | Muốn dùng chung quy tắc và tách palette của từng biến thể |
 
 ## Quy trình trong dự án
 
-1. Chỉnh một trong các file `src/monrip/ivory.js`, `src/monrip/obsidian.js` hoặc `src/monrip/vibrant.js`.
-2. Chạy `yarn build`.
-3. Build ghi các theme JSON vào `themes/`.
-4. `package.json` đăng ký những file JSON đó bằng thuộc tính `contributes.themes`.
-5. VS Code đọc các file JSON được đăng ký.
+1. Đổi màu giao diện cho một theme trong `src/monrip/colors/ivory.js`, `obsidian.js` hoặc `vibrant.js`, bên trong `workbench`.
+2. Đổi màu vai trò cú pháp của một theme trong phần `syntax` của palette tương ứng; đổi quy tắc dùng chung trong `src/monrip/token-colors.js`.
+3. Chạy `yarn build`.
+4. Build ghi các theme JSON vào `themes/`; `package.json` đăng ký chúng bằng thuộc tính `contributes.themes`.
+5. Reload Extension Development Host để xem thay đổi.
 
 Build đóng gói VSIX chỉ cần khi muốn cài hoặc phân phối lại extension; không cần đóng gói chỉ để thử một thay đổi trong Extension Development Host.
