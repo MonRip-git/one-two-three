@@ -45,6 +45,11 @@ Chỉnh sửa các file nguồn này, sau đó chạy `yarn build`. Build sinh c
 
 Để thử extension trong môi trường phát triển, mở dự án bằng VS Code, nhấn `F5`, rồi chọn theme trong cửa sổ Extension Development Host.
 
+Tài liệu chi tiết:
+
+- [So sánh cách khai báo theme và quy trình build](./docs/theme-source-and-build.md)
+- [Chạy thử bằng F5 và xử lý Yarn trong Dev Container](./docs/test-themes-with-f5-and-yarn.md)
+
 ## Cấu trúc liên quan
 
 ```text
