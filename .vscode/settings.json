@@ -1,0 +1,7 @@
+{
+    "github.copilot.chat.commitMessageGeneration.instructions": [
+        {
+            "text": "Luôn viết toàn bộ tiêu đề và nội dung commit bằng tiếng Việt có dấu. Không dùng tiếng Anh, kể cả tiền tố như feat:, fix:, docs:. Diễn đạt ngắn gọn, rõ ý và dựa đúng trên các thay đổi thực tế. Giữ nguyên tên riêng, tên tệp, mã lệnh và thuật ngữ kỹ thuật khi cần."
+        }
+    ]
+}
