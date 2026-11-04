@@ -1,58 +1,58 @@
-# GitHub's VS Code themes
+# MonRip VS Code Themes
 
-![GitHub VS Code theme](https://user-images.githubusercontent.com/378023/132220037-3cd3e777-55a6-445f-9a2e-da6020ebd78d.png)
+Bộ theme màu cho Visual Studio Code, dùng và phân phối nội bộ. Extension hiện có ba theme MonRip:
 
-## Install
+- **MonRip Ivory** — giao diện sáng với nền ngà và màu nhấn ấm.
+- **MonRip Obsidian** — giao diện tối trung tính với điểm nhấn vàng.
+- **MonRip Vibrant** — giao diện tối với màu nhấn rực rỡ.
 
-1. Go to [VS Marketplace](https://marketplace.visualstudio.com/items?itemName=GitHub.github-vscode-theme).
-2. Click on the "Install" button.
-3. Then [select a theme](https://code.visualstudio.com/docs/getstarted/themes#_selecting-the-color-theme). The GitHub themes try to match the themes available in [github.com's settings](https://github.com/settings/appearance):
-    - `GitHub Light Default`
-    - `GitHub Light High Contrast` ✨ new ✨
-    - `GitHub Light Colorblind` ✨ new ✨
-    - `GitHub Dark Default`
-    - `GitHub Dark High Contrast`
-    - `GitHub Dark Colorblind` ✨ new ✨
-    - `GitHub Dark Dimmed`
+![Minh họa bảng màu MonRip Ivory, Obsidian và Vibrant](./assets/monrip-themes.svg)
 
-Additionally, there are also two older themes. **Note**: They might not get updated frequently and are kept for legacy reasons:
+Extension cũng giữ lại các theme GitHub vốn có trong mã nguồn nền.
 
-- `GitHub Light` (legacy)
-- `GitHub Dark` (legacy)
+## Cài đặt nội bộ
 
-## Install the MonRip themes internally
+### Tạo gói VSIX
 
-The MonRip Ivory, MonRip Obsidian, and MonRip Vibrant themes are included in this extension for local/internal use. To package and install them without publishing to the Marketplace:
+Cần cài Node.js và Yarn, sau đó chạy tại thư mục dự án:
 
-1. Run `yarn install --frozen-lockfile`.
-2. Run `yarn build`, then `yarn package`.
-3. In VS Code, run **Extensions: Install from VSIX...** and select `build/github-vscode-theme.vsix`.
-4. Choose **MonRip Ivory**, **MonRip Obsidian**, or **MonRip Vibrant** from **Preferences: Color Theme**.
+```sh
+yarn install --frozen-lockfile
+yarn build
+yarn package
+```
 
-The MonRip source definitions live in `src/monrip/`. The build generates their VS Code theme JSON files in `themes/`, like the GitHub themes; edit the source definitions and run the build rather than editing generated files.
+Gói cài đặt được tạo tại `build/github-vscode-theme.vsix`.
 
-## Override this theme
+### Cài vào VS Code
 
-To override this (or any other) theme in your personal config file, please follow the guide in the [color theme](https://code.visualstudio.com/api/extension-guides/color-theme) documentation. This is handy for small tweaks to the theme without having to fork and maintain your own theme. 
+1. Mở Command Palette bằng `Ctrl+Shift+P` (Windows/Linux) hoặc `Cmd+Shift+P` (macOS).
+2. Chạy **Extensions: Install from VSIX...**.
+3. Chọn file `build/github-vscode-theme.vsix`.
+4. Mở **Preferences: Color Theme** và chọn **MonRip Ivory**, **MonRip Obsidian** hoặc **MonRip Vibrant**.
 
-## Contribute
+Không cần và không nên cài từ VS Code Marketplace cho quy trình sử dụng nội bộ này.
 
-1. Clone and open this [repo](https://github.com/primer/github-vscode-theme) in VS Code
-2. Run `yarn` to install the dependencies.
-3. Press `F5` to open a new window with your extension loaded
-4. Open `Code > Preferences > Color Theme` [`⌘k ⌘t`] and pick the "GitHub ..." theme you want to test. Note: It seems this has to be done 2x because the first time it switches back to the default light theme. This might be a bug?
-5. Make changes to the [`/src/theme.js`](https://github.com/primer/github-vscode-theme/blob/master/src/theme.js) file.
-    - **UI**: For all changes to the "outer UI", like (status bar, file navigation etc.), take a look at the [Theme Color](https://code.visualstudio.com/api/references/theme-color) reference.
-    - **Syntax**: For changes to the "code highlighting", examine the syntax scopes by invoking the [`Developer: Inspect Editor Tokens and Scopes`](https://code.visualstudio.com/api/language-extensions/syntax-highlight-guide#scope-inspector) command from the Command Palette (`Ctrl+Shift+P` or `Cmd+Shift+P` on Mac) in the Extension Development Host window.
-6. Run `yarn build` to update the theme. You can also run `yarn start` instead to automatically rebuild the theme while making changes and no reloading should be necessary.
-7. Once you're happy, commit your changes and open a PR.
+## Phát triển theme
 
-Note:
+Các định nghĩa nguồn MonRip nằm trong `src/monrip/`:
 
-- If possible use colors from [Primer's color system](https://primer.style/primitives/colors).
+- `src/monrip/ivory.js`
+- `src/monrip/obsidian.js`
+- `src/monrip/vibrant.js`
 
-## Publish (internal)
+Chỉnh sửa các file nguồn này, sau đó chạy `yarn build`. Build sinh các file JSON hoàn chỉnh vào `themes/`; các file đó là đầu ra, không phải nơi chỉnh sửa chính. Chạy `yarn package` để tạo VSIX sau khi build.
 
-> Note: Publishing a new version of this theme is only meant for maintainers.
+Để thử extension trong môi trường phát triển, mở dự án bằng VS Code, nhấn `F5`, rồi chọn theme trong cửa sổ Extension Development Host.
 
-This repo uses [changesets](https://github.com/atlassian/changesets) to automatically make updates to [CHANGELOG.md](https://github.com/primer/github-vscode-theme/blob/main/CHANGELOG.md) and publish a new version to the [VS Marketplace](https://marketplace.visualstudio.com/items?itemName=GitHub.github-vscode-theme).
+## Cấu trúc liên quan
+
+```text
+src/monrip/   Định nghĩa nguồn của ba theme MonRip
+src/          Mã build và nguồn của các theme GitHub
+themes/       File JSON theme được sinh ra khi chạy build
+build/        Gói VSIX được tạo khi chạy package
+assets/       Ảnh minh họa dùng trong tài liệu
+```
+
+Ảnh SVG phía trên là hình minh họa bảng màu trong README, không phải ảnh chụp giao diện VS Code hoặc biểu tượng extension.
