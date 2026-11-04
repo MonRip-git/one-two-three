@@ -6,8 +6,6 @@ Bộ theme màu cho Visual Studio Code, dùng và phân phối nội bộ. Exten
 - **MonRip - Obsidian** — giao diện tối trung tính với điểm nhấn vàng.
 - **MonRip - Vibrant** — giao diện tối với màu nhấn rực rỡ.
 
-![Minh họa bảng màu MonRip Ivory, Obsidian và Vibrant](./assets/monrip-themes.svg)
-
 Extension cũng giữ lại các theme GitHub vốn có trong mã nguồn nền.
 
 ## Cài đặt nội bộ
