@@ -1,3 +1,3 @@
-# GitHub classic themes
+# Các chủ đề cổ điển của GitHub
 
-The classic `GitHub Light` and `GitHub Dark` themes were built before github.com added themes. They are still available but use a different color system and are not compatible with the rest of the themes.
+Các chủ đề cổ điển `GitHub Light` và `GitHub Dark` được xây dựng từ trước khi github.com bổ sung tính năng hỗ trợ chủ đề. Các chủ đề này hiện vẫn khả dụng nhưng sử dụng hệ thống màu sắc khác biệt và không tương thích với những chủ đề còn lại.
