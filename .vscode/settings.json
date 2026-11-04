@@ -1,7 +1,10 @@
 {
     "github.copilot.chat.commitMessageGeneration.instructions": [
         {
-            "text": "Luôn viết toàn bộ tiêu đề và nội dung commit bằng tiếng Việt có dấu. Không dùng tiếng Anh, kể cả tiền tố như feat:, fix:, docs:. Diễn đạt ngắn gọn, rõ ý và dựa đúng trên các thay đổi thực tế. Giữ nguyên tên riêng, tên tệp, mã lệnh và thuật ngữ kỹ thuật khi cần."
+            "text": "Luôn viết toàn bộ tiêu đề và nội dung commit bằng tiếng Việt có dấu. Không dùng tiếng Anh, kể cả các tiền tố kỹ thuật như feat:, fix:, docs:."
+        },
+        {
+            "text": "Cấu trúc bắt buộc: Dòng đầu tiên là tiêu đề ngắn gọn dưới 50 ký tự, bắt đầu bằng một động từ hành động (ví dụ: Thêm, Sửa, Cập nhật, Tối ưu). Để trống dòng thứ hai. Từ dòng thứ ba trở đi là mô tả chi tiết các thay đổi nếu cần thiết."
         }
     ]
 }
