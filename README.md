@@ -2,9 +2,9 @@
 
 Bộ theme màu cho Visual Studio Code, dùng và phân phối nội bộ. Extension hiện có ba theme MonRip:
 
-- **MonRip Ivory** — giao diện sáng với nền ngà và màu nhấn ấm.
-- **MonRip Obsidian** — giao diện tối trung tính với điểm nhấn vàng.
-- **MonRip Vibrant** — giao diện tối với màu nhấn rực rỡ.
+- **MonRip - Ivory** — giao diện sáng với nền ngà và màu nhấn ấm.
+- **MonRip - Obsidian** — giao diện tối trung tính với điểm nhấn vàng.
+- **MonRip - Vibrant** — giao diện tối với màu nhấn rực rỡ.
 
 ![Minh họa bảng màu MonRip Ivory, Obsidian và Vibrant](./assets/monrip-themes.svg)
 
@@ -29,7 +29,7 @@ Gói cài đặt được tạo tại `build/github-vscode-theme.vsix`.
 1. Mở Command Palette bằng `Ctrl+Shift+P` (Windows/Linux) hoặc `Cmd+Shift+P` (macOS).
 2. Chạy **Extensions: Install from VSIX...**.
 3. Chọn file `build/github-vscode-theme.vsix`.
-4. Mở **Preferences: Color Theme** và chọn **MonRip Ivory**, **MonRip Obsidian** hoặc **MonRip Vibrant**.
+4. Mở **Preferences: Color Theme** và chọn một theme bắt đầu bằng **MonRip -**.
 
 Không cần và không nên cài từ VS Code Marketplace cho quy trình sử dụng nội bộ này.
 

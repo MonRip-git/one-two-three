@@ -1,7 +1,7 @@
 // MonRip Ivory theme source.
 module.exports = {
   "$schema": "vscode://schemas/color-theme",
-  "name": "MonRip Ivory",
+  "name": "MonRip - Ivory",
   "type": "light",
   "semanticHighlighting": true,
   "colors": {

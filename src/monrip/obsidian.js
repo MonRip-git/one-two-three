@@ -1,7 +1,7 @@
 // MonRip Obsidian theme source.
 module.exports = {
   "$schema": "vscode://schemas/color-theme",
-  "name": "MonRip Obsidian",
+  "name": "MonRip - Obsidian",
   "type": "dark",
   "semanticHighlighting": true,
   "colors": {

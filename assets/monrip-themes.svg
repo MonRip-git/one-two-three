@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="420" viewBox="0 0 1200 420" role="img" aria-labelledby="title description">
   <title id="title">MonRip VS Code Themes</title>
-  <desc id="description">Minh họa ba bảng màu MonRip Ivory, MonRip Obsidian và MonRip Vibrant.</desc>
+  <desc id="description">Minh họa ba bảng màu MonRip - Ivory, MonRip - Obsidian và MonRip - Vibrant.</desc>
   <rect width="1200" height="420" rx="24" fill="#11161c"/>
   <text x="56" y="62" fill="#f1eeff" font-family="Arial, sans-serif" font-size="26" font-weight="700">MONRIP THEMES</text>
   <text x="56" y="92" fill="#9ba3ad" font-family="Arial, sans-serif" font-size="15">Bộ màu dành cho Visual Studio Code</text>
@@ -12,7 +12,7 @@
     <circle cx="24" cy="21" r="5" fill="#b9b2a4"/>
     <circle cx="42" cy="21" r="5" fill="#b9b2a4"/>
     <circle cx="60" cy="21" r="5" fill="#b9b2a4"/>
-    <text x="22" y="81" fill="#34312b" font-family="Arial, sans-serif" font-size="19" font-weight="700">MonRip Ivory</text>
+    <text x="22" y="81" fill="#34312b" font-family="Arial, sans-serif" font-size="19" font-weight="700">MonRip - Ivory</text>
     <text x="22" y="111" fill="#615c52" font-family="Arial, sans-serif" font-size="14">Light · ấm và dịu mắt</text>
     <rect x="22" y="139" width="42" height="34" rx="7" fill="#765522"/>
     <rect x="74" y="139" width="42" height="34" rx="7" fill="#356a91"/>
@@ -28,7 +28,7 @@
     <circle cx="24" cy="21" r="5" fill="#46515d"/>
     <circle cx="42" cy="21" r="5" fill="#46515d"/>
     <circle cx="60" cy="21" r="5" fill="#46515d"/>
-    <text x="22" y="81" fill="#e6e1d8" font-family="Arial, sans-serif" font-size="19" font-weight="700">MonRip Obsidian</text>
+    <text x="22" y="81" fill="#e6e1d8" font-family="Arial, sans-serif" font-size="19" font-weight="700">MonRip - Obsidian</text>
     <text x="22" y="111" fill="#9ba3ad" font-family="Arial, sans-serif" font-size="14">Dark · trầm và rõ nét</text>
     <rect x="22" y="139" width="42" height="34" rx="7" fill="#d9a441"/>
     <rect x="74" y="139" width="42" height="34" rx="7" fill="#7cc7f2"/>
@@ -44,7 +44,7 @@
     <circle cx="24" cy="21" r="5" fill="#514c70"/>
     <circle cx="42" cy="21" r="5" fill="#514c70"/>
     <circle cx="60" cy="21" r="5" fill="#514c70"/>
-    <text x="22" y="81" fill="#f1eeff" font-family="Arial, sans-serif" font-size="19" font-weight="700">MonRip Vibrant</text>
+    <text x="22" y="81" fill="#f1eeff" font-family="Arial, sans-serif" font-size="19" font-weight="700">MonRip - Vibrant</text>
     <text x="22" y="111" fill="#b0a9cc" font-family="Arial, sans-serif" font-size="14">Dark · tương phản rực rỡ</text>
     <rect x="22" y="139" width="42" height="34" rx="7" fill="#ffca5c"/>
     <rect x="74" y="139" width="42" height="34" rx="7" fill="#55c7ff"/>

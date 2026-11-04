@@ -1,7 +1,7 @@
 // MonRip Vibrant theme source.
 module.exports = {
   "$schema": "vscode://schemas/color-theme",
-  "name": "MonRip Vibrant",
+  "name": "MonRip - Vibrant",
   "type": "dark",
   "semanticHighlighting": true,
   "colors": {

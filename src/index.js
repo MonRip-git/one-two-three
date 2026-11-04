@@ -7,49 +7,49 @@ const monripVibrantTheme = require("./monrip/vibrant");
 
 const lightDefaultTheme = getTheme({
   theme: "light",
-  name: "GitHub Light Default",
+  name: "MonRip - GitHub Light Default",
 });
 
 const lightHighContrastTheme = getTheme({
   theme: "light_high_contrast",
-  name: "GitHub Light High Contrast"
+  name: "MonRip - GitHub Light High Contrast"
 })
 
 const lightColorblindTheme = getTheme({
   theme: "light_colorblind",
-  name: "GitHub Light Colorblind",
+  name: "MonRip - GitHub Light Colorblind (Beta)",
 });
 
 const darkDefaultTheme = getTheme({
   theme: "dark",
-  name: "GitHub Dark Default",
+  name: "MonRip - GitHub Dark Default",
 });
 
 const darkHighContrastTheme = getTheme({
   theme: "dark_high_contrast",
-  name: "GitHub Dark High Contrast"
+  name: "MonRip - GitHub Dark High Contrast"
 })
 
 const darkColorblindTheme = getTheme({
   theme: "dark_colorblind",
-  name: "GitHub Dark Colorblind"
+  name: "MonRip - GitHub Dark Colorblind (Beta)"
 })
 
 const darkDimmedTheme = getTheme({
   theme: "dark_dimmed",
-  name: "GitHub Dark Dimmed"
+  name: "MonRip - GitHub Dark Dimmed"
 })
 
 // Classic
 
 const lightTheme = getClassicTheme({
   style: "light",
-  name: "GitHub Light",
+  name: "MonRip - GitHub Light",
 });
 
 const darkTheme = getClassicTheme({
   style: "dark",
-  name: "GitHub Dark",
+  name: "MonRip - GitHub Dark",
 });
 
 // Write themes
