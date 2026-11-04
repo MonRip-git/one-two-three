@@ -1,0 +1,41 @@
+FROM mcr.microsoft.com/devcontainers/base:debian-13
+
+ENV DEBIAN_FRONTEND=noninteractive
+SHELL ["/bin/bash", "-o", "pipefail", "-c"]
+
+# Base development tools. Keep databases out of the main image.
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    build-essential gcc g++ clang clangd clang-format clang-tidy lldb gdb valgrind \
+    cmake ninja-build make ccache pkg-config \
+    git git-lfs openssh-client ca-certificates curl wget unzip zip xz-utils \
+    jq ripgrep fd-find fzf tmux tree file less lsof strace shellcheck \
+    python3 python3-dev python3-venv pipx \
+    openjdk-21-jdk maven \
+    nodejs npm \
+    postgresql-client sqlite3 redis-tools \
+    && rm -rf /var/lib/apt/lists/*
+
+# Go version is explicit to make upgrades intentional. Change GO_VERSION only after validation.
+ARG GO_VERSION=1.25.3
+ARG TARGETARCH
+RUN case "${TARGETARCH:-amd64}" in \
+      amd64) GOARCH=amd64 ;; \
+      arm64) GOARCH=arm64 ;; \
+      *) echo "Unsupported Go architecture: ${TARGETARCH}" >&2; exit 1 ;; \
+    esac && \
+    curl -fsSL "https://go.dev/dl/go${GO_VERSION}.linux-${GOARCH}.tar.gz" -o /tmp/go.tar.gz && \
+    tar -C /usr/local -xzf /tmp/go.tar.gz && rm /tmp/go.tar.gz
+
+ENV GOPATH="/home/vscode/go"
+ENV PATH="/usr/local/go/bin:/home/vscode/go/bin:/home/vscode/.local/bin:${PATH}"
+
+USER vscode
+RUN curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --profile minimal
+ENV PATH="/home/vscode/.cargo/bin:${PATH}"
+RUN rustup component add rustfmt clippy \
+    && pipx install uv
+
+USER root
+RUN mkdir -p /workspaces && chown vscode:vscode /workspaces
+USER vscode
+WORKDIR /workspaces
