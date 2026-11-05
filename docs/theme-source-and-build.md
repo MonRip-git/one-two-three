@@ -2,6 +2,8 @@
 
 Tài liệu này mô tả cách định nghĩa theme MonRip, cách dùng chung quy tắc màu cú pháp và quy trình tạo JSON để VS Code sử dụng.
 
+Kết quả so sánh ID màu, quy tắc cú pháp và semantic tokens giữa các theme gốc với ba theme MonRip được ghi trong [monrip-theme-comparison.md](./monrip-theme-comparison.md).
+
 ## 1. Khai báo trực tiếp bằng JSON hoàn chỉnh
 
 Ở cách cũ, mỗi theme có một file JSON chứa tất cả dữ liệu mà VS Code cần, ví dụ:
