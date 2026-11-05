@@ -24,8 +24,12 @@ const themes = [
 
 for (const { name, variant, overrides, theme } of themes) {
   const upstream = getTheme({ theme: variant, name });
-  const expectedColorIds = Object.keys(upstream.colors).sort();
-  const actualColorIds = Object.keys(theme.colors).sort();
+  const expectedColorIds = Object.keys(
+    JSON.parse(JSON.stringify(upstream.colors))
+  ).sort();
+  const actualColorIds = Object.keys(
+    JSON.parse(JSON.stringify(theme.colors))
+  ).sort();
 
   assert.deepStrictEqual(
     actualColorIds,

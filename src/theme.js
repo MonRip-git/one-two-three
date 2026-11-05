@@ -690,8 +690,11 @@ function getTheme({ theme, name, colorOverrides = {} }) {
     throw new Error(`Color overrides must be an object for theme: ${name}`);
   }
 
+  const supportedColorIds = new Set(
+    Object.keys(JSON.parse(JSON.stringify(result.colors)))
+  );
   const unsupportedColors = Object.keys(colorOverrides).filter(
-    (colorId) => !Object.prototype.hasOwnProperty.call(result.colors, colorId)
+    (colorId) => !supportedColorIds.has(colorId)
   );
   if (unsupportedColors.length > 0) {
     throw new Error(
