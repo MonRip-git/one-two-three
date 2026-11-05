@@ -176,8 +176,8 @@ function getTheme({ theme, name, colorOverrides = {} }) {
       "editor.lineHighlightBorder"        : onlyDarkHighContrast(color.accent.fg),
       "editorLineNumber.foreground"       : lightDark(scale.gray[4], scale.gray[4]),
       "editorLineNumber.activeForeground" : color.fg.default,
-      "editorIndentGuide.background"      : alpha(color.fg.default, 0.12),
-      "editorIndentGuide.activeBackground": alpha(color.fg.default, 0.24),
+      "editorIndentGuide.background1"      : alpha(color.fg.default, 0.12),
+      "editorIndentGuide.activeBackground1": alpha(color.fg.default, 0.24),
       "editorWhitespace.foreground"       : lightDark( scale.gray[3], scale.gray[5]),
       "editorCursor.foreground"           : color.accent.fg,
 
@@ -202,8 +202,6 @@ function getTheme({ theme, name, colorOverrides = {} }) {
       "editorInlayHint.foreground": color.fg.muted,
       "editorInlayHint.typeBackground": alpha(scale.gray[3], 0.2),
       "editorInlayHint.typeForeground": color.fg.muted,
-      "editorInlayHint.paramBackground": alpha(scale.gray[3], 0.2),
-      "editorInlayHint.paramForeground": color.fg.muted,
 
       "editorGutter.modifiedBackground": color.attention.muted,
       "editorGutter.addedBackground"   : color.success.muted,
@@ -325,8 +323,6 @@ function getTheme({ theme, name, colorOverrides = {} }) {
 
       "settings.headerForeground"        : color.fg.default,
       "settings.modifiedItemIndicator"   : color.attention.muted,
-      "welcomePage.buttonBackground"     : color.btn.bg,
-      "welcomePage.buttonHoverBackground": color.btn.hoverBg,
     },
     semanticHighlighting: true,
     tokenColors: [
@@ -484,9 +480,7 @@ function getTheme({ theme, name, colorOverrides = {} }) {
         scope: "carriage-return",
         settings: {
           fontStyle: "italic underline",
-          background: lightDark(scale.red[5], scale.red[3]),
           foreground: lightDark(scale.gray[0], scale.gray[0]),
-          content: "^M",
         },
       },
       {
@@ -607,7 +601,6 @@ function getTheme({ theme, name, colorOverrides = {} }) {
           "punctuation.definition.deleted",
         ],
         settings: {
-          background: lightDark(scale.red[0], scale.red[9]),
           foreground: lightDark(scale.red[7], scale.red[2])
         },
       },
@@ -624,14 +617,12 @@ function getTheme({ theme, name, colorOverrides = {} }) {
           "punctuation.definition.inserted",
         ],
         settings: {
-          background: lightDark(scale.green[0], scale.green[9]),
           foreground: lightDark(scale.green[6], scale.green[1])
         },
       },
       {
         scope: ["markup.changed", "punctuation.definition.changed"],
         settings: {
-          background: lightDark(scale.orange[1], scale.orange[8]),
           foreground: lightDark(scale.orange[6], scale.orange[2])
         },
       },
@@ -639,7 +630,6 @@ function getTheme({ theme, name, colorOverrides = {} }) {
         scope: ["markup.ignored", "markup.untracked"],
         settings: {
           foreground: lightDark(scale.gray[1], scale.gray[8]),
-          background: lightDark(scale.blue[6], scale.blue[2])
         },
       },
       {
