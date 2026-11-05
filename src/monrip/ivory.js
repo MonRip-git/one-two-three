@@ -1,8 +1,8 @@
-const { createTheme } = require("./theme");
-const palettes = require("./colors");
+const getTheme = require("../theme");
+const colorOverrides = require("./colors/ivory");
 
-module.exports = createTheme({
+module.exports = getTheme({
+  theme: "light",
   name: "MonRip - Ivory",
-  type: "light",
-  palette: palettes.ivory,
+  colorOverrides,
 });

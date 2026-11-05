@@ -106,6 +106,7 @@
   "scripts": {
     "start": "nodemon --watch src src/index.js",
     "build": "node src/index.js && mkdir -p build",
+    "check:monrip": "node src/monrip/validate.js",
     "package": "vsce package -o ./build/github-vscode-theme.vsix",
     "prepublishOnly": "npm run build && vsce publish",
     "release": "changeset publish"

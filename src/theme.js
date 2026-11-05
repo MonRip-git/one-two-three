@@ -11,7 +11,7 @@ const { getColors } = require("./colors");
 // 3. Per theme. Useful when a certain theme needs an exception
 //    e.g. "textLink.foreground": themes({ light: scale.blue[5], light_high_contrast: scale.blue[5], light_colorblind: scale.blue[5], dark: scale.blue[2], dark_high_contrast: scale.blue[3], dark_colorblind: scale.blue[2], dark_dimmed: scale.blue[3] }),
 
-function getTheme({ theme, name }) {
+function getTheme({ theme, name, colorOverrides = {} }) {
 
   const themes = (options) => options[theme]; // Usage: themes({ light: "lightblue", light_high_contrast: "lightblue", light_colorblind: "lightblue", dark: "darkblue", dark_high_contrast: "darkblue", dark_colorblind: "darkblue", dark_dimmed: "royalblue" })
   const rawColors = getColors(theme)
@@ -38,7 +38,7 @@ function getTheme({ theme, name }) {
     return chroma(color).alpha(alpha).hex()
   }
 
-  return {
+  const result = {
     name: name,
     colors: {
       focusBorder          : color.accent.emphasis,
@@ -695,6 +695,32 @@ function getTheme({ theme, name }) {
       },
     ],
   };
+
+  if (!colorOverrides || typeof colorOverrides !== "object" || Array.isArray(colorOverrides)) {
+    throw new Error(`Color overrides must be an object for theme: ${name}`);
+  }
+
+  const unsupportedColors = Object.keys(colorOverrides).filter(
+    (colorId) => !Object.prototype.hasOwnProperty.call(result.colors, colorId)
+  );
+  if (unsupportedColors.length > 0) {
+    throw new Error(
+      `Unsupported color IDs for theme "${name}": ${unsupportedColors.join(", ")}`
+    );
+  }
+
+  for (const [colorId, colorValue] of Object.entries(colorOverrides)) {
+    if (typeof colorValue !== "string" || !chroma.valid(colorValue)) {
+      throw new Error(`Invalid color value for "${colorId}" in theme "${name}"`);
+    }
+  }
+
+  result.colors = {
+    ...result.colors,
+    ...colorOverrides,
+  };
+
+  return result;
 }
 
 // Convert to hex

@@ -1,8 +1,8 @@
-const { createTheme } = require("./theme");
-const palettes = require("./colors");
+const getTheme = require("../theme");
+const colorOverrides = require("./colors/obsidian");
 
-module.exports = createTheme({
+module.exports = getTheme({
+  theme: "dark_dimmed",
   name: "MonRip - Obsidian",
-  type: "dark",
-  palette: palettes.obsidian,
+  colorOverrides,
 });
