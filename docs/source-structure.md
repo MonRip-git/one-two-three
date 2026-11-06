@@ -2,6 +2,57 @@
 
 Tài liệu này liệt kê các tệp dự án được theo dõi trong Git và chức năng kỹ thuật của từng tệp. Các thư mục sinh ra khi build như `themes/`, `build/` và thư mục phụ thuộc `node_modules/` không được liệt kê.
 
+## Sơ đồ kiến trúc mã nguồn
+
+Sơ đồ dưới đây mô tả hai bộ tạo theme gốc, cách ba theme MonRip tái sử dụng bộ tạo theme mới, cùng các bước kiểm tra, build và nạp theme trong VS Code.
+
+```mermaid
+flowchart LR
+    subgraph Source["Nguồn theme"]
+        subgraph Modern["Theme GitHub theo hệ thống mới"]
+            Primer["@primer/primitives<br/>palette chuẩn"] --> Colors["src/colors.js<br/>chọn và điều chỉnh palette"]
+            ThemeFactory["src/theme.js<br/>bộ tạo theme và token rules"]
+            Colors --> ThemeFactory
+        end
+
+        subgraph MonRip["Theme MonRip"]
+            Ivory["src/monrip/ivory.js"] --> ThemeFactory
+            Obsidian["src/monrip/obsidian.js"] --> ThemeFactory
+            Vibrant["src/monrip/vibrant.js"] --> ThemeFactory
+            Ivory --> IvoryColors["src/monrip/colors/ivory.js<br/>màu override"]
+            Obsidian --> ObsidianColors["src/monrip/colors/obsidian.js<br/>màu override"]
+            Vibrant --> VibrantColors["src/monrip/colors/vibrant.js<br/>màu override"]
+            IvoryColors --> ThemeFactory
+            ObsidianColors --> ThemeFactory
+            VibrantColors --> ThemeFactory
+        end
+
+        subgraph Classic["Theme GitHub cổ điển"]
+            ClassicPalette["src/classic/colors.json"] --> ClassicPrimer["src/classic/primer.js<br/>palette sáng/tối"]
+            ClassicProcess["src/classic/process.js<br/>tính màu biến thể"] --> ClassicFactory["src/classic/theme.js<br/>bộ tạo theme cổ điển"]
+            ClassicPrimer --> ClassicFactory
+        end
+    end
+
+    Index["yarn build<br/>src/index.js"] --> ThemeFactory
+    Index --> ClassicFactory
+    ThemeFactory --> Json["themes/*.json<br/>12 file theme đầu ra"]
+    ClassicFactory --> Json
+    Manifest["package.json<br/>đăng ký đường dẫn themes/*.json"] --> VSCode["VS Code<br/>hiển thị danh sách theme"]
+    Json --> VSCode
+
+    MonRipSource["src/monrip/*.js + colors/*.js"] -. "yarn check:monrip" .-> Validator["src/monrip/validate.js<br/>so sánh color ID và token rules"]
+    ThemeFactory -. "tạo theme nền để đối chiếu" .-> Validator
+
+    Json --> Package["yarn package<br/>vsce package"]
+    Manifest --> Package
+    Ignore[".vscodeignore<br/>lọc tệp đóng gói"] --> Package
+    Package --> VSIX["build/github-vscode-theme.vsix"]
+    VSIX --> Install["Cài extension vào VS Code"]
+```
+
+`src/index.js` điều phối việc tạo và ghi cả ba nhóm theme; `src/monrip/validate.js` là bước kiểm tra độc lập, không tự chạy trong lệnh build. Các file trong `themes/` và gói trong `build/` là đầu ra sinh tự động.
+
 | STT | Tên file | Chức năng kỹ thuật |
 |---:|---|---|
 | 1 | `.changeset/README.md` | Hướng dẫn quy trình ghi nhận thay đổi phiên bản bằng Changesets. |
