@@ -48,14 +48,6 @@ Tài liệu chi tiết:
 - [So sánh cách khai báo theme và quy trình build](./docs/theme-source-and-build.md)
 - [Chạy thử bằng F5 và xử lý Yarn trong Dev Container](./docs/test-themes-with-f5-and-yarn.md)
 
-## Cấu trúc liên quan
+## Cấu trúc dự án
 
-```text
-src/monrip/   Định nghĩa nguồn của ba theme MonRip
-src/          Mã build và nguồn của các theme GitHub
-themes/       File JSON theme được sinh ra khi chạy build
-build/        Gói VSIX được tạo khi chạy package
-assets/       Ảnh minh họa dùng trong tài liệu
-```
-
-Ảnh SVG phía trên là hình minh họa bảng màu trong README, không phải ảnh chụp giao diện VS Code hoặc biểu tượng extension.
+Xem [bảng cấu trúc mã nguồn](./docs/source-structure.md) để biết danh sách tệp dự án và chức năng kỹ thuật của từng tệp.
