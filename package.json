@@ -1,20 +1,20 @@
 {
-  "name": "github-vscode-theme",
+  "name": "monrip-vscode-themes",
   "displayName": "MonRip VS Code Themes",
-  "description": "MonRip color themes for internal VS Code use",
-  "version": "6.3.5",
-  "publisher": "GitHub",
+  "description": "Three original MonRip color themes for Visual Studio Code",
+  "version": "1.0.0",
+  "publisher": "MonRip-vscode",
   "license": "MIT",
   "galleryBanner": {
-    "color": "#1b1f23",
+    "color": "#10101E",
     "theme": "dark"
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/primer/github-vscode-theme"
+    "url": "https://github.com/MonRip-git/gitmon-vscode-theme"
   },
   "bugs": {
-    "url": "https://github.com/primer/github-vscode-theme/issues"
+    "url": "https://github.com/MonRip-git/gitmon-vscode-theme/issues"
   },
   "engines": {
     "vscode": "^1.43.0"
@@ -24,59 +24,15 @@
   ],
   "keywords": [
     "theme",
-    "github",
+    "monrip",
     "light",
     "dark",
-    "protanopia",
-    "colorblind"
+    "ivory",
+    "obsidian",
+    "vibrant"
   ],
   "contributes": {
     "themes": [
-      {
-        "label": "MonRip - GitHub Light Default",
-        "uiTheme": "vs",
-        "path": "./themes/light-default.json"
-      },
-      {
-        "label": "MonRip - GitHub Light High Contrast",
-        "uiTheme": "hc-light",
-        "path": "./themes/light-high-contrast.json"
-      },
-      {
-        "label": "MonRip - GitHub Light Colorblind (Beta)",
-        "uiTheme": "vs",
-        "path": "./themes/light-colorblind.json"
-      },
-      {
-        "label": "MonRip - GitHub Dark Default",
-        "uiTheme": "vs-dark",
-        "path": "./themes/dark-default.json"
-      },
-      {
-        "label": "MonRip - GitHub Dark High Contrast",
-        "uiTheme": "hc-black",
-        "path": "./themes/dark-high-contrast.json"
-      },
-      {
-        "label": "MonRip - GitHub Dark Colorblind (Beta)",
-        "uiTheme": "vs-dark",
-        "path": "./themes/dark-colorblind.json"
-      },
-      {
-        "label": "MonRip - GitHub Dark Dimmed",
-        "uiTheme": "vs-dark",
-        "path": "./themes/dark-dimmed.json"
-      },
-      {
-        "label": "MonRip - GitHub Light",
-        "uiTheme": "vs",
-        "path": "./themes/light.json"
-      },
-      {
-        "label": "MonRip - GitHub Dark",
-        "uiTheme": "vs-dark",
-        "path": "./themes/dark.json"
-      },
       {
         "label": "MonRip - Ivory",
         "uiTheme": "vs",
@@ -95,11 +51,6 @@
     ]
   },
   "devDependencies": {
-    "@changesets/changelog-github": "^0.4.1",
-    "@changesets/cli": "^2.17.0",
-    "@primer/primitives": "7.10.0",
-    "chroma-js": "^2.1.2",
-    "color": "^3.1.2",
     "nodemon": "^2.0.3",
     "vsce": "^1.100.1"
   },
@@ -107,14 +58,7 @@
     "start": "nodemon --watch src src/index.js",
     "build": "node src/index.js && mkdir -p build",
     "check:monrip": "node src/monrip/validate.js",
-    "package": "vsce package -o ./build/github-vscode-theme.vsix",
-    "prepublishOnly": "npm run build && vsce publish",
-    "release": "changeset publish"
-  },
-  "__metadata": {
-    "id": "7328a705-91fc-49e6-8293-da6f112e482d",
-    "publisherDisplayName": "GitHub",
-    "publisherId": "7c1c19cd-78eb-4dfb-8999-99caf7679002"
+    "package": "vsce package -o ./build/monrip-vscode-themes.vsix"
   },
   "publishConfig": {
     "access": "public"

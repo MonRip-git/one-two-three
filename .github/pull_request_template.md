@@ -10,6 +10,6 @@ Please provide before/after screenshots for any visual changes
 
 - [ ] Added/updated colors
 - [ ] Added/updated documentation/README
-- [ ] Tested in `GitHub Light Default` theme
+- [ ] Tested in MonRip - Ivory, Obsidian, or Vibrant
 
-Take a look at the [Contribute](https://github.com/primer/github-vscode-theme#contribute) section for more information on how test your changes locally.
+Run `yarn build` and `yarn check:monrip`, then reload the Extension Development Host to verify visual changes.

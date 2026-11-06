@@ -90,7 +90,7 @@ Lệnh build của dự án là `node src/index.js && mkdir -p build`. Tác vụ
 
 - **F5:** build trước khi khởi chạy vì cấu hình hiện tại có `preLaunchTask`.
 - **Sau khi sửa nguồn trong lúc Host đang mở:** chạy `yarn build`, rồi reload Extension Development Host.
-- **Cài hoặc chia sẻ bản nội bộ:** chạy `yarn build` và `yarn package`, sau đó cài `build/github-vscode-theme.vsix` bằng lệnh **Extensions: Install from VSIX...**.
+- **Cài hoặc chia sẻ:** chạy `yarn build` và `yarn package`, sau đó cài `build/monrip-vscode-themes.vsix` bằng lệnh **Extensions: Install from VSIX...**.
 
 Không cần tạo VSIX sau mỗi lần chỉnh nếu chỉ đang thử bằng Extension Development Host.
 

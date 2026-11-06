@@ -1,53 +1,23 @@
 # MonRip VS Code Themes
 
-Bộ theme màu cho Visual Studio Code, dùng và phân phối nội bộ. Extension hiện có ba theme MonRip:
+Ba theme MonRip độc lập cho Visual Studio Code:
 
-- **MonRip - Ivory** — giao diện sáng với nền ngà và màu nhấn ấm.
-- **MonRip - Obsidian** — giao diện tối trung tính với điểm nhấn vàng.
-- **MonRip - Vibrant** — giao diện tối với màu nhấn rực rỡ.
+- **MonRip - Ivory** — giao diện sáng màu ngà, nhấn nâu ấm.
+- **MonRip - Obsidian** — giao diện tối trung tính, nhấn vàng.
+- **MonRip - Vibrant** — giao diện tối rực rỡ, nhấn xanh lá.
 
-Extension cũng giữ lại các theme GitHub vốn có trong mã nguồn nền.
+## Cài đặt và sử dụng
 
-## Cài đặt nội bộ
+1. Tạo gói VSIX bằng `yarn install --frozen-lockfile`, sau đó `yarn build` và `yarn package`.
+2. Trong VS Code, chạy **Extensions: Install from VSIX...** và chọn file trong `build/`.
+3. Mở **Preferences: Color Theme**, rồi chọn một theme bắt đầu bằng **MonRip -**.
 
-### Tạo gói VSIX
+## Phát triển
 
-Cần cài Node.js và Yarn, sau đó chạy tại thư mục dự án:
+Màu giao diện được khai báo trong `src/monrip/colors/`; quy tắc cú pháp được khai báo trong `src/monrip/syntax.js`. Bộ tạo riêng trong `src/monrip/theme.js` kết hợp các định nghĩa này, không nạp palette hay quy tắc từ theme khác.
 
-```sh
-yarn install --frozen-lockfile
-yarn build
-yarn package
-```
+Chạy `yarn build` để tạo ba file VS Code đọc trong `themes/`, rồi chạy `yarn check:monrip` để kiểm tra đầu ra. Khi thử trong Extension Development Host, nhấn **F5** và chọn theme MonRip. Hướng dẫn chi tiết nằm trong [docs/test-themes-with-f5-and-yarn.md](./docs/test-themes-with-f5-and-yarn.md).
 
-Gói cài đặt được tạo tại `build/github-vscode-theme.vsix`.
+## Giấy phép
 
-### Cài vào VS Code
-
-1. Mở Command Palette bằng `Ctrl+Shift+P` (Windows/Linux) hoặc `Cmd+Shift+P` (macOS).
-2. Chạy **Extensions: Install from VSIX...**.
-3. Chọn file `build/github-vscode-theme.vsix`.
-4. Mở **Preferences: Color Theme** và chọn một theme bắt đầu bằng **MonRip -**.
-
-Không cần và không nên cài từ VS Code Marketplace cho quy trình sử dụng nội bộ này.
-
-## Phát triển theme
-
-Các định nghĩa nguồn MonRip nằm trong `src/monrip/`:
-
-- `src/monrip/ivory.js`
-- `src/monrip/obsidian.js`
-- `src/monrip/vibrant.js`
-
-Chỉnh sửa các file nguồn này, sau đó chạy `yarn build`. Build sinh các file JSON hoàn chỉnh vào `themes/`; các file đó là đầu ra, không phải nơi chỉnh sửa chính. Chạy `yarn package` để tạo VSIX sau khi build.
-
-Để thử extension trong môi trường phát triển, mở dự án bằng VS Code, nhấn `F5`, rồi chọn theme trong cửa sổ Extension Development Host.
-
-Tài liệu chi tiết:
-
-- [So sánh cách khai báo theme và quy trình build](./docs/theme-source-and-build.md)
-- [Chạy thử bằng F5 và xử lý Yarn trong Dev Container](./docs/test-themes-with-f5-and-yarn.md)
-
-## Cấu trúc dự án
-
-Xem [bảng cấu trúc mã nguồn](./docs/source-structure.md) để biết danh sách tệp dự án và chức năng kỹ thuật của từng tệp.
+Xem [LICENSE](./LICENSE) để biết điều khoản sử dụng. Lịch sử Git của repository vẫn có thể chứa các phiên bản nguồn trước khi dự án được tách độc lập.

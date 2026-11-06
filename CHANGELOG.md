@@ -1,4 +1,6 @@
-# github-vscode-theme
+# MonRip VS Code Themes
+
+> Historical entries below document the upstream GitHub theme project before the MonRip source was separated. They are retained for attribution and are not release notes for the standalone MonRip themes.
 
 ## 6.3.5
 
