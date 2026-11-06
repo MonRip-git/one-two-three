@@ -74,6 +74,14 @@ function getTheme({ theme, name, colorOverrides = {} }) {
       "dropdown.foreground"    : color.fg.default,
       "dropdown.listBackground": color.canvas.overlay,
 
+      "menu.background"          : color.canvas.overlay,
+      "menu.border"              : color.border.default,
+      "menu.foreground"          : color.fg.default,
+      "menu.selectionBackground" : color.neutral.muted,
+      "menu.selectionBorder"     : null,
+      "menu.selectionForeground": color.fg.default,
+      "menu.separatorBackground": color.border.default,
+
       "input.background"           : color.canvas.default,
       "input.border"               : color.border.default,
       "input.foreground"           : color.fg.default,
