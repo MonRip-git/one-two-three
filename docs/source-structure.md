@@ -77,3 +77,20 @@ Sơ đồ dưới đây mô tả hai bộ tạo theme gốc, cách ba theme MonR
 - **Build:** Quá trình chạy mã nguồn để tạo ra các tệp theme JSON mà VS Code sử dụng.
 - **VSIX:** Định dạng gói cài đặt extension của Visual Studio Code.
 - **Dependency:** Thư viện bên ngoài mà dự án sử dụng; phiên bản cụ thể được khóa trong `yarn.lock`.
+
+## Cách hiểu và chỉnh sửa các theme
+
+Có ba nhóm định nghĩa theme trong dự án, nhưng không phải ba bộ máy tạo độc lập:
+
+1. **Theme GitHub theo hệ thống mới:** Các biến thể sáng, tối, tương phản cao, mù màu và tối dịu dùng chung bộ tạo `src/theme.js`, kết hợp với palette được chọn trong `src/colors.js`.
+2. **Theme GitHub cổ điển:** GitHub Light và GitHub Dark dùng bộ tạo riêng trong `src/classic/`, với palette và cách xử lý màu riêng.
+3. **Theme MonRip:** Ivory, Obsidian và Vibrant chọn một biến thể từ hệ thống mới làm nền, rồi ghi đè một số màu giao diện. Đây là các cấu hình tùy chỉnh dùng chung bộ tạo `src/theme.js`, không phải một bộ máy tạo theme thứ ba.
+
+Khi muốn chỉnh sửa, hãy chọn tệp theo phạm vi thay đổi:
+
+- Đổi màu của một theme MonRip: sửa `src/monrip/colors/ivory.js`, `src/monrip/colors/obsidian.js` hoặc `src/monrip/colors/vibrant.js` tương ứng.
+- Đổi biến thể nền hoặc tên của theme MonRip: sửa `src/monrip/ivory.js`, `src/monrip/obsidian.js` hoặc `src/monrip/vibrant.js`.
+- Đổi palette hoặc quy tắc tạo dùng chung cho hệ thống mới: xem `src/colors.js` và `src/theme.js`.
+- Đổi theme GitHub cổ điển: sửa các tệp liên quan trong `src/classic/`.
+
+Sau khi chỉnh sửa, chạy `yarn build` để tạo lại các file JSON trong `themes/`. Không sửa trực tiếp các file JSON này vì chúng sẽ bị tạo lại ở lần build tiếp theo.
