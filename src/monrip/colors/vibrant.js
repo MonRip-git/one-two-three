@@ -1,5 +1,5 @@
 module.exports = {
-  "focusBorder": "#FFCA5C",
+  "focusBorder": "#ff9bfa",
   "icon.foreground": "#F1EEFF",
   "foreground": "#F1EEFF",
   "descriptionForeground": "#B0A9CC",
