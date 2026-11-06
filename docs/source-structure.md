@@ -50,7 +50,7 @@ Sơ đồ dưới đây mô tả hai bộ tạo theme gốc, cách ba theme MonR
 | 36 | `src/monrip/colors/obsidian.js` | Khai báo các màu giao diện ghi đè riêng cho MonRip - Obsidian. |
 | 37 | `src/monrip/colors/vibrant.js` | Khai báo các màu giao diện ghi đè riêng cho MonRip - Vibrant. |
 
-## Giải thích ý nghĩa cơ bản
+## Giải thích ý nghĩa
 
 ### Các khu vực chính
 
