@@ -286,6 +286,7 @@ function getTheme({ theme, name, colorOverrides = {} }) {
       "symbolIcon.variableForeground": lightDark( scale.orange[6], scale.orange[3]),
       "symbolIcon.constantForeground": lightDark(scale.green[6], scale.green[3]),
 
+      "terminal.background": color.canvas.default,
       "terminal.foreground": color.fg.default,
       'terminal.ansiBlack': color.ansi.black,
       'terminal.ansiRed': color.ansi.red,
