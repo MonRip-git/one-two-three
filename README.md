@@ -1,26 +1,127 @@
 # MonRip VS Code Themes
 
-Ba theme MonRip độc lập cho Visual Studio Code:
+Ba giao diện màu (color theme) độc lập dành cho Visual Studio Code, thiết kế riêng bởi MonRip.
 
-- **MonRip - Ivory** — giao diện sáng màu ngà, nhấn nâu ấm.
-- **MonRip - Obsidian** — giao diện tối trung tính, nhấn vàng.
-- **MonRip - Vibrant** — giao diện tối rực rỡ, nhấn xanh lá.
+| Theme | Kiểu giao diện | Màu nhấn |
+|-------|---------------|----------|
+| **MonRip - Ivory** | Sáng | Nâu ấm |
+| **MonRip - Obsidian** | Tối | Vàng |
+| **MonRip - Vibrant** | Tối | Xanh lá rực rỡ |
+
+---
+
+## Tính năng chính
+
+- **3 theme hoàn toàn độc lập**: Mỗi theme có bảng màu UI, quy tắc màu cú pháp (TextMate) và semantic token colors riêng, không kế thừa palette từ theme khác.
+- **Semantic highlighting**: Bật sẵn cho tất cả ba theme, giúp phân biệt class, function, method, parameter, property, variable…
+- **Peek View colors**: Màu nền và viền cho peek editor (Go To Definition/F12, Go to References/Shift+F12) được tùy chỉnh cho từng theme.
+- **Terminal background đồng bộ**: Màu nền terminal trùng 100% với `sideBar.background` của từng theme.
+- **Hợp lệ chuẩn VS Code**: Tất cả mã màu tuân theo định dạng hex (`#RRGGBB` hoặc `#RRGGBBAA`), đã qua kiểm tra tự động qua `yarn check:monrip`.
+
+---
 
 ## Cài đặt và sử dụng
 
-1. Tạo gói VSIX bằng `yarn install --frozen-lockfile`, sau đó `yarn build` và `yarn package`.
-2. Trong VS Code, chạy **Extensions: Install from VSIX...** và chọn file trong `build/`.
-3. Mở **Preferences: Color Theme**, rồi chọn một theme bắt đầu bằng **MonRip -**.
+### Cách 1: Cài từ Cửa hàng Extensions (Marketplace) — Khuyên dùng
+
+Sau khi extension đã được publish, bạn chỉ cần:
+
+1. Mở VS Code, bấm `Ctrl+Shift+X` (hoặc `Cmd+Shift+X` trên macOS) để mở bảng **Extensions**.
+2. Tìm kiếm từ khóa: **MonRip** hoặc **MonRip VS Code Themes**.
+3. Bấm **Install**.
+4. Mở **Preferences: Color Theme** (`Ctrl+K Ctrl+T`), chọn một theme bắt đầu bằng **MonRip -**.
+
+### Cách 2: Cài từ file `.vsix` (phát triển / cài thủ công)
+
+Nếu bạn đang tự build từ mã nguồn:
+
+```bash
+# 1. Cài dependencies (khóa phiên bản theo yarn.lock)
+yarn install --frozen-lockfile
+
+# 2. Build ra file theme JSON trong thư mục themes/
+yarn build
+
+# 3. Đóng gói thành file .vsix
+yarn package
+```
+
+4. Trong VS Code, chạy lệnh **Extensions: Install from VSIX...**, chọn file `build/monrip-vscode-themes.vsix`.
+5. Mở **Preferences: Color Theme**, chọn **MonRip - Ivory**, **MonRip - Obsidian** hoặc **MonRip - Vibrant**.
+
+---
+
+## Liên quan đến mã nguồn cũ
+
+Dự án này từng được tách ra từ bộ mã nguồn của [primer/github-vscode-theme](https://github.com/primer/github-vscode-theme) (một theme mã nguồn mở cho VS Code). Trong quá trình tách independente:
+
+- Các file theme mặc định của VS Code (`dark-*.json`, `light-*.json`, v.v.) đã được xóa khỏi thư mục `themes/`.
+- Thư mục mã nguồn cũ (`src/classic/`) đã được loại bỏ hoàn toàn.
+- File VSIX cũ không liên quan (`build/github-vscode-theme.vsix`) đã được xóa.
+- Lịch sử thay đổi (`CHANGELOG.md`) đã được làm sạch, chỉ giữ lại phiên bản của MonRip.
+- Các tài liệu tham khảo cũ trong thư mục `docs/` và `.github/` được giữ lại cho mục đích trích dẫn nguồn gốc.
+
+**Tóm lại:** Mã nguồn hiện tại của MonRip là viết lại hoàn toàn, tự định nghĩa bảng màu và quy tắc cú pháp riêng, **không nạp palette hay quy tắc từ theme cũ**.
+
+---
+
+## Cấu trúc mã nguồn
+
+```
+themes/                      ← File JSON theme đã build, được VS Code đọc
+├── monrip-ivory-color-theme.json
+├── monrip-obsidian-color-theme.json
+└── monrip-vibrant-color-theme.json
+
+src/                         ← Mã nguồn gốc dùng để build theme
+├── index.js                 ← Script build: đọc cấu hình MonRip, xuất file JSON
+└── monrip/
+    ├── colors/              ← Bảng màu giao diện riêng từng theme
+    │   ├── ivory.js
+    │   ├── obsidian.js
+    │   └── vibrant.js
+    ├── ivory.js             ← Cấu hình tổng hợp MonRip - Ivory
+    ├── obsidian.js          ← Cấu hình tổng hợp MonRip - Obsidian
+    ├── vibrant.js           ← Cấu hình tổng hợp MonRip - Vibrant
+    ├── syntax.js            ← Quy tắc màu cú pháp (TextMate rules)
+    ├── theme.js             ← Bộ tạo theme: kết hợp màu UI + quy tắc cú pháp + semantic colors
+    └── validate.js          ← Script kiểm tra tính hợp lệ của file đầu ra
+```
+
+---
 
 ## Phát triển
 
-Màu giao diện được khai báo trong `src/monrip/colors/`; quy tắc cú pháp được khai báo trong `src/monrip/syntax.js`. Bộ tạo riêng trong `src/monrip/theme.js` kết hợp các định nghĩa này, không nạp palette hay quy tắc từ theme khác.
+```bash
+# Cài công cụ cần thiết (vsce, nodemon…)
+yarn install --frozen-lockfile
 
-**Terminal background** (`terminal.background`) đã được đồng bộ 100% với `sideBar.background` là `#F0EFEA`.
-**Peek View colors** (Go To Definition/F12, Go to References/Shift+F12) đã được thêm: `peekViewEditor.background`, `peekViewResult.background`, `peekViewEditor.matchHighlightBackground`, `peekViewResult.matchHighlightBackground`.
+# Sinh file theme JSON từ mã nguồn
+yarn build
 
-Chạy `yarn build` để tạo ba file VS Code đọc trong `themes/`, rồi chạy `yarn check:monrip` để kiểm tra đầu ra. Khi thử trong Extension Development Host, nhấn **F5** và chọn theme MonRip. Hướng dẫn chi tiết nằm trong [docs/test-themes-with-f5-and-yarn.md](./docs/test-themes-with-f5-and-yarn.md).
+# Kiểm tra đầu ra có đúng chuẩn không
+yarn check:monrip
+
+# Đóng gói thành file .vsix để cài hoặc chia sẻ
+yarn package
+```
+
+Khi thử nghiệm trong **Extension Development Host** (bấm `F5`), hãy chạy `yarn build` trước khi mở cửa sổ thử nghiệm, sau đó chọn theme MonRip trong bộ chọn Color Theme.
+
+---
+
+## Đóng góp
+
+Mọi đóng góp đều được欢迎. Vui lòng:
+
+1. Fork repository.
+2. Tạo nhánh mới cho tính năng/sửa lỗi của bạn.
+3. Gửi Pull Request với mô tả chi tiết thay đổi.
+
+---
 
 ## Giấy phép
 
-Xem [LICENSE](./LICENSE) để biết điều khoản sử dụng. Lịch sử Git của repository vẫn có thể chứa các phiên bản nguồn trước khi dự án được tách độc lập.
+Dự án được cấp phép theo giấy phép [MIT](./LICENSE).
+
+Xem thêm lịch sử chi tiết trong [CHANGELOG.md](./CHANGELOG.md).
