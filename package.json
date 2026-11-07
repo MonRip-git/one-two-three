@@ -2,7 +2,7 @@
   "name": "monrip-vscode-themes",
   "displayName": "MonRip VS Code Themes",
   "description": "Three original MonRip color themes for Visual Studio Code",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "publisher": "MonRip-vscode",
   "license": "MIT",
   "galleryBanner": {
