@@ -49,6 +49,22 @@ yarn package
 4. Trong VS Code, chạy lệnh **Extensions: Install from VSIX...**, chọn file `build/monrip-vscode-themes.vsix`.
 5. Mở **Preferences: Color Theme**, chọn **MonRip - Ivory**, **MonRip - Obsidian** hoặc **MonRip - Vibrant**.
 
+### Cách 3: Đóng gói file `.vsix` ngay bằng `npx` (không cần cài yarn)
+
+Nếu bạn không muốn cài đặt `yarn` toàn hệ thống, hãy dùng `npx` để chạy `vsce` trực tiếp:
+
+```bash
+# Cài dependencies từ npm (tùy chọn, nếu cần node_modules)
+npm install
+
+# Đóng gói trực tiếp thành file .vsix
+npx vsce package -o ./build/monrip-vscode-themes.vsix
+```
+
+File `.vsix` sẽ được sinh tại `build/monrip-vscode-themes.vsix`. Sau đó cài đặt qua **Extensions: Install from VSIX...** trong VS Code.
+
+Lưu ý: `npx` sẽ tải `vsce` lần đầu nếu chưa có trong cache.
+
 ---
 
 ## Liên quan đến mã nguồn cũ
