@@ -238,6 +238,10 @@ module.exports = {
   "diffEditor.removedTextBackground": "#A3423A33",
   "diffEditor.insertedLineBackground": "#3E71491F",
   "diffEditor.removedLineBackground": "#A3423A1F",
+  "peekViewEditor.background": "#F0EFEA",
+  "peekViewResult.background": "#E8E6DF",
+  "peekViewEditor.matchHighlightBackground": "#C1AC8066",
+  "peekViewResult.matchHighlightBackground": "#C1AC8066",
   "settings.headerForeground": "#34312B",
   "settings.modifiedItemIndicator": "#765522"
 };
