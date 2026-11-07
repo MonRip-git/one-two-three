@@ -6,12 +6,3 @@
 /package-lock.json
 /src/
 /build/
-themes/dark-colorblind.json
-themes/dark-default.json
-themes/dark-dimmed.json
-themes/dark-high-contrast.json
-themes/dark.json
-themes/light-colorblind.json
-themes/light-default.json
-themes/light-high-contrast.json
-themes/light.json
