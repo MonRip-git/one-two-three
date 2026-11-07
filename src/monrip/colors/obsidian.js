@@ -57,7 +57,7 @@ module.exports = {
   "activityBar.activeBorder": "#D9A441",
   "activityBarBadge.background": "#D9A441",
   "activityBarBadge.foreground": "#11161C",
-  "sideBar.background": "#191F26",
+  "sideBar.background": "#11161C",
   "sideBar.foreground": "#E6E1D8",
   "sideBar.border": "#303A45",
   "sideBarTitle.foreground": "#E6E1D8",
