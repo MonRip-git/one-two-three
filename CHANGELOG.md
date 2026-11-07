@@ -2,6 +2,14 @@
 
 > Historical entries below document the upstream GitHub theme project before the MonRip source was separated. They are retained for attribution and are not release notes for the standalone MonRip themes.
 
+## 1.1.1
+
+### Patch Changes
+
+- Sync terminal background (`terminal.background`) to match sideBar.background (`#F0EFEA`).
+- Add Peek View colors (`peekViewEditor.background`, `peekViewResult.background`, `peekViewEditor.matchHighlightBackground`, `peekViewResult.matchHighlightBackground`) for Go To Definition/F12 and Go to References/Shift+F12.
+- Fix color contrast for Peek View highlight color (`#C1AC8066`).
+
 ## 6.3.5
 
 ### Patch Changes

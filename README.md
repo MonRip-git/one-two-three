@@ -16,6 +16,9 @@ Ba theme MonRip độc lập cho Visual Studio Code:
 
 Màu giao diện được khai báo trong `src/monrip/colors/`; quy tắc cú pháp được khai báo trong `src/monrip/syntax.js`. Bộ tạo riêng trong `src/monrip/theme.js` kết hợp các định nghĩa này, không nạp palette hay quy tắc từ theme khác.
 
+**Terminal background** (`terminal.background`) đã được đồng bộ 100% với `sideBar.background` là `#F0EFEA`.
+**Peek View colors** (Go To Definition/F12, Go to References/Shift+F12) đã được thêm: `peekViewEditor.background`, `peekViewResult.background`, `peekViewEditor.matchHighlightBackground`, `peekViewResult.matchHighlightBackground`.
+
 Chạy `yarn build` để tạo ba file VS Code đọc trong `themes/`, rồi chạy `yarn check:monrip` để kiểm tra đầu ra. Khi thử trong Extension Development Host, nhấn **F5** và chọn theme MonRip. Hướng dẫn chi tiết nằm trong [docs/test-themes-with-f5-and-yarn.md](./docs/test-themes-with-f5-and-yarn.md).
 
 ## Giấy phép
