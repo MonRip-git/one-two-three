@@ -156,7 +156,7 @@ module.exports = {
   "scrollbarSlider.hoverBackground": "#756F6188",
   "scrollbarSlider.activeBackground": "#756F61AA",
   "terminal.foreground": "#201B15",
-  "terminal.background": "#FAFAF8",
+  "terminal.background": "#F0EFEA",
   "terminal.ansiBlack": "#40382D",
   "terminal.ansiRed": "#B21F16",
   "terminal.ansiGreen": "#246E2C",
