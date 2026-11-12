@@ -4,5 +4,5 @@ const colorOverrides = require("./colors/vibrant");
 module.exports = createTheme({
   name: "MonRip - Vibrant",
   colors: colorOverrides,
-  syntax: require("./syntax").vibrant,
+  syntax: require("./syntax/vibrant"),
 });

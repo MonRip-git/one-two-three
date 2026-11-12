@@ -4,9 +4,9 @@ Ba theme được tạo hoàn toàn từ các định nghĩa MonRip trong `src/m
 
 | Theme | Nguồn màu | Nguồn cú pháp |
 |---|---|---|
-| MonRip - Ivory | `colors/ivory.js` | `syntax.js` |
-| MonRip - Obsidian | `colors/obsidian.js` | `syntax.js` |
-| MonRip - Vibrant | `colors/vibrant.js` | `syntax.js` |
+| MonRip - Ivory | `colors/ivory.js` | `syntax/ivory.js` |
+| MonRip - Obsidian | `colors/obsidian.js` | `syntax/obsidian.js` |
+| MonRip - Vibrant | `colors/vibrant.js` | `syntax/vibrant.js` |
 
 ```mermaid
 flowchart LR

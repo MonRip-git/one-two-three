@@ -4,7 +4,7 @@
 |---|---|
 | `src/index.js` | Tạo ba theme và ghi JSON đầu ra. |
 | `src/monrip/theme.js` | Kết hợp màu UI, TextMate rules và semantic token colors. |
-| `src/monrip/syntax.js` | Bảng màu cú pháp do MonRip định nghĩa cho ba theme. |
+| `src/monrip/syntax/` | Thư mục chứa bảng màu cú pháp riêng từng theme (`ivory.js`, `obsidian.js`, `vibrant.js`). |
 | `src/monrip/ivory.js` | Cấu hình MonRip - Ivory. |
 | `src/monrip/obsidian.js` | Cấu hình MonRip - Obsidian. |
 | `src/monrip/vibrant.js` | Cấu hình MonRip - Vibrant. |

@@ -15,7 +15,7 @@ module.exports = {
   "keybindingLabel.foreground": "#34312B",
   "button.background": "#3E7149",
   "button.foreground": "#FFF8EB",
-  "button.hoverBackground": "#1E442A",
+  "button.hoverBackground": "#2E5A39",
   "button.secondaryBackground": "#D3C4A5",
   "button.secondaryForeground": "#34312B",
   "button.secondaryHoverBackground": "#C1AC80",

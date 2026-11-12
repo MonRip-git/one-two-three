@@ -51,7 +51,11 @@
     ]
   },
   "devDependencies": {
+    "eslint": "^8.57.0",
+    "eslint-config-prettier": "^9.1.0",
+    "jest": "^29.7.0",
     "nodemon": "^2.0.3",
+    "prettier": "^3.2.5",
     "vsce": "^1.100.1",
     "yarn": "^1.22.22"
   },
@@ -59,6 +63,8 @@
     "start": "nodemon --watch src src/index.js",
     "build": "node src/index.js && mkdir -p build",
     "check:monrip": "node src/monrip/validate.js",
+    "lint": "eslint src --ext .js",
+    "test": "jest",
     "package": "vsce package -o ./build/monrip-vscode-themes.vsix"
   },
   "publishConfig": {
