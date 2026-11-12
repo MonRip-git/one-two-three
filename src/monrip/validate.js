@@ -3,7 +3,7 @@ const fs = require("fs");
 const packageJson = require("../../package.json");
 
 const expected = [
-  ["MonRip - Ivory", "./themes/monrip-ivory-color-theme.json", 245],
+  ["MonRip - Ivory", "./themes/monrip-ivory-color-theme.json", 305],
   ["MonRip - Obsidian", "./themes/monrip-obsidian-color-theme.json", 245],
   ["MonRip - Vibrant", "./themes/monrip-vibrant-color-theme.json", 245],
 ];
