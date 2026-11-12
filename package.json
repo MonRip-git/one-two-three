@@ -1,6 +1,6 @@
 {
   "name": "monrip-vscode-themes",
-  "displayName": "MonRip VS Code Themes",
+  "description": "Three original MonRip color themes for Visual Studio Code (Ivory, Obsidian, Vibrant)",
   "description": "Three original MonRip color themes for Visual Studio Code",
   "version": "1.0.2",
   "publisher": "MonRip-vscode",
@@ -62,6 +62,7 @@
   "scripts": {
     "start": "nodemon --watch src src/index.js",
     "build": "node src/index.js && mkdir -p build",
+    "build:package": "npm run build && npx vsce package -o ./build/monrip-vscode-themes.vsix",
     "check:monrip": "node src/monrip/validate.js",
     "lint": "eslint src --ext .js",
     "test": "jest",

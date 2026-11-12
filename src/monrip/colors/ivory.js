@@ -289,7 +289,7 @@ module.exports = {
   "problems.infoIcon.foreground": "#356A91",
   "panel.dropBorder": "#765522",
   "panelTitle.inactiveBorder": "#B9B2A4",
-  "extensionButton.prominentBackground": "#765522",
+  "extensionButton.prominentBackground": "#3E7149",
   "extensionButton.prominentForeground": "#FFF8EB",
   "extensionButton.prominentHoverBackground": "#614A1A",
   "welcomePage.background": "#FAFAF8",

@@ -91,8 +91,11 @@ Lệnh build của dự án là `node src/index.js && mkdir -p build`. Tác vụ
 - **F5:** build trước khi khởi chạy vì cấu hình hiện tại có `preLaunchTask`.
 - **Sau khi sửa nguồn trong lúc Host đang mở:** chạy `yarn build`, rồi reload Extension Development Host.
 - **Cài hoặc chia sẻ:** chạy `yarn build` và `yarn package`, sau đó cài `build/monrip-vscode-themes.vsix` bằng lệnh **Extensions: Install from VSIX...**.
+- **Nếu muốn gộp hai bước trên thành một lệnh:** chạy `npm run build:package` (vừa build nguồn, vừa đóng gói `.vsix`).
 
 Không cần tạo VSIX sau mỗi lần chỉnh nếu chỉ đang thử bằng Extension Development Host.
+
+**Lưu ý sau khi cài `.vsix`:** VS Code cache màu trong RAM, nên sau khi cài gói mới bạn phải chọn **Developer: Reload Window** (`Ctrl+Shift+P`) mới thấy màu nút bấm thay đổi (ví dụ Ivory đổi sang xanh `#3E7149`).
 
 ## Nếu theme không xuất hiện
 
