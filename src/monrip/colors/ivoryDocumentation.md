@@ -23,3 +23,23 @@ Bảng màu dựa vào giao diện của file src/monrip/colors/ivory.js để t
 | 18 | `button.hoverBackground` | `● #2E5A39`<br>Xanh lá đậm | **Tác dụng:** Màu nền khi di chuột qua nút bấm chính.<br>**Hiệu ứng:** Tối hơn một chút so với màu nền gốc để tạo phản hồi thị giác. |
 | 19 | `button.secondaryBackground` | `● #D3C4A5`<br>Vàng cát | **Tác dụng:** Màu nền cho các nút bấm phụ (Secondary Button).<br>**Triết lý:** Màu trung tính hơn để phân cấp độ quan trọng so với nút chính. |
 | 20 | `button.secondaryForeground` | `● #34312B`<br>Đen xám mực | **Tác dụng:** Màu chữ trên các nút bấm phụ.<br>**Độ tương phản:** Đảm bảo khả năng đọc tốt trên nền vàng cát. |
+| 21 | `button.secondaryHoverBackground` | `● #C1AC80`<br>Vàng đồng nhạt | **Tác dụng:** Màu nền khi di chuột qua nút phụ.<br>**Chi tiết:** Tạo hiệu ứng nhấn nhẹ để người dùng biết nút có thể tương tác. |
+| 22 | `checkbox.background` | `● #E2DFD7`<br>Xám ấm | **Vị trí:** Nền của các ô tích chọn (Checkbox).<br>**Triết lý:** Màu trung tính để không làm xao nhãng khi lướt qua danh sách cài đặt. |
+| 23 | `checkbox.border` | `● #B9B2A4`<br>Nâu tro nhạt | **Tác dụng:** Viền của ô Checkbox.<br>**Chi tiết:** Đồng bộ với hệ thống viền (border) chung của theme. |
+| 24 | `dropdown.background` | `● #F1E8D6`<br>Vàng kem nhạt | **Vị trí:** Nền của các danh sách thả xuống (Dropdown).<br>**Triết lý:** Màu kem ấm tạo sự tách biệt nhẹ với nền trắng của Editor. |
+| 25 | `dropdown.foreground` | `● #34312B`<br>Đen xám mực | **Tác dụng:** Màu chữ trong danh sách Dropdown. |
+| 26 | `dropdown.border` | `● #D5C7A8`<br>Vàng cát đậm | **Tác dụng:** Viền bao quanh menu Dropdown. |
+| 27 | `dropdown.listBackground` | `● #F1E8D6`<br>Vàng kem nhạt | **Tác dụng:** Nền của danh sách các lựa chọn khi mở Dropdown. |
+| 28 | `input.placeholderForeground` | `● #666054`<br>Nâu xám đậm | **Vị trí:** Chữ gợi ý trong ô nhập liệu.<br>**Triết lý:** Đủ rõ để đọc nhưng đủ mờ để không bị nhầm với dữ liệu đã nhập. |
+| 29 | `menu.background` | `● #F1E8D6`<br>Vàng kem nhạt | **Vị trí:** Nền của các menu chuột phải hoặc menu thanh công cụ.<br>**Triết lý:** Tạo cảm giác như các lớp giấy chồng lên nhau. |
+| 30 | `menu.border` | `● #D5C7A8`<br>Vàng cát đậm | **Tác dụng:** Viền khung menu. |
+| 31 | `menu.foreground` | `● #34312B`<br>Đen xám mực | **Tác dụng:** Màu chữ các mục trong menu. |
+| 32 | `menu.selectionBackground` | `● #E8D08A`<br>Vàng mật ong | **Tác dụng:** Màu nền khi di chuột qua một mục trong menu.<br>**Triết lý:** Màu vàng ấm nổi bật giúp định vị lựa chọn nhanh chóng. |
+| 33 | `menu.selectionBorder` | `● #D5C7A8`<br>Vàng cát đậm | **Tác dụng:** Viền của mục đang được chọn trong menu. |
+| 34 | `menu.selectionForeground` | `● #34312B`<br>Đen xám mực | **Tác dụng:** Màu chữ của mục đang được chọn. |
+| 35 | `menu.separatorBackground` | `● #D5C7A8`<br>Vàng cát đậm | **Tác dụng:** Đường kẻ phân chia các nhóm chức năng trong menu. |
+| 36 | `input.background` | `● #E2DFD7`<br>Xám ấm | **Vị trí:** Nền của các ô nhập liệu (Input box).<br>**Triết lý:** Màu hơi trầm xuống so với nền chính để tạo cảm giác "hõm" vào, dễ nhận diện là vùng nhập dữ liệu. |
+| 37 | `input.foreground` | `● #34312B`<br>Đen xám mực | **Tác dụng:** Màu chữ khi người dùng nhập vào ô Input. |
+| 38 | `input.border` | `● #B9B2A4`<br>Nâu tro nhạt | **Tác dụng:** Viền mặc định của ô Input khi chưa được focus. |
+| 39 | `badge.background` | `● #765522`<br>Nâu vàng đậm | **Vị trí:** Nền của các huy hiệu số lượng (ví dụ: số file thay đổi trong Git).<br>**Triết lý:** Màu đậm, đặc trưng của phong cách Ivory để gây chú ý. |
+| 40 | `badge.foreground` | `● #FFF8EB`<br>Trắng kem | **Tác dụng:** Số hiển thị bên trong Badge.<br>**Độ tương phản:** Đảm bảo chữ số nhỏ vẫn cực kỳ rõ nét. |
