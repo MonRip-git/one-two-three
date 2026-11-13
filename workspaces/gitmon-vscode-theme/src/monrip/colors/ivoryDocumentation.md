@@ -1,0 +1,1 @@
+| 10 | textCodeBlock.background: #E8E6DF - màu nền cho khối code (code block bg) | HTML: <pre style="background:#E8E6DF"><code>const x = 10;</code></pre> |

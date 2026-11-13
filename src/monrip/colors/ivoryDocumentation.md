@@ -2,67 +2,86 @@
 
 Bảng màu sắc đầy đủ cho theme gitmon-vscode-theme. File có 300 dòng (lines 1-300).
 
-| STT | Chức năng (Màu sắc) | Vùng màu |
+| STT | Chức năng (Màu sắc) | Chức năng cụ thể |
 |-----|----------------------|----------|
-| 2 | focusBorder: #5C4A2E - màu cho đường chỉ viền khi focus | Chữ/general |
-| 3 | foreground: #34312B - màu chính cho chữ | Chữ/general |
-| 4 | descriptionForeground: #615C52 - màu chữ mô tả | Chữ/general |
-| 5 | errorForeground: #A3423A - màu cho thông báo lỗi | Chữ/general |
-| 6 | textLink.foreground: #356A91 - màu cho chữ liên kết | Chữ/general |
-| 7 | textLink.activeForeground: #356A91 - màu cho chữ liên kết hoạt động | Chữ/general |
-| 8 | textBlockQuote.background: #F0EFEA - màu nền cho blockquote | Chữ/general |
-| 9 | textBlockQuote.border: #B9B2A4 - màu viền cho blockquote | Chữ/general |
-| 10 | textCodeBlock.background: #E8E6DF - màu nền cho khối code | Chữ/general |
-| 11 | textPreformat.foreground: #34312B - màuForeground cho text preformat | Chữ/general |
-| 12 | textPreformat.background: #E8E6DF - màu nền cho text preformat | Chữ/general |
-| 13 | textSeparator.foreground: #B9B2A4 - màuForeground cho separator | Chữ/general |
-| 14 | icon.foreground: #615C52 - màu icon | Chữ/general |
-| 15 | keybindingLabel.foreground: #34312B - màu label phím nhanh | Chữ/general |
-| 16 | button.background: #3E7149 - màu định nghĩa | Nút bấm |
-| 17 | button.foreground: #FFF8EB - màu định nghĩa | Nút bấm |
-| 18 | button.hoverBackground: #2E5A39 - màu định nghĩa | Nút bấm |
-| 19 | button.secondaryBackground: #D3C4A5 - màu định nghĩa | Nút bấm |
-| 20 | button.secondaryForeground: #34312B - màu định nghĩa | Nút bấm |
-| 21 | button.secondaryHoverBackground: #C1AC80 - màu định nghĩa | Nút bấm |
-| 22 | checkbox.background: #E2DFD7 - màu nền checkbox | Checkbox/Dropdown |
-| 23 | checkbox.border: #B9B2A4 - màu viền checkbox | Checkbox/Dropdown |
-| 24 | dropdown.background: #F1E8D6 - màu nền dropdown | Checkbox/Dropdown |
-| 25 | dropdown.foreground: #34312B - màu chữ dropdown | Checkbox/Dropdown |
-| 26 | dropdown.border: #D5C7A8 - màu viền dropdown | Checkbox/Dropdown |
-| 27 | dropdown.listBackground: #F1E8D6 - màu nền danh sách dropdown | Checkbox/Dropdown |
-| 28 | input.placeholderForeground: #666054 - màu placeholder input | Input/Menu |
-| 29 | menu.background: #F1E8D6 - màu nền menu | Input/Menu |
-| 30 | menu.border: #D5C7A8 - màu viền menu | Input/Menu |
-| 31 | menu.foreground: #34312B - màu chữ menu | Input/Menu |
-| 32 | menu.selectionBackground: #E8D08A - màu nền chọn menu | Input/Menu |
-| 33 | menu.selectionBorder: #D5C7A8 - màu viền chọn menu | Input/Menu |
-| 34 | menu.selectionForeground: #34312B - màu chữ chọn menu | Input/Menu |
-| 35 | menu.separatorBackground: #D5C7A8 - màu nền phân cách menu | Input/Menu |
-| 36 | input.background: #E2DFD7 - màu nền input | Input/Menu |
-| 37 | input.foreground: #34312B - màu chữ input | Input/Menu |
-| 38 | input.border: #B9B2A4 - màu viền input | Input/Menu |
-| 39 | badge.background: #765522 - màu nền badge | List/Progress |
-| 40 | badge.foreground: #FFF8EB - màu chữ badge | List/Progress |
-| 41 | progressBar.background: #765522 - màu nền thanh tiến trình | List/Progress |
-| 42 | list.activeSelectionBackground: #D4B86E - màu nền chọn list hoạt động | List/Progress |
-| 43 | list.activeSelectionForeground: #34312B - màuForeground chọn list hoạt động | List/Progress |
-| 44 | list.focusBackground: #D4B86E - màu nền focus list | List/Progress |
-| 45 | list.focusForeground: #34312B - màuForeground focus list | List/Progress |
-| 46 | list.inactiveSelectionBackground: #E8D08A - màu nền chọn list không hoạt động | List/Progress |
-| 47 | list.inactiveSelectionForeground: #34312B - màuForeground chọn list không hoạt động | List/Progress |
-| 48 | list.inactiveFocusBackground: #D4B86E - màu nền focus list không hoạt động | List/Progress |
-| 49 | list.hoverBackground: #E0D2B0 - màuHover nền list | List/Progress |
-| 50 | list.hoverForeground: #34312B - màuForeground hover list | List/Progress |
-| 51 | list.highlightForeground: #765522 - màu highlight cho list | List/Progress |
-| 52 | tree.indentGuidesStroke: #B9B2A4 - màu viền dẫn cây | List/Progress |
-| 53 | activityBar.background: #FAFAF8 - màu nền activity bar | ThànhSidebar/Active |
-| 54 | activityBar.foreground: #34312B - màuForeground activity bar | ThànhSidebar/Active |
-| 55 | activityBar.inactiveForeground: #615C52 - màuForeground activity bar không hoạt động | ThànhSidebar/Active |
-| 56 | activityBar.border: #B9B2A4 - màu định nghĩa | ThànhSidebar/Active |
-| 57 | activityBar.activeBorder: #765522 - màu định nghĩa | ThànhSidebar/Active |
-| 58 | activityBarBadge.background: #765522 - màu định nghĩa | ThànhSidebar/Active |
-| 59 | activityBarBadge.foreground: #FFF8EB - màu định nghĩa | ThànhSidebar/Active |
-| 60 | sideBar.background: #F0EFEA - màu định nghĩa | ThànhSidebar/Active |
+| 2 | focusBorder: #5C4A2E - màu cho đường chỉ viền khi focus (focus border) | xem cụ thể
+
+<details>
+<summary>👆 Nhấn để xem chi tiết</summary>
+
+### Hiểu cách hoạt động của focusBorder
+
+- __Nhấp chuột__ vào ô nhập liệu (`<input>`)
+- Hoặc __di chuyển tab__ đến ô nhập liệu
+- → Viền của ô sẽ chuyển sang màu `#5C4A2E` (màu nâu đậm)
+
+**Mã CSS minh họa:**
+```css
+input:focus {
+  border-color: #5C4A2E;
+}
+```
+
+</details>
+|
+| 3 | foreground: #34312B - màu chính cho chữ (text) | HTML: <p><span style="color:#34312B">Hello World</span></p> |
+| 4 | descriptionForeground: #615C52 - màu chữ mô tả | HTML: <p class="desc"><span style="color:#615C52">Mô tả</span></p> |
+| 5 | errorForeground: #A3423A - màu cho thông báo lỗi (error) | HTML: <p class="error"><span style="color:#A3423A">Lỗi: Thông tin không hợp lệ</span></p> |
+| 6 | textLink.foreground: #356A91 - màu cho chữ liên kết (link text) | HTML: <a href="#" style="color:#356A91">Đây là liên kết</a> |
+| 7 | textLink.activeForeground: #356A91 - màu cho chữ liên kết hoạt động (active link) | HTML: <a href="#" class="active" style="color:#356A91">Liên kết đang active</a> |
+| 8 | textBlockQuote.background: #F0EFEA - màu nền cho blockquote (blockquote bg) | HTML: <blockquote style="background:#F0EFEA">Đây là blockquote</blockquote> |
+| 9 | textBlockQuote.border: #B9B2A4 - màu viền cho blockquote (blockquote border) | HTML: <blockquote style="border-left: 3px solid #B9B2A4">Đây là blockquote với viền</option></blockquote> |
+| 10 | textCodeBlock.background: #E8E6DF - màu nền cho khối code (code block bg) | HTML: <pre style="background:#E8E6DF"><code>const x = 10;</code></pre> |
+| 11 | textPreformat.foreground: #34312B - màuForeground cho text preformat (preformat fg) | HTML: <pre style="color:#34312B">Đây là text preformat</pre> |
+| 12 | textPreformat.background: #E8E6DF - màu nền cho text preformat (preformat bg) | HTML: <pre style="background:#E8E6DF">Đây là text preformat với nền màu nền</pre> |
+| 13 | textSeparator.foreground: #B9B2A4 - màuForeground cho separator (separator fg) | HTML: <hr style="border-top: 1px solid #B9B2A4"> |
+| 14 | icon.foreground: #615C52 - màu icon (icon) | HTML: <i class="icon" style="color:#615C52">📁</i> |
+| 15 | keybindingLabel.foreground: #34312B - màu label phím nhanh (keybinding) | HTML: <kbd style="color:#34312B">Ctrl + S</kbd> |
+| 16 | button.background: #3E7149 - màu nền nút bấm (button bg) | HTML: <button style="background:#3E7149">Nút bấm</button> |
+| 17 | button.foreground: #FFF8EB - màu chữ nút bấm (button fg) | HTML: <button style="color:#FFF8EB">Nút bấm</button> |
+| 18 | button.hoverBackground: #2E5A39 - màuHover nền nút bấm (button hover bg) | HTML: <button style="background:#2E5A39" onmouseover="this.style.background='#2E5A39'">Hover</button> |
+| 19 | button.secondaryBackground: #D3C4A5 - màu nền nút bấm phụ (button secondary bg) | HTML: <button style="background:#D3C4A5">Nút phụ</button> |
+| 20 | button.secondaryForeground: #34312B - màu chữ nút bấm phụ (button secondary fg) | HTML: <button style="color:#34312B">Nút phụ</button> |
+| 21 | button.secondaryHoverBackground: #C1AC80 - màuHover nền nút bấm phụ (button secondary hover bg) | HTML: <button style="background:#C1AC80" onmouseover="this.style.background='#C1AC80'">Nút phụ</button> |
+| 22 | checkbox.background: #E2DFD7 - màu nền checkbox (checkbox bg) | HTML: <input type="checkbox" style="background:#E2DFD7"> |
+| 23 | checkbox.border: #B9B2A4 - màu viền checkbox (checkbox border) | HTML: <input type="checkbox" style="border:1px solid #B9B2A4"> |
+| 24 | dropdown.background: #F1E8D6 - màu nền dropdown (dropdown bg) | HTML: <select><option style="background:#F1E8D6">Lựa chọn</option></select> |
+| 25 | dropdown.foreground: #34312B - màu chữ dropdown (dropdown fg) | HTML: <select><option style="color:#34312B">Lựa chọn</option></select> |
+| 26 | dropdown.border: #D5C7A8 - màu viền dropdown (dropdown border) | HTML: <select><option style="border:1px solid #D5C7A8">Lựa chọn</option></select> |
+| 27 | dropdown.listBackground: #F1E8D6 - màu nền danh sách dropdown (dropdown list bg) | HTML: <ul style="background:#F1E8D6"><li>Danh sách dropdown</li></ul> |
+| 28 | input.placeholderForeground: #666054 - màu placeholder input (input placeholder fg) | HTML: <input placeholder="Nhập văn bản..." style="color:#666054"> |
+| 29 | menu.background: #F1E8D6 - màu nền menu (menu bg) | HTML: <ul class="menu" style="background:#F1E8D6"><li>Menu item</li></ul> |
+| 30 | menu.border: #D5C7A8 - màu viền menu (menu border) | HTML: <ul class="menu" style="border:1px solid #D5C7A8"><li>Menu item</li></ul> |
+| 31 | menu.foreground: #34312B - màu chữ menu (menu fg) | HTML: <ul class="menu"><li style="color:#34312B">Menu item</li></ul> |
+| 32 | menu.selectionBackground: #E8D08A - màu nền chọn menu (menu selection bg) | HTML: <ul class="menu"><li style="background:#E8D08A">Item đã chọn</li></ul> |
+| 33 | menu.selectionBorder: #D5C7A8 - màu viền chọn menu (menu selection border) | HTML: <ul class="menu"><li style="border:1px solid #D5C7A8">Item đã chọn</li></ul> |
+| 34 | menu.selectionForeground: #34312B - màu chữ chọn menu (menu selection fg) | HTML: <ul class="menu"><li style="color:#34312B">Item đã chọn</li></ul> |
+| 35 | menu.separatorBackground: #D5C7A8 - màu nền phân cách menu (menu separator bg) | HTML: <ul class="menu"><li style="border-top:1px solid #D5C7A8">Phân cách</li></ul> |
+| 36 | input.background: #E2DFD7 - màu nền input (input bg) | HTML: <input style="background:#E2DFD7"> |
+| 37 | input.foreground: #34312B - màu chữ input (input fg) | HTML: <input style="color:#34312B"> |
+| 38 | input.border: #B9B2A4 - màu viền input (input border) | HTML: <input style="border:1px solid #B9B2A4"> |
+| 39 | badge.background: #765522 - màu nền badge (badge bg) | HTML: <span class="badge" style="background:#765522">Badge</span> |
+| 40 | badge.foreground: #FFF8EB - màu chữ badge (badge fg) | HTML: <span class="badge" style="color:#FFF8EB">Badge</span> |
+| 41 | progressBar.background: #765522 - màu nền thanh tiến trình (progress bar bg) | HTML: <div class="progress-bar" style="background:#765522"></div> |
+| 42 | list.activeSelectionBackground: #D4B86E - màu nền chọn list hoạt động (list active sel bg) | HTML: <li style="background:#D4B86E">Item đang chọn</li> |
+| 43 | list.activeSelectionForeground: #34312B - màuForeground chọn list hoạt động (list active sel fg) | HTML: <li style="color:#34312B">Item đang chọn</li> |
+| 44 | list.focusBackground: #D4B86E - màu nền focus list (list focus bg) | HTML: <li style="background:#D4B86E">Item đang focus</li> |
+| 45 | list.focusForeground: #34312B - màuForeground focus list (list focus fg) | HTML: <li style="color:#34312B">Item đang focus</li> |
+| 46 | list.inactiveSelectionBackground: #E8D08A - màu nền chọn list không hoạt động (list inactive sel bg) | HTML: <li style="background:#E8D08A">Item không active</li> |
+| 47 | list.inactiveSelectionForeground: #34312B - màuForeground chọn list không hoạt động (list inactive sel fg) | HTML: <li style="color:#34312B">Item không active</li> |
+| 48 | list.inactiveFocusBackground: #D4B86E - màu nền focus list không hoạt động (list inactive focus bg) | HTML: <li style="background:#D4B86E">Item không focus</li> |
+| 49 | list.hoverBackground: #E0D2B0 - màuHover nền list (list hover bg) | HTML: <li onmouseover="this.style.background='#E0D2B0'">Item hover</li> |
+| 50 | list.hoverForeground: #34312B - màuForeground hover list (list hover fg) | HTML: <li onmouseover="this.style.color='#34312B'">Item hover</li> |
+| 51 | list.highlightForeground: #765522 - màuHighlight cho list (list highlight fg) | List/Progress |
+| 52 | tree.indentGuidesStroke: #B9B2A4 - màu viền dẫn cây (tree indent guides) | List/Progress |
+| 53 | activityBar.background: #FAFAF8 - màu nền activity bar (activity bar bg) | ThànhSidebar/Active |
+| 54 | activityBar.foreground: #34312B - màuForeground activity bar (activity bar fg) | ThànhSidebar/Active |
+| 55 | activityBar.inactiveForeground: #615C52 - màuForeground activity bar không hoạt động (activity bar inactive fg) | ThànhSidebar/Active |
+| 56 | activityBar.border: #B9B2A4 - màu viền activity bar (activity bar border) | ThànhSidebar/Active |
+| 57 | activityBar.activeBorder: #765522 - màu border active activity bar (activity bar active border) | ThànhSidebar/Active |
+| 58 | activityBarBadge.background: #765522 - màu nền activity bar badge (activity bar badge bg) | ThànhSidebar/Active |
+| 59 | activityBarBadge.foreground: #FFF8EB - màuForeground activity bar badge (activity bar badge fg) | ThànhSidebar/Active |
+| 60 | sideBar.background: #F0EFEA - màu nền side bar (side bar bg) | ThànhSidebar/Active |
 | 61 | sideBar.foreground: #34312B - màu định nghĩa | ThànhSidebar/Active |
 | 62 | sideBar.border: #B9B2A4 - màu định nghĩa | ThànhSidebar/Active |
 | 63 | sideBarTitle.foreground: #34312B - màu định nghĩa | ThànhSidebar/Active |
