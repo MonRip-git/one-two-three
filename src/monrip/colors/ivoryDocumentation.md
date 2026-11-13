@@ -43,3 +43,23 @@ Bảng màu dựa vào giao diện của file src/monrip/colors/ivory.js để t
 | 38 | `input.border` | `● #B9B2A4`<br>Nâu tro nhạt | **Tác dụng:** Viền mặc định của ô Input khi chưa được focus. |
 | 39 | `badge.background` | `● #765522`<br>Nâu vàng đậm | **Vị trí:** Nền của các huy hiệu số lượng (ví dụ: số file thay đổi trong Git).<br>**Triết lý:** Màu đậm, đặc trưng của phong cách Ivory để gây chú ý. |
 | 40 | `badge.foreground` | `● #FFF8EB`<br>Trắng kem | **Tác dụng:** Số hiển thị bên trong Badge.<br>**Độ tương phản:** Đảm bảo chữ số nhỏ vẫn cực kỳ rõ nét. |
+| 41 | `progressBar.background` | `● #765522`<br>Nâu vàng đậm | **Tác dụng:** Màu của thanh tiến trình (Progress bar).<br>**Vị trí:** Xuất hiện khi tải dữ liệu hoặc cập nhật extension. |
+| 42 | `list.activeSelectionBackground` | `● #D4B86E`<br>Vàng mù tạt | **Vị trí:** Nền của mục đang được chọn trong danh sách (List/Tree) khi đang focus.<br>**Triết lý:** Màu vàng ấm nổi bật giúp nhận diện đối tượng đang làm việc. |
+| 43 | `list.activeSelectionForeground` | `● #34312B`<br>Đen xám mực | **Tác dụng:** Màu chữ của mục đang được chọn trong danh sách. |
+| 44 | `list.focusBackground` | `● #D4B86E`<br>Vàng mù tạt | **Tác dụng:** Màu nền của mục đang được focus trong danh sách. |
+| 45 | `list.focusForeground` | `● #34312B`<br>Đen xám mực | **Tác dụng:** Màu chữ của mục đang được focus. |
+| 46 | `list.inactiveSelectionBackground` | `● #E8D08A`<br>Vàng mật ong | **Vị trí:** Nền của mục được chọn nhưng danh sách không được focus.<br>**Triết lý:** Màu nhạt hơn so với Active để biểu thị trạng thái ưu tiên thấp hơn. |
+| 47 | `list.inactiveSelectionForeground` | `● #34312B`<br>Đen xám mực | **Tác dụng:** Màu chữ của mục chọn không focus. |
+| 48 | `list.inactiveFocusBackground` | `● #D4B86E`<br>Vàng mù tạt | **Tác dụng:** Màu nền focus khi danh sách không ở trạng thái active. |
+| 49 | `list.hoverBackground` | `● #E0D2B0`<br>Vàng cát nhạt | **Tác dụng:** Màu nền khi di chuột qua các mục trong danh sách. |
+| 50 | `list.hoverForeground` | `● #34312B`<br>Đen xám mực | **Tác dụng:** Màu chữ khi di chuột qua mục trong danh sách. |
+| 51 | `list.highlightForeground` | `● #765522`<br>Nâu vàng đậm | **Tác dụng:** Màu làm nổi bật các từ khớp với tìm kiếm trong danh sách. |
+| 52 | `tree.indentGuidesStroke` | `● #B9B2A4`<br>Nâu tro nhạt | **Vị trí:** Các đường kẻ hướng dẫn thụt đầu dòng trong cấu trúc cây (File Explorer).<br>**Triết lý:** Mờ nhẹ để hỗ trợ định hướng mà không gây rối mắt. |
+| 53 | `activityBar.background` | `● #FAFAF8`<br>Trắng ngà | **Vị trí:** Nền của thanh Activity Bar (thanh dọc bên trái cùng).<br>**Triết lý:** Đồng bộ với nền chính của Editor để tạo sự liền mạch. |
+| 54 | `activityBar.foreground` | `● #34312B`<br>Đen xám mực | **Tác dụng:** Màu của các icon đang active trên Activity Bar. |
+| 55 | `activityBar.inactiveForeground` | `● #615C52`<br>Nâu xám | **Tác dụng:** Màu của các icon không hoạt động trên Activity Bar. |
+| 56 | `activityBar.border` | `● #B9B2A4`<br>Nâu tro nhạt | **Tác dụng:** Đường viền phân cách Activity Bar với Sidebar. |
+| 57 | `activityBar.activeBorder` | `● #765522`<br>Nâu vàng đậm | **Tác dụng:** Đường chỉ bên cạnh icon đang được chọn để làm nổi bật vị trí hiện tại. |
+| 58 | `activityBarBadge.background` | `● #765522`<br>Nâu vàng đậm | **Tác dụng:** Nền của huy hiệu thông báo trên Activity Bar. |
+| 59 | `activityBarBadge.foreground` | `● #FFF8EB`<br>Trắng kem | **Tác dụng:** Màu chữ/số trên huy hiệu Activity Bar. |
+| 60 | `sideBar.background` | `● #F0EFEA`<br>Xám ngà nhạt | **Vị trí:** Nền của thanh Sidebar (File Explorer, Search, v.v.).<br>**Triết lý:** Hơi trầm hơn Editor một chút để tạo sự phân cấp giao diện. |
