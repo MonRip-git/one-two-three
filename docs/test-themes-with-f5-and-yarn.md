@@ -51,7 +51,9 @@ EACCES: permission denied, symlink
 '../share/nodejs/corepack/dist/pnpm.js' -> '/usr/bin/pnpm'
 ```
 
-Corepack mặc định muốn tạo các shim cạnh chương trình Corepack, ở môi trường này là `/usr/bin`. Đây là thư mục hệ thống thường thuộc quyền quản trị viên. Người dùng Dev Container là `vscode`, không có quyền ghi vào đó, nên việc tạo symbolic link (symlink) thất bại. Do lệnh không tạo được shim, shell tiếp tục báo `yarn: command not found`. Đây là lỗi quyền hệ thống khi cài command shim, không liên quan đến `config.json` hay schema Changesets.
+Corepack mặc định muốn tạo các shim cạnh chương trình Corepack, ở môi trường này là `/usr/bin`. Đây là thư mục hệ thống thường thuộc quyền quản trị viên. Người dùng Dev Container là `vscode`, không có quyền ghi vào đó, nên việc tạo symbolic link (symlink) thất bại. Do lệnh không tạo được shim, shell tiếp tục báo `yarn: command not found` và tác vụ build của VS Code thất bại với **`yarn run build` failed to launch (exit code: 127)**. Đây là lỗi quyền hệ thống khi cài command shim, không liên quan đến `config.json` hay schema Changesets.
+
+> **Dev Container:** `.devcontainer/post-create.sh` đã tự chạy `corepack enable --install-directory "$HOME/.local/bin"`, `corepack prepare yarn@1.22.22 --activate` và `yarn install --frozen-lockfile`. Vì `$HOME/.local/bin` nằm sẵn trong `PATH` của image, Yarn sẽ có lại sau mỗi lần rebuild container và không cần làm tay các bước dưới đây.
 
 Tham số `--install-directory "$HOME/.local/bin"` chuyển vị trí shim sang thư mục cá nhân. Thư mục này thuộc quyền người dùng hiện tại, nên không cần `sudo` và không sửa `/usr/bin`. Lệnh `export PATH=...` thêm nơi đó vào danh sách thư mục mà shell tìm lệnh.
 
