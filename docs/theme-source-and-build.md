@@ -23,11 +23,13 @@ Nguồn màu chỉ chứa các color ID do theme tùy chỉnh. Color ID không �
 ## Build và kiểm tra
 
 ```sh
-yarn build
-yarn check:monrip
+npm run theme:build    # build + check:monrip
+npm run theme:verify   # build + check:monrip + test + lint
 ```
 
-Build tạo đúng ba file theme trong `themes/`. Kiểm tra xác nhận số lượng và tên file, tính hợp lệ của màu, và sự hiện diện của quy tắc cú pháp. Để cài đặt thủ công, chạy thêm `yarn package`.
+Build tạo đúng ba file theme trong `themes/`. Kiểm tra xác nhận số lượng và tên file, tính hợp lệ của màu, sự hiện diện của quy tắc cú pháp, và với Ivory là đủ 971 color ID hiện hành cộng 13 khóa legacy. Để cài đặt thủ công, chạy thêm `npm run theme:package`.
+
+Xem [scripts.md](./scripts.md) để biết toàn bộ lệnh và quy trình.
 
 Chỉnh sửa các file trong `src/monrip/`, build lại, rồi dùng **Developer: Reload Window** trong Extension Development Host để thử thay đổi. Không chỉnh file JSON đầu ra bằng tay.
 

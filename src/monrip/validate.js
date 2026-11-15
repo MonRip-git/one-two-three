@@ -1,9 +1,14 @@
 const assert = require("assert");
 const fs = require("fs");
 const packageJson = require("../../package.json");
+const manifest = require("./colors/vscode-color-manifest.json");
+const legacyColors = require("./colors/ivory.legacy");
+
+const activeIds = new Set(Object.keys(manifest.colors));
+const legacyIds = new Set(Object.keys(legacyColors));
 
 const expected = [
-  ["MonRip - Ivory", "./themes/monrip-ivory-color-theme.json", 298],
+  ["MonRip - Ivory", "./themes/monrip-ivory-color-theme.json", activeIds.size + legacyIds.size],
   ["MonRip - Obsidian", "./themes/monrip-obsidian-color-theme.json", 242],
   ["MonRip - Vibrant", "./themes/monrip-vibrant-color-theme.json", 242],
 ];
@@ -25,6 +30,25 @@ for (const [name, path, colorCount] of expected) {
   );
   assert.ok(theme.tokenColors.length > 0, `${file} is missing syntax rules`);
   assert.ok(theme.semanticHighlighting, `${file} must enable semantic highlighting`);
+
+  if (name === "MonRip - Ivory") {
+    const missing = [...activeIds].filter((id) => !(id in theme.colors));
+    assert.deepStrictEqual(
+      missing,
+      [],
+      `${file} is missing ${missing.length} manifest color IDs: ${missing
+        .slice(0, 10)
+        .join(", ")}`
+    );
+    const unknown = Object.keys(theme.colors).filter(
+      (id) => !activeIds.has(id) && !legacyIds.has(id)
+    );
+    assert.deepStrictEqual(
+      unknown,
+      [],
+      `${file} has unknown color IDs: ${unknown.slice(0, 10).join(", ")}`
+    );
+  }
 
   for (const [id, value] of Object.entries(theme.colors)) {
     assert.ok(
@@ -48,8 +72,12 @@ for (const [name, path, colorCount] of expected) {
     }
   }
 
+  const coverage =
+    name === "MonRip - Ivory"
+      ? ` (${activeIds.size}/${manifest.total} manifest IDs, ${legacyIds.size} legacy)`
+      : "";
   console.log(
     `${theme.name}: ${Object.keys(theme.colors).length} UI colors, ` +
-      `${theme.tokenColors.length} syntax rules`
+      `${theme.tokenColors.length} syntax rules${coverage}`
   );
 }
