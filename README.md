@@ -16,7 +16,7 @@ Ba giao diện màu (color theme) độc lập dành cho Visual Studio Code, thi
 - **Semantic highlighting**: bật sẵn cho cả ba theme, giúp phân biệt class, function, method, parameter, property, variable…
 - **Peek View & Terminal**: màu peek editor được tùy chỉnh cho từng theme; nền terminal trùng 100% với `sideBar.background`.
 - **Hợp lệ chuẩn VS Code**: mọi mã màu theo định dạng hex (`#RRGGBB` hoặc `#RRGGBBAA`), kiểm tra tự động qua `yarn check:monrip`.
-- **Ivory phủ đầy đủ giao diện**: 960 UI color ID của VS Code, ghim khớp bản đang dùng và loại ID deprecated. Toàn bộ màu nằm trong một file nguồn duy nhất `src/monrip/colors/ivory.js`.
+- **Ivory phủ đầy đủ giao diện**: 971 UI color ID của VS Code. Toàn bộ màu nằm trong một file nguồn duy nhất `src/monrip/colors/ivory.js`.
 
 ---
 
@@ -97,10 +97,9 @@ src/                         ← Mã nguồn gốc dùng để build theme
 
 | Tài liệu | Nội dung |
 | :--- | :--- |
-| [docs/scripts.md](./docs/scripts.md) | Toàn bộ lệnh, quy trình copy-paste và file sinh tự động |
-| [docs/ivory-reference.md](./docs/ivory-reference.md) | Tham chiếu 960 UI color ID theo vùng, kèm màu Ivory |
-| [docs/ui-map.md](./docs/ui-map.md) | Bản đồ nhanh vùng giao diện → color ID |
+| [docs/scripts.md](./docs/scripts.md) | Các lệnh cốt lõi và quy trình build/kiểm tra/đóng gói |
 | [docs/theme-source-and-build.md](./docs/theme-source-and-build.md) | Kiến trúc nguồn theme và quy trình build |
+| [docs/test-themes-with-f5-and-yarn.md](./docs/test-themes-with-f5-and-yarn.md) | Chạy thử theme bằng F5 và xử lý sự cố Yarn |
 
 ---
 
