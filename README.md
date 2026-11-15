@@ -123,7 +123,10 @@ src/                         ← Mã nguồn gốc dùng để build theme
     ├── ivory.js             ← Cấu hình tổng hợp MonRip - Ivory
     ├── obsidian.js          ← Cấu hình tổng hợp MonRip - Obsidian
     ├── vibrant.js           ← Cấu hình tổng hợp MonRip - Vibrant
-    ├── syntax.js            ← Quy tắc màu cú pháp (TextMate rules)
+    ├── syntax/              ← Quy tắc màu cú pháp riêng từng theme
+    │   ├── ivory.js
+    │   ├── obsidian.js
+    │   └── vibrant.js
     ├── theme.js             ← Bộ tạo theme: kết hợp màu UI + quy tắc cú pháp + semantic colors
     └── validate.js          ← Script kiểm tra tính hợp lệ của file đầu ra
 ```

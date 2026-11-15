@@ -1,6 +1,5 @@
 {
   "name": "monrip-vscode-themes",
-  "description": "Three original MonRip color themes for Visual Studio Code (Ivory, Obsidian, Vibrant)",
   "description": "Three original MonRip color themes for Visual Studio Code",
   "version": "1.0.2",
   "publisher": "MonRip-vscode",
