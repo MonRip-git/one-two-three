@@ -1,9 +1,8 @@
 const createTheme = require("./theme");
-const colorOverrides = require("./colors/ivory");
-const legacyOverrides = require("./colors/ivory.legacy");
+const colors = require("./colors/ivory");
 
 module.exports = createTheme({
   name: "MonRip - Ivory",
-  colors: { ...legacyOverrides, ...colorOverrides },
+  colors,
   syntax: require("./syntax/ivory"),
 });

@@ -67,6 +67,7 @@
     "test": "jest",
     "package": "vsce package -o ./build/monrip-vscode-themes.vsix",
     "manifest:refresh": "node scripts/build-color-manifest.js --refresh",
+    "manifest:match": "node scripts/build-color-manifest.js --from-source",
     "theme:coverage": "node scripts/audit-colors.js",
     "gen:colors": "node scripts/generate-colors.js",
     "docs:colors": "node scripts/generate-reference.js",

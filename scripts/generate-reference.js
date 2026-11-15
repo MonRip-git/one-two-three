@@ -6,10 +6,13 @@ const COLORS_DIR = path.join(ROOT, "src/monrip/colors");
 const DOCS_DIR = path.join(ROOT, "docs");
 const manifest = require(path.join(COLORS_DIR, "vscode-color-manifest.json"));
 const ivory = require(path.join(COLORS_DIR, "ivory.js"));
-const legacy = require(path.join(COLORS_DIR, "ivory.legacy.js"));
 
 const escapeCell = (value) => String(value).replace(/\|/g, "\\|").trim();
 const swatch = (value) => `● \`${value}\``;
+
+const versionNote = manifest.vscodeVersion
+  ? ` (khớp VS Code ${manifest.vscodeVersion})`
+  : "";
 
 const header = (title, intro) =>
   [
@@ -19,8 +22,8 @@ const header = (title, intro) =>
     "",
     "> Tự động sinh bởi `npm run docs:colors`. Không sửa tay.",
     "",
-    `- Nguồn: \`src/monrip/colors/vscode-color-manifest.json\` (${manifest.total} color ID / ${manifest.regionCount} vùng).`,
-    "- Màu hiện tại: `src/monrip/colors/ivory.js` và `src/monrip/colors/ivory.legacy.js`.",
+    `- Nguồn: \`src/monrip/colors/vscode-color-manifest.json\` (${manifest.total} color ID / ${manifest.regionCount} vùng${versionNote}).`,
+    "- Màu hiện tại: `src/monrip/colors/ivory.js`.",
     "- Tài liệu chính thức: <" + manifest.source + ">.",
     "",
   ].join("\n");
@@ -55,19 +58,6 @@ for (const [region, ids] of Object.entries(manifest.regions)) {
   reference.push("");
 }
 
-const legacyIds = Object.keys(legacy);
-reference.push("## Legacy (không còn trong VS Code hiện hành)", "");
-reference.push(
-  "Các khóa dưới đây không còn trong tài liệu chính thức nhưng vẫn được giữ để theme không mất màu trên VS Code cũ.",
-  ""
-);
-reference.push("| Color ID | Màu |");
-reference.push("| :--- | :--- |");
-for (const id of legacyIds) {
-  reference.push(`| \`${id}\` | ${swatch(legacy[id])} |`);
-}
-reference.push("");
-
 const uiMap = [
   header(
     "MonRip Ivory — bản đồ UI color",
@@ -80,10 +70,6 @@ const uiMap = [
       "\n"
     );
   }),
-  "## Legacy",
-  "",
-  legacyIds.map((id) => `\`${id}\``).join(", "),
-  "",
 ];
 
 fs.mkdirSync(DOCS_DIR, { recursive: true });
@@ -93,4 +79,4 @@ fs.writeFileSync(path.join(DOCS_DIR, "ui-map.md"), uiMap.join("\n"));
 console.log(
   `Wrote docs/ivory-reference.md (${manifest.total} IDs, ${manifest.regionCount} regions)`
 );
-console.log(`Wrote docs/ui-map.md (${legacyIds.length} legacy IDs)`);
+console.log(`Wrote docs/ui-map.md (${manifest.regionCount} regions)`);

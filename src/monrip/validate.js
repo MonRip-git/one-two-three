@@ -2,13 +2,11 @@ const assert = require("assert");
 const fs = require("fs");
 const packageJson = require("../../package.json");
 const manifest = require("./colors/vscode-color-manifest.json");
-const legacyColors = require("./colors/ivory.legacy");
 
 const activeIds = new Set(Object.keys(manifest.colors));
-const legacyIds = new Set(Object.keys(legacyColors));
 
 const expected = [
-  ["MonRip - Ivory", "./themes/monrip-ivory-color-theme.json", activeIds.size + legacyIds.size],
+  ["MonRip - Ivory", "./themes/monrip-ivory-color-theme.json", activeIds.size],
   ["MonRip - Obsidian", "./themes/monrip-obsidian-color-theme.json", 242],
   ["MonRip - Vibrant", "./themes/monrip-vibrant-color-theme.json", 242],
 ];
@@ -40,9 +38,7 @@ for (const [name, path, colorCount] of expected) {
         .slice(0, 10)
         .join(", ")}`
     );
-    const unknown = Object.keys(theme.colors).filter(
-      (id) => !activeIds.has(id) && !legacyIds.has(id)
-    );
+    const unknown = Object.keys(theme.colors).filter((id) => !activeIds.has(id));
     assert.deepStrictEqual(
       unknown,
       [],
@@ -52,9 +48,16 @@ for (const [name, path, colorCount] of expected) {
 
   for (const [id, value] of Object.entries(theme.colors)) {
     assert.ok(
-      value === null || (typeof value === "string" && /^#[\da-f]{6}([\da-f]{2})?$/i.test(value)),
+      value === null ||
+        (typeof value === "string" && /^#[\da-f]{6}([\da-f]{2})?$/i.test(value)),
       `${file} has an invalid color for ${id}`
     );
+    if (name === "MonRip - Ivory") {
+      assert.ok(
+        typeof value === "string",
+        `${file} must not rely on null colors (${id})`
+      );
+    }
   }
   for (const rule of theme.tokenColors) {
     assert.ok(rule.scope, `${file} has a syntax rule without a scope`);
@@ -74,7 +77,7 @@ for (const [name, path, colorCount] of expected) {
 
   const coverage =
     name === "MonRip - Ivory"
-      ? ` (${activeIds.size}/${manifest.total} manifest IDs, ${legacyIds.size} legacy)`
+      ? ` (${activeIds.size}/${manifest.total} manifest IDs)`
       : "";
   console.log(
     `${theme.name}: ${Object.keys(theme.colors).length} UI colors, ` +

@@ -11,7 +11,6 @@ function loadOptional(name) {
   return fs.existsSync(file) ? require(file) : {};
 }
 
-const legacy = loadOptional("ivory.legacy.js");
 const obsidian = loadOptional("obsidian.js");
 const vibrant = loadOptional("vibrant.js");
 
@@ -60,7 +59,6 @@ const activeIds = Object.keys(ivory);
 const activePresent = Object.keys(manifest.colors).filter((id) => id in ivory);
 const missing = Object.keys(manifest.colors).filter((id) => !(id in ivory));
 const unknown = activeIds.filter((id) => !(id in manifest.colors));
-const legacyIds = Object.keys(legacy);
 const invalidHex = activeIds.filter((id) => !hexPattern.test(ivory[id] || ""));
 const alphaIds = activeIds.filter((id) => (ivory[id] || "").length === 9);
 const foregroundIds = activeIds.filter(
@@ -80,6 +78,12 @@ const percent = ((covered / total) * 100).toFixed(1);
 report.push("# Ivory color coverage report");
 report.push("");
 report.push(`Manifest source: ${manifest.source}`);
+if (manifest.vscodeVersion) {
+  report.push(`Matched VS Code version: **${manifest.vscodeVersion}**`);
+}
+if (manifest.supportedSource) {
+  report.push(`Supported IDs extracted from: \`${manifest.supportedSource}\``);
+}
 report.push(`Manifest total: **${total}** UI color IDs across ${manifest.regionCount} regions`);
 report.push("");
 report.push("## Summary");
@@ -90,7 +94,6 @@ report.push(`| Active keys in ivory.js | ${activeIds.length} |`);
 report.push(`| Covered manifest IDs | ${covered} / ${total} (${percent}%) |`);
 report.push(`| Missing IDs | ${missing.length} |`);
 report.push(`| Unknown active IDs | ${unknown.length} |`);
-report.push(`| Legacy compatibility keys | ${legacyIds.length} |`);
 report.push(`| Invalid hex values | ${invalidHex.length} |`);
 report.push(`| Alpha (8-digit) colors | ${alphaIds.length} |`);
 report.push(`| Foregrounds below 4.5:1 | ${lowContrast.length} |`);
@@ -121,19 +124,8 @@ if (missing.length) {
   }
 }
 
-report.push("## Legacy compatibility keys");
-report.push("");
-if (legacyIds.length) {
-  for (const id of legacyIds) {
-    report.push(`- \`${id}\` = \`${legacy[id]}\``);
-  }
-} else {
-  report.push("_None._");
-}
-report.push("");
-
 if (unknown.length) {
-  report.push("## Unknown active IDs (not in manifest, not legacy)");
+  report.push("## Unknown active IDs (not in manifest)");
   report.push("");
   for (const id of unknown) {
     report.push(`- \`${id}\` = \`${ivory[id]}\``);
@@ -172,7 +164,7 @@ report.push("## Theme key counts");
 report.push("");
 report.push("| Theme | Keys |");
 report.push("| :--- | ---: |");
-report.push(`| Ivory (active + legacy) | ${activeIds.length + legacyIds.length} |`);
+report.push(`| Ivory | ${activeIds.length} |`);
 report.push(`| Obsidian | ${Object.keys(obsidian).length} |`);
 report.push(`| Vibrant | ${Object.keys(vibrant).length} |`);
 report.push("");
@@ -184,7 +176,7 @@ fs.writeFileSync(
 
 console.log(`Ivory coverage: ${covered}/${total} (${percent}%)`);
 console.log(
-  `active=${activeIds.length} legacy=${legacyIds.length} missing=${missing.length} ` +
+  `active=${activeIds.length} missing=${missing.length} ` +
     `unknown=${unknown.length} invalidHex=${invalidHex.length} lowContrast=${lowContrast.length}`
 );
 console.log(`Report written to ${path.relative(ROOT, path.join(COLORS_DIR, "coverage-report.md"))}`);

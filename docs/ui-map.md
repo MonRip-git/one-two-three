@@ -5,7 +5,7 @@ Danh sách nhanh từng vùng giao diện và các color ID mà Ivory đang đ�
 > Tự động sinh bởi `npm run docs:colors`. Không sửa tay.
 
 - Nguồn: `src/monrip/colors/vscode-color-manifest.json` (971 color ID / 58 vùng).
-- Màu hiện tại: `src/monrip/colors/ivory.js` và `src/monrip/colors/ivory.legacy.js`.
+- Màu hiện tại: `src/monrip/colors/ivory.js`.
 - Tài liệu chính thức: <https://code.visualstudio.com/api/references/theme-color.md>.
 
 ## Vùng giao diện
@@ -241,7 +241,3 @@ Danh sách nhanh từng vùng giao diện và các color ID mà Ivory đang đ�
 ### Agent Session colors (5)
 
 `agentSessionReadIndicator.foreground`, `agentSessionSelectedBadge.border`, `agentSessionSelectedUnfocusedBadge.border`, `agentStatusIndicator.background`, `aiCustomizationManagement.sashBorder`
-
-## Legacy
-
-`inputValidation.successBackground`, `inputValidation.successBorder`, `searchMatch.background`, `searchMatch.border`, `icon.errorForeground`, `icon.warningForeground`, `icon.infoForeground`, `problems.errorIcon.foreground`, `problems.warningIcon.foreground`, `problems.infoIcon.foreground`, `panelTitle.inactiveBorder`, `welcomePage.button.background`, `welcomePage.button.foreground`

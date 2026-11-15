@@ -1,7 +1,10 @@
 {
   "source": "https://code.visualstudio.com/api/references/theme-color.md",
   "referenceSha256": "736b1c2f09f7bdbf43ed88b7ae2fb2e6f470d231fd2966adec073c81669c9ceb",
-  "generatedAt": "2026-11-15T11:23:37.559Z",
+  "generatedAt": "2026-11-15T16:23:04.802Z",
+  "vscodeVersion": null,
+  "vscodeCommit": null,
+  "supportedSource": null,
   "total": 971,
   "regionCount": 58,
   "regions": {

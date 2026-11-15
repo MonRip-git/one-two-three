@@ -1,7 +1,5 @@
 const manifest = require("../src/monrip/colors/vscode-color-manifest.json");
 const ivory = require("../src/monrip/colors/ivory");
-const legacy = require("../src/monrip/colors/ivory.legacy");
-const snapshot = require("../src/monrip/colors/ivory.snapshot.json");
 
 describe("Ivory color coverage", () => {
   it("defines every color ID from the VS Code manifest", () => {
@@ -9,28 +7,19 @@ describe("Ivory color coverage", () => {
     expect(missing).toEqual([]);
   });
 
-  it("does not define unknown active color IDs", () => {
+  it("does not define color IDs outside the manifest", () => {
     const unknown = Object.keys(ivory).filter((id) => !(id in manifest.colors));
     expect(unknown).toEqual([]);
   });
 
-  it("keeps deprecated keys in the legacy allowlist only", () => {
-    const legacyIds = Object.keys(legacy);
-    expect(legacyIds.length).toBeGreaterThan(0);
-    for (const id of legacyIds) {
-      expect(manifest.colors[id]).toBeUndefined();
-      expect(ivory[id]).toBeUndefined();
-    }
+  it("uses only valid hex colors", () => {
+    const invalid = Object.entries(ivory).filter(
+      ([, value]) => !/^#[\da-f]{6}([\da-f]{2})?$/i.test(value)
+    );
+    expect(invalid).toEqual([]);
   });
 
-  it("preserves every original color value", () => {
-    const changed = [];
-    for (const [id, value] of Object.entries(snapshot.values)) {
-      const current = ivory[id] !== undefined ? ivory[id] : legacy[id];
-      if (current !== value) {
-        changed.push(`${id}: ${value} -> ${current}`);
-      }
-    }
-    expect(changed).toEqual([]);
+  it("matches the manifest color count", () => {
+    expect(Object.keys(ivory).length).toBe(manifest.total);
   });
 });

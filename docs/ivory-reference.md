@@ -5,7 +5,7 @@ Toàn bộ color ID của VS Code hiện hành, nhóm theo vùng giao diện, k�
 > Tự động sinh bởi `npm run docs:colors`. Không sửa tay.
 
 - Nguồn: `src/monrip/colors/vscode-color-manifest.json` (971 color ID / 58 vùng).
-- Màu hiện tại: `src/monrip/colors/ivory.js` và `src/monrip/colors/ivory.legacy.js`.
+- Màu hiện tại: `src/monrip/colors/ivory.js`.
 - Tài liệu chính thức: <https://code.visualstudio.com/api/references/theme-color.md>.
 
 ## Tổng quan theo vùng
@@ -75,8 +75,8 @@ Toàn bộ color ID của VS Code hiện hành, nhóm theo vùng giao diện, k�
 
 | Color ID | Màu | Mô tả |
 | :--- | :--- | :--- |
-| `contrastActiveBorder` | ● `#D4B86E` | An extra border around active elements to separate them from others for greater contrast. |
-| `contrastBorder` | ● `#B9B2A4` | An extra border around elements to separate them from others for greater contrast. |
+| `contrastActiveBorder` | ● `#00000000` | An extra border around active elements to separate them from others for greater contrast. |
+| `contrastBorder` | ● `#00000000` | An extra border around elements to separate them from others for greater contrast. |
 
 ## Base colors
 
@@ -91,14 +91,14 @@ Toàn bộ color ID của VS Code hiện hành, nhóm theo vùng giao diện, k�
 | `descriptionForeground` | ● `#615C52` | Foreground color for description text providing additional information, for example for a label. |
 | `errorForeground` | ● `#A3423A` | Overall foreground color for error messages (this color is only used if not overridden by a component). |
 | `icon.foreground` | ● `#615C52` | The default color for icons in the workbench. |
-| `sash.hoverBorder` | ● `#D4B86E` | The hover border color for draggable sashes. |
+| `sash.hoverBorder` | ● `#00000000` | The hover border color for draggable sashes. |
 
 ## Window border
 
 | Color ID | Màu | Mô tả |
 | :--- | :--- | :--- |
-| `window.activeBorder` | ● `#D4B86E` | Border color for the active (focused) window. |
-| `window.inactiveBorder` | ● `#D4B86E` | Border color for the inactive (unfocused) windows. |
+| `window.activeBorder` | ● `#00000000` | Border color for the active (focused) window. |
+| `window.inactiveBorder` | ● `#00000000` | Border color for the inactive (unfocused) windows. |
 
 ## Modern UI colors
 
@@ -153,7 +153,7 @@ Toàn bộ color ID của VS Code hiện hành, nhóm theo vùng giao diện, k�
 | Color ID | Màu | Mô tả |
 | :--- | :--- | :--- |
 | `toolbar.hoverBackground` | ● `#D3C4A5` | Toolbar background when hovering over actions using the mouse |
-| `toolbar.hoverOutline` | ● `#D4B86E` | Toolbar outline when hovering over actions using the mouse |
+| `toolbar.hoverOutline` | ● `#00000000` | Toolbar outline when hovering over actions using the mouse |
 | `toolbar.activeBackground` | ● `#D4B86E` | Toolbar background when holding the mouse over actions |
 | `editorActionList.background` | ● `#F0EFEA` | Action List background color. |
 | `editorActionList.foreground` | ● `#34312B` | Action List foreground color. |
@@ -250,19 +250,19 @@ Toàn bộ color ID của VS Code hiện hành, nhóm theo vùng giao diện, k�
 | `list.activeSelectionForeground` | ● `#34312B` | List/Tree foreground color for the selected item when the list/tree is active. |
 | `list.activeSelectionIconForeground` | ● `#765522` | List/Tree icon foreground color for the selected item when the list/tree is active. An active list/tree has keyboard focus, an inactive does not. |
 | `list.dropBackground` | ● `#356A9133` | List/Tree drag and drop background when moving items around using the mouse. |
-| `list.focusBackground` | ● `#D4B86E` | List/Tree background color for the focused item when the list/tree is active. |
+| `list.focusBackground` | ● `#00000000` | List/Tree background color for the focused item when the list/tree is active. |
 | `list.focusForeground` | ● `#34312B` | List/Tree foreground color for the focused item when the list/tree is active. An active list/tree has keyboard focus, an inactive does not. |
 | `list.focusHighlightForeground` | ● `#765522` | List/Tree foreground color of the match highlights on actively focused items when searching inside the list/tree. |
-| `list.focusOutline` | ● `#3E7149` | List/Tree outline color for the focused item when the list/tree is active. An active list/tree has keyboard focus, an inactive does not. |
-| `list.focusAndSelectionOutline` | ● `#765522` | List/Tree outline color for the focused item when the list/tree is active and selected. An active list/tree has keyboard focus, an inactive does not. |
+| `list.focusOutline` | ● `#00000000` | List/Tree outline color for the focused item when the list/tree is active. An active list/tree has keyboard focus, an inactive does not. |
+| `list.focusAndSelectionOutline` | ● `#00000000` | List/Tree outline color for the focused item when the list/tree is active and selected. An active list/tree has keyboard focus, an inactive does not. |
 | `list.highlightForeground` | ● `#765522` | List/Tree foreground color of the match highlights when searching inside the list/tree. |
 | `list.hoverBackground` | ● `#E0D2B0` | List/Tree background when hovering over items using the mouse. |
 | `list.hoverForeground` | ● `#34312B` | List/Tree foreground when hovering over items using the mouse. |
 | `list.inactiveSelectionBackground` | ● `#E8D08A` | List/Tree background color for the selected item when the list/tree is inactive. |
 | `list.inactiveSelectionForeground` | ● `#34312B` | List/Tree foreground color for the selected item when the list/tree is inactive. An active list/tree has keyboard focus, an inactive does not. |
 | `list.inactiveSelectionIconForeground` | ● `#615C52` | List/Tree icon foreground color for the selected item when the list/tree is inactive. An active list/tree has keyboard focus, an inactive does not. |
-| `list.inactiveFocusBackground` | ● `#D4B86E` | List background color for the focused item when the list is inactive. An active list has keyboard focus, an inactive does not. Currently only supported in lists. |
-| `list.inactiveFocusOutline` | ● `#B9B2A4` | List/Tree outline color for the focused item when the list/tree is inactive. An active list/tree has keyboard focus, an inactive does not. |
+| `list.inactiveFocusBackground` | ● `#00000000` | List background color for the focused item when the list is inactive. An active list has keyboard focus, an inactive does not. Currently only supported in lists. |
+| `list.inactiveFocusOutline` | ● `#00000000` | List/Tree outline color for the focused item when the list/tree is inactive. An active list/tree has keyboard focus, an inactive does not. |
 | `list.invalidItemForeground` | ● `#A3423A` | List/Tree foreground color for invalid items, for example an unresolved root in explorer. |
 | `list.errorForeground` | ● `#A3423A` | Foreground color of list items containing errors. |
 | `list.warningForeground` | ● `#78591B` | Foreground color of list items containing warnings. |
@@ -292,7 +292,7 @@ Toàn bộ color ID của VS Code hiện hành, nhóm theo vùng giao diện, k�
 | `activityBarBadge.foreground` | ● `#FFF8EB` | Activity notification badge foreground color. |
 | `activityBar.activeBorder` | ● `#765522` | Activity Bar active indicator border color. |
 | `activityBar.activeBackground` | ● `#E8D08A33` | Activity Bar optional background color for the active element. |
-| `activityBar.activeFocusBorder` | ● `#D4B86E` | Activity bar focus border color for the active item. |
+| `activityBar.activeFocusBorder` | ● `#00000000` | Activity bar focus border color for the active item. |
 | `activityBarTop.foreground` | ● `#34312B` | Active foreground color of the item in the Activity bar when it is on top. The activity allows to switch between views of the side bar. |
 | `activityBarTop.activeBorder` | ● `#D4B86E` | Focus border color for the active item in the Activity bar when it is on top. The activity allows to switch between views of the side bar. |
 | `activityBarTop.inactiveForeground` | ● `#615C52` | Inactive foreground color of the item in the Activity bar when it is on top. The activity allows to switch between views of the side bar. |
@@ -327,9 +327,9 @@ Toàn bộ color ID của VS Code hiện hành, nhóm theo vùng giao diện, k�
 | `sideBarActivityBarTop.border` | ● `#B9B2A4` | Border color between the activity bar at the top/bottom and the views. |
 | `sideBarTitle.background` | ● `#F0EFEA` | Side bar title background color. The side bar is the container for views like explorer and search. |
 | `sideBarTitle.border` | ● `#B9B2A4` | Side bar title border color on the bottom, separating the title from the views. The side bar is the container for views like explorer and search. |
-| `sideBarStickyScroll.background` | ● `#F1E8D6` | Background color of sticky scroll in the side bar. |
-| `sideBarStickyScroll.border` | ● `#B9B2A4` | Border color of sticky scroll in the side bar. |
-| `sideBarStickyScroll.shadow` | ● `#00000066` | Shadow color of sticky scroll in the side bar. |
+| `sideBarStickyScroll.background` | ● `#F0EFEA` | Background color of sticky scroll in the side bar. |
+| `sideBarStickyScroll.border` | ● `#00000000` | Border color of sticky scroll in the side bar. |
+| `sideBarStickyScroll.shadow` | ● `#00000000` | Shadow color of sticky scroll in the side bar. |
 
 ## Minimap
 
@@ -363,7 +363,7 @@ Toàn bộ color ID của VS Code hiện hành, nhóm theo vùng giao diện, k�
 | `editorGroupHeader.tabsBorder` | ● `#B9B2A4` | Border color below the editor tabs control when tabs are enabled. |
 | `editorGroupHeader.border` | ● `#B9B2A4` | Border color between editor group header and editor (below breadcrumbs if enabled). |
 | `editorGroup.emptyBackground` | ● `#FAFAF8` | Background color of an empty editor group. |
-| `editorGroup.focusedEmptyBorder` | ● `#D4B86E` | Border color of an empty editor group that is focused. |
+| `editorGroup.focusedEmptyBorder` | ● `#00000000` | Border color of an empty editor group that is focused. |
 | `editorGroup.dropIntoPromptForeground` | ● `#FFF8EB` | Foreground color of text shown over editors when dragging files. This text informs the user that they can hold shift to drop into the editor. |
 | `editorGroup.dropIntoPromptBackground` | ● `#765522CC` | Background color of text shown over editors when dragging files. This text informs the user that they can hold shift to drop into the editor. |
 | `editorGroup.dropIntoPromptBorder` | ● `#765522` | Border color of text shown over editors when dragging files. This text informs the user that they can hold shift to drop into the editor. |
@@ -389,8 +389,8 @@ Toàn bộ color ID của VS Code hiện hành, nhóm theo vùng giao diện, k�
 | `tab.unfocusedHoverBackground` | ● `#F0EFEA` | Tab background color in an unfocused group when hovering |
 | `tab.hoverForeground` | ● `#34312B` | Tab foreground color when hovering |
 | `tab.unfocusedHoverForeground` | ● `#615C52` | Tab foreground color in an unfocused group when hovering |
-| `tab.hoverBorder` | ● `#D4B86E` | Border to highlight tabs when hovering |
-| `tab.unfocusedHoverBorder` | ● `#B9B2A4` | Border to highlight tabs in an unfocused group when hovering |
+| `tab.hoverBorder` | ● `#00000000` | Border to highlight tabs when hovering |
+| `tab.unfocusedHoverBorder` | ● `#00000000` | Border to highlight tabs in an unfocused group when hovering |
 | `tab.activeModifiedBorder` | ● `#765522` | Border on the top of modified (dirty) active tabs in an active group. |
 | `tab.inactiveModifiedBorder` | ● `#765522` | Border on the top of modified (dirty) inactive tabs in an active group. |
 | `tab.unfocusedActiveModifiedBorder` | ● `#765522` | Border on the top of modified (dirty) active tabs in an unfocused group. |
@@ -1307,10 +1307,10 @@ Toàn bộ color ID của VS Code hiện hành, nhóm theo vùng giao diện, k�
 | `gauge.background` | ● `#E8E6DF` | Gauge background color. |
 | `gauge.foreground` | ● `#34312B` | Gauge foreground color. |
 | `gauge.border` | ● `#B9B2A4` | Gauge border color. |
-| `gauge.warningBackground` | ● `#78591B` | Gauge warning background color. |
-| `gauge.warningForeground` | ● `#FFF8EB` | Gauge warning foreground color. |
-| `gauge.errorBackground` | ● `#A3423A` | Gauge error background color. |
-| `gauge.errorForeground` | ● `#FFF8EB` | Gauge error foreground color. |
+| `gauge.warningBackground` | ● `#78591B33` | Gauge warning background color. |
+| `gauge.warningForeground` | ● `#78591B` | Gauge warning foreground color. |
+| `gauge.errorBackground` | ● `#A3423A33` | Gauge error background color. |
+| `gauge.errorForeground` | ● `#A3423A` | Gauge error foreground color. |
 
 ## Markdown
 
@@ -1331,23 +1331,3 @@ Toàn bộ color ID của VS Code hiện hành, nhóm theo vùng giao diện, k�
 | `agentSessionSelectedUnfocusedBadge.border` | ● `#D4B86E` | Border color for the badges in selected agent session items when the view is unfocused. |
 | `agentStatusIndicator.background` | ● `#E8E6DF` | Background color of the agent status indicator in the titlebar. |
 | `aiCustomizationManagement.sashBorder` | ● `#B9B2A4` | The color of the Chat Customization Management editor splitview sash border. |
-
-## Legacy (không còn trong VS Code hiện hành)
-
-Các khóa dưới đây không còn trong tài liệu chính thức nhưng vẫn được giữ để theme không mất màu trên VS Code cũ.
-
-| Color ID | Màu |
-| :--- | :--- |
-| `inputValidation.successBackground` | ● `#3E714933` |
-| `inputValidation.successBorder` | ● `#3E7149` |
-| `searchMatch.background` | ● `#76552266` |
-| `searchMatch.border` | ● `#765522` |
-| `icon.errorForeground` | ● `#A3423A` |
-| `icon.warningForeground` | ● `#78591B` |
-| `icon.infoForeground` | ● `#356A91` |
-| `problems.errorIcon.foreground` | ● `#A3423A` |
-| `problems.warningIcon.foreground` | ● `#78591B` |
-| `problems.infoIcon.foreground` | ● `#356A91` |
-| `panelTitle.inactiveBorder` | ● `#B9B2A4` |
-| `welcomePage.button.background` | ● `#3E7149` |
-| `welcomePage.button.foreground` | ● `#FFF8EB` |

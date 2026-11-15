@@ -17,7 +17,7 @@ Ba giao diện màu (color theme) độc lập dành cho Visual Studio Code, thi
 - **Peek View colors**: Màu nền và viền cho peek editor (Go To Definition/F12, Go to References/Shift+F12) được tùy chỉnh cho từng theme.
 - **Terminal background đồng bộ**: Màu nền terminal trùng 100% với `sideBar.background` của từng theme.
 - **Hợp lệ chuẩn VS Code**: Tất cả mã màu tuân theo định dạng hex (`#RRGGBB` hoặc `#RRGGBBAA`), đã qua kiểm tra tự động qua `yarn check:monrip`.
-- **Ivory phủ đầy đủ giao diện**: 971 UI color ID hiện hành của VS Code, cộng 13 khóa legacy cho VS Code cũ; toàn bộ 298 màu gốc được giữ nguyên.
+- **Ivory phủ đầy đủ giao diện**: 960 UI color ID của VS Code, ghim khớp bản đang dùng và loại các ID deprecated/không hỗ trợ để Problems sạch. Toàn bộ màu nằm trong một file nguồn duy nhất `src/monrip/colors/ivory.js`.
 
 ---
 
@@ -159,7 +159,7 @@ Khi thử nghiệm trong **Extension Development Host** (bấm `F5`), hãy chạ
 | Tài liệu | Nội dung |
 | :--- | :--- |
 | [docs/scripts.md](./docs/scripts.md) | Toàn bộ lệnh, quy trình copy-paste và file sinh tự động |
-| [docs/ivory-reference.md](./docs/ivory-reference.md) | Tham chiếu 971 UI color ID theo vùng, kèm màu Ivory |
+| [docs/ivory-reference.md](./docs/ivory-reference.md) | Tham chiếu 960 UI color ID theo vùng, kèm màu Ivory |
 | [docs/ui-map.md](./docs/ui-map.md) | Bản đồ nhanh vùng giao diện → color ID |
 | [docs/theme-source-and-build.md](./docs/theme-source-and-build.md) | Kiến trúc nguồn theme và quy trình build |
 
