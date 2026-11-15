@@ -67,6 +67,28 @@ Lưu ý: `npx` sẽ tải `vsce` lần đầu nếu chưa có trong cache.
 
 ---
 
+## Lệnh một bước: build và đóng gói (.vsix)
+
+Nếu bạn muốn vừa sinh file JSON theme, vừa đóng gói thành file `.vsix` để cài vào VS Code, hãy dùng:
+
+```sh
+npm run build:package
+```
+
+Lệnh này chạy liên tiếp hai việc:
+
+| Bước | Lệnh thực tế | Ý nghĩa dễ hiểu |
+|------|--------------|-----------------|
+| 1 | `npm run build` | Đọc mã nguồn trong `src/monrip/colors/ivory.js` (và các file khác) và sinh ra file JSON theme trong thư mục `themes/`. Đây là bước **tạo ra giao diện mới**. |
+| 2 | `npx vsce package -o ./build/monrip-vscode-themes.vsix` | Lấy các file JSON vừa tạo đóng gói thành một file duy nhất `.vsix`, tương đương gói cài đặt của extension. Đây là bước **đóng gói để cài**. |
+
+Sau khi chạy xong, file `build/monrip-vscode-themes.vsix` đã chứa màu mới. Bạn vẫn phải:
+
+1. Cài file `.vsix` này vào VS Code (bằng **Extensions: Install from VSIX...** hoặc kéo thả vào Extensions).
+2. Chọn **Developer: Reload Window** trong Command Palette (`Ctrl+Shift+P`) để VS Code nạp lại màu mới.
+
+**Lưu ý quan trọng:** VS Code không tự động cập nhật màu khi chỉ thay đổi file trên ổ cứng. Bắt buộc phải **Reload Window** sau khi cài `.vsix` mới, mới thấy giao diện nhận màu mới.
+
 ## Liên quan đến mã nguồn cũ
 
 Dự án này từng được tách ra từ bộ mã nguồn của [primer/github-vscode-theme](https://github.com/primer/github-vscode-theme) (một theme mã nguồn mở cho VS Code). Trong quá trình tách independente:
