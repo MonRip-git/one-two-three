@@ -6,5 +6,4 @@ build
 *.vsix
 .vscode/
 .clinerules
-docs/opencode-cheatsheet.md
 config.yaml
