@@ -31,6 +31,8 @@ Sau khi extension đã được publish, bạn chỉ cần:
 3. Bấm **Install**.
 4. Mở **Preferences: Color Theme** (`Ctrl+K Ctrl+T`), chọn một theme bắt đầu bằng **MonRip -**.
 
+Lưu ý: hiện tại tác giả chưa thể đưa lên cửa hàng nên không thể tìm và cài trực tiếp được nên hãy cài bằng cách 2 thông qua .vsix
+
 ### Cách 2: Cài từ file `.vsix` (phát triển / cài thủ công)
 
 Nếu bạn đang tự build từ mã nguồn:
