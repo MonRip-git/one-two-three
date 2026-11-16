@@ -7,8 +7,8 @@ const activeIds = new Set(Object.keys(manifest.colors));
 
 const expected = [
   ["MonRip - Ivory", "./themes/monrip-ivory-color-theme.json", activeIds.size],
-  ["MonRip - Obsidian", "./themes/monrip-obsidian-color-theme.json", 275],
-  ["MonRip - Vibrant", "./themes/monrip-vibrant-color-theme.json", 275],
+  ["MonRip - Obsidian", "./themes/monrip-obsidian-color-theme.json", 276],
+  ["MonRip - Vibrant", "./themes/monrip-vibrant-color-theme.json", 276],
 ];
 const contributions = packageJson.contributes.themes;
 assert.deepStrictEqual(

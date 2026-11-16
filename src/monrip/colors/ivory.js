@@ -111,11 +111,11 @@ module.exports = {
   "inputValidation.warningForeground": "#FFF8EB",
   "inputValidation.warningBorder": "#78591B",
 
-  "scrollbar.background": "#FAFAF8",
+  "scrollbar.background": "#00000000",
   "scrollbar.shadow": "#00000066",
-  "scrollbarSlider.activeBackground": "#756F61AA",
-  "scrollbarSlider.background": "#756F6155",
-  "scrollbarSlider.hoverBackground": "#756F6188",
+  "scrollbarSlider.activeBackground": "#756F6188",
+  "scrollbarSlider.background": "#756F6144",
+  "scrollbarSlider.hoverBackground": "#756F6166",
 
   "badge.foreground": "#FFF8EB",
   "badge.background": "#765522",
