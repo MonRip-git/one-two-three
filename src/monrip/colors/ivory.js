@@ -588,7 +588,7 @@ module.exports = {
   "panel.background": "#FAFAF8",
   "panel.border": "#B9B2A4",
   "panel.dropBorder": "#765522",
-  "panelTitle.activeBorder": "#765522",
+  "panelTitle.activeBorder": "#B45309",
   "panelTitle.activeForeground": "#34312B",
   "panelTitle.inactiveForeground": "#615C52",
   "panelTitle.border": "#B9B2A4",
@@ -650,7 +650,7 @@ module.exports = {
 
   "menubar.selectionForeground": "#34312B",
   "menubar.selectionBackground": "#E8D08A66",
-  "menubar.selectionBorder": "#D4B86E",
+  "menubar.selectionBorder": "#00000000",
   "menu.foreground": "#34312B",
   "menu.background": "#F1E8D6",
   "menu.selectionForeground": "#34312B",

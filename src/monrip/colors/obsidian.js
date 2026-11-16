@@ -112,7 +112,7 @@ module.exports = {
   "panel.background": "#11161C",
   "panel.border": "#303A45",
   "panelTitle.activeForeground": "#E6E1D8",
-  "panelTitle.activeBorder": "#D9A441",
+  "panelTitle.activeBorder": "#FFC857",
   "panelTitle.inactiveForeground": "#9BA3AD",
   "panelInput.border": "#303A45",
   "statusBar.background": "#202832",
