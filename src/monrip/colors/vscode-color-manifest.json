@@ -5,7 +5,7 @@
   "vscodeVersion": null,
   "vscodeCommit": null,
   "supportedSource": null,
-  "total": 971,
+  "total": 957,
   "regionCount": 58,
   "regions": {
     "Contrast colors": [
@@ -331,14 +331,12 @@
       "editor.symbolHighlightBackground",
       "editor.symbolHighlightBorder",
       "editorWhitespace.foreground",
-      "editorIndentGuide.background",
       "editorIndentGuide.background1",
       "editorIndentGuide.background2",
       "editorIndentGuide.background3",
       "editorIndentGuide.background4",
       "editorIndentGuide.background5",
       "editorIndentGuide.background6",
-      "editorIndentGuide.activeBackground",
       "editorIndentGuide.activeBackground1",
       "editorIndentGuide.activeBackground2",
       "editorIndentGuide.activeBackground3",
@@ -492,8 +490,7 @@
       "chat.requestBubbleBackground",
       "chat.requestBubbleHoverBackground",
       "chat.checkpointSeparator",
-      "chat.thinkingShimmer",
-      "chatManagement.sashBorder"
+      "chat.thinkingShimmer"
     ],
     "Agent sessions colors": [
       "agents.background",
@@ -524,10 +521,7 @@
       "activeSessionView.background",
       "inactiveSessionView.background",
       "activeSessionView.foreground",
-      "inactiveSessionView.foreground",
-      "agentsMobileDiff.addedForeground",
-      "agentsMobileDiff.modifiedForeground",
-      "agentsMobileDiff.deletedForeground"
+      "inactiveSessionView.foreground"
     ],
     "Inline Chat colors": [
       "inlineChat.background",
@@ -1072,15 +1066,7 @@
     "Simple Find Widget colors": [
       "simpleFindWidget.sashBorder"
     ],
-    "Gauge colors": [
-      "gauge.background",
-      "gauge.foreground",
-      "gauge.border",
-      "gauge.warningBackground",
-      "gauge.warningForeground",
-      "gauge.errorBackground",
-      "gauge.errorForeground"
-    ],
+    "Gauge colors": [],
     "Markdown": [
       "markdownAlert.note.foreground",
       "markdownAlert.tip.foreground",
@@ -1092,8 +1078,7 @@
       "agentSessionReadIndicator.foreground",
       "agentSessionSelectedBadge.border",
       "agentSessionSelectedUnfocusedBadge.border",
-      "agentStatusIndicator.background",
-      "aiCustomizationManagement.sashBorder"
+      "agentStatusIndicator.background"
     ]
   },
   "colors": {
@@ -2241,10 +2226,6 @@
       "region": "Editor colors",
       "description": "Color of whitespace characters in the editor."
     },
-    "editorIndentGuide.background": {
-      "region": "Editor colors",
-      "description": "Color of the editor indentation guides."
-    },
     "editorIndentGuide.background1": {
       "region": "Editor colors",
       "description": "Color of the editor indentation guides (1)."
@@ -2268,10 +2249,6 @@
     "editorIndentGuide.background6": {
       "region": "Editor colors",
       "description": "Color of the editor indentation guides (6)."
-    },
-    "editorIndentGuide.activeBackground": {
-      "region": "Editor colors",
-      "description": "Color of the active editor indentation guide."
     },
     "editorIndentGuide.activeBackground1": {
       "region": "Editor colors",
@@ -2873,10 +2850,6 @@
       "region": "Chat colors",
       "description": "Shimmer highlight for thinking/working labels."
     },
-    "chatManagement.sashBorder": {
-      "region": "Chat colors",
-      "description": "The color of the Chat Management editor splitview sash border."
-    },
     "agents.background": {
       "region": "Agent sessions colors",
       "description": "Background color of the agent sessions window shell and gradient base."
@@ -2992,18 +2965,6 @@
     "inactiveSessionView.foreground": {
       "region": "Agent sessions colors",
       "description": "Foreground color of an inactive session view in the agent sessions window."
-    },
-    "agentsMobileDiff.addedForeground": {
-      "region": "Agent sessions colors",
-      "description": "Foreground color used for added files and lines in the mobile changes list and diff overlay in the agent sessions window."
-    },
-    "agentsMobileDiff.modifiedForeground": {
-      "region": "Agent sessions colors",
-      "description": "Foreground color used for modified files in the mobile changes list in the agent sessions window."
-    },
-    "agentsMobileDiff.deletedForeground": {
-      "region": "Agent sessions colors",
-      "description": "Foreground color used for deleted files and removed lines in the mobile changes list and diff overlay in the agent sessions window."
     },
     "inlineChat.background": {
       "region": "Inline Chat colors",
@@ -4913,34 +4874,6 @@
       "region": "Simple Find Widget colors",
       "description": "Border color of the sash border."
     },
-    "gauge.background": {
-      "region": "Gauge colors",
-      "description": "Gauge background color."
-    },
-    "gauge.foreground": {
-      "region": "Gauge colors",
-      "description": "Gauge foreground color."
-    },
-    "gauge.border": {
-      "region": "Gauge colors",
-      "description": "Gauge border color."
-    },
-    "gauge.warningBackground": {
-      "region": "Gauge colors",
-      "description": "Gauge warning background color."
-    },
-    "gauge.warningForeground": {
-      "region": "Gauge colors",
-      "description": "Gauge warning foreground color."
-    },
-    "gauge.errorBackground": {
-      "region": "Gauge colors",
-      "description": "Gauge error background color."
-    },
-    "gauge.errorForeground": {
-      "region": "Gauge colors",
-      "description": "Gauge error foreground color."
-    },
     "markdownAlert.note.foreground": {
       "region": "Markdown",
       "description": "Foreground color for note alerts in markdown."
@@ -4976,10 +4909,6 @@
     "agentStatusIndicator.background": {
       "region": "Agent Session colors",
       "description": "Background color of the agent status indicator in the titlebar."
-    },
-    "aiCustomizationManagement.sashBorder": {
-      "region": "Agent Session colors",
-      "description": "The color of the Chat Customization Management editor splitview sash border."
     }
   }
 }
