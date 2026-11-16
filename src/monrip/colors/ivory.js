@@ -22,7 +22,7 @@ module.exports = {
   "editor.border": "#B9B2A4",
   "modernPanel.border": "#B9B2A4",
   "modernSash.gripForeground": "#8A785B",
-  "modernTab.activeBackground": "#FAFAF8",
+  "modernTab.activeBackground": "#D4B86E",
   "modernTab.activeForeground": "#34312B",
   "modernTab.hoverBackground": "#F0EFEA",
   "modernTab.hoverForeground": "#34312B",
