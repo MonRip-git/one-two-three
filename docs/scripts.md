@@ -1,69 +1,75 @@
-# Lệnh và quy trình (scripts)
+# Lệnh và quy trình làm việc
 
-Tất cả lệnh dưới đây chạy từ thư mục gốc repo. Có thể dùng `npm run <lệnh>` hoặc `yarn <lệnh>`.
+Tài liệu này mô tả các lệnh npm có trong repo, mục đích của từng lệnh và quy trình sử dụng tương ứng. Nội dung hướng tới mọi người đóng góp cho dự án, kể cả người mới làm quen với repo.
+
+## Yêu cầu chung
+
+- Node.js và npm đã được cài đặt.
+- Các lệnh được chạy tại thư mục gốc của repo.
+- Có thể dùng `npm run <lệnh>` hoặc `yarn <lệnh>`; tài liệu này dùng npm.
 
 ## Bảng tổng hợp
 
-| Lệnh | Việc nó làm | Khi nào dùng |
+| Lệnh | Chức năng | Trường hợp sử dụng |
 | :--- | :--- | :--- |
-| `npm run build` | Sinh 3 file JSON theme trong `themes/` | Sau khi sửa màu/cú pháp |
+| `npm run build` | Sinh 3 file JSON theme trong `themes/` | Sau khi thay đổi màu hoặc cú pháp |
 | `npm run check:monrip` | Kiểm tra tính hợp lệ của file theme đã build | Sau khi build |
-| `npm run theme:build` | `build` + `check:monrip` | Kiểm tra nhanh sau khi sửa |
-| `npm run theme:verify` | `build` + `check:monrip` + `test` + `lint` | Trước khi commit/PR |
-| `npm run theme:package` | Build, kiểm tra, đóng gói `.vsix` vào `build/` | Khi cần cài thử |
+| `npm run theme:build` | Chạy `build` rồi `check:monrip` | Kiểm tra nhanh sau khi sửa |
+| `npm run theme:verify` | Chạy `build`, `check:monrip`, `test` và `lint` | Trước khi commit hoặc tạo PR |
+| `npm run theme:package` | Build, kiểm tra và đóng gói `.vsix` vào `build/` | Khi cần cài thử theme |
 | `npm run theme:watch` | Theo dõi `src/` và tự chạy `theme:build` | Khi đang tinh chỉnh màu |
-| `npm run package` | Đóng gói `.vsix` không build lại | Khi theme đã build sẵn |
-| `npm run build:package` | `build` rồi đóng gói `.vsix` | Khi chỉ cần build + gói |
-| `npm test` | Chạy Jest | Kiểm tra logic build |
-| `npm run lint` | ESLint cho `src/` | Kiểm tra style |
-| `npm start` | Chạy `src/index.js` dưới nodemon | Theo dõi nhanh khi phát triển |
+| `npm run package` | Đóng gói `.vsix` mà không build lại | Khi theme đã được build sẵn |
+| `npm run build:package` | Chạy `build` rồi đóng gói `.vsix` | Khi chỉ cần build và đóng gói |
+| `npm test` | Chạy bộ test Jest | Kiểm tra logic build |
+| `npm run lint` | Chạy ESLint cho `src/` | Kiểm tra quy ước code |
+| `npm start` | Chạy `src/index.js` dưới nodemon | Theo dõi nhanh trong quá trình phát triển |
 
-## Quy trình copy-paste
+## Chức năng chi tiết của các lệnh chính
 
-### 1. Đang tinh chỉnh màu
+### `npm run theme:watch`
 
 ```sh
 npm run theme:watch
 ```
 
-Mỗi lần lưu file trong `src/`, theme JSON được sinh lại và kiểm tra ngay. Trong VS Code, chọn **Developer: Reload Window** để thấy màu mới.
+Theo dõi mọi thay đổi trong thư mục `src/`. Khi một file được lưu, lệnh tự động chạy `theme:build` để sinh lại file JSON theme và kiểm tra tính hợp lệ. VS Code cần reload window để hiển thị màu mới sau khi theme được sinh lại.
 
-### 2. Trước khi commit
+### `npm run theme:verify`
 
 ```sh
 npm run theme:verify
 ```
 
-Lệnh này phải xanh toàn bộ: build thành công, đủ số color ID trong manifest, test pass, lint sạch.
+Chạy lần lượt `build`, `check:monrip`, `test` và `lint`. Lệnh chỉ thành công khi build hoàn tất, số lượng color ID trong manifest khớp, toàn bộ test pass và lint không báo lỗi.
 
-### 3. Đóng gói để cài
+### `npm run theme:package`
 
 ```sh
 npm run theme:package
 ```
 
-Kết quả: `build/monrip-vscode-themes.vsix`. Cài bằng **Extensions: Install from VSIX...**, sau đó **Developer: Reload Window**.
+Chạy `build`, `check:monrip` rồi đóng gói theme thành file `build/monrip-vscode-themes.vsix`. File này được dùng để cài đặt theme vào VS Code qua **Extensions: Install from VSIX...**.
 
-### 4. Khi VS Code thêm color ID mới
+### Cập nhật color ID mới
 
-Repo không còn script tự sinh manifest. Cập nhật thủ công:
+```sh
+npm run theme:verify
+```
 
-1. Thêm ID mới vào `src/monrip/colors/vscode-color-manifest.json` (mục `colors` và `regions`), tăng `total` nếu cần.
-2. Thêm màu tương ứng vào `src/monrip/colors/ivory.js`.
-3. Chạy `npm run theme:verify`.
+Repo không có script tự sinh manifest, nên việc bổ sung color ID mới được thực hiện thủ công: thêm ID vào `src/monrip/colors/vscode-color-manifest.json` (ở cả mục `colors` và `regions`, tăng `total` nếu cần), thêm màu tương ứng vào `src/monrip/colors/ivory.js`, sau đó chạy lệnh trên để kiểm tra.
 
 ## File được sinh tự động
 
-Không sửa tay file sau; nó sẽ bị ghi đè:
+Không chỉnh sửa trực tiếp các file dưới đây vì nội dung sẽ bị ghi đè:
 
-| File | Sinh bởi |
+| File | Được sinh bởi |
 | :--- | :--- |
 | `themes/monrip-*-color-theme.json` | `npm run build` |
 
-`src/monrip/colors/ivory.js` là file **nguồn viết tay**. `src/monrip/colors/vscode-color-manifest.json` là dữ liệu tham chiếu tĩnh dùng cho `check:monrip` và test.
+`src/monrip/colors/ivory.js` là file nguồn được viết thủ công. `src/monrip/colors/vscode-color-manifest.json` là dữ liệu tham chiếu tĩnh, được dùng cho `check:monrip` và test.
 
 ## Ghi chú
 
 - Toàn bộ màu Ivory nằm trong một file nguồn duy nhất: `src/monrip/colors/ivory.js` (971 color ID).
-- Manifest khớp đúng số color ID mà theme định nghĩa; ID deprecated hoặc không hỗ trợ không nằm trong manifest để tránh lỗi schema.
-- `engines.vscode` là `^1.43.0`. Color ID lạ vẫn vô hại với VS Code cũ vì phiên bản cũ bỏ qua khóa không biết.
+- Manifest phản ánh đúng số color ID mà theme định nghĩa. Các ID deprecated hoặc không được hỗ trợ không có trong manifest nhằm tránh lỗi schema.
+- `engines.vscode` là `^1.43.0`. Color ID lạ không gây ảnh hưởng đến VS Code cũ vì các phiên bản này bỏ qua khóa không xác định.
