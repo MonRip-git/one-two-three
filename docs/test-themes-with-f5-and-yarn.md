@@ -9,7 +9,7 @@ flowchart TD
     A["src/monrip/*.js<br/>nguồn theme"] --> B["yarn build<br/>chạy src/index.js"]
     B --> C["themes/*.json<br/>theme đã sinh"]
     C --> D["Extension Development Host<br/>VS Code thử nghiệm"]
-    E["F5 / Run Extension"] --> F["preLaunchTask: build"]
+    E["F5 / Run Extension"] --> F["preLaunchTask: theme:build"]
     F --> B
 ```
 
@@ -81,17 +81,17 @@ Không cần chạy `corepack enable` với quyền root. Dùng `sudo` để ghi
 
 1. Mở workspace extension trong VS Code.
 2. Chọn cấu hình **Run Extension** trên thanh Run and Debug.
-3. Nhấn **F5**. Cấu hình trong `.vscode/launch.json` có `preLaunchTask` là `npm: build`; tác vụ đó chạy script `build` trong `package.json` trước khi mở cửa sổ thử nghiệm.
+3. Nhấn **F5**. Cấu hình trong `.vscode/launch.json` có `preLaunchTask` là `npm: theme:build`; tác vụ đó chạy `build` và `check:monrip` trước khi mở cửa sổ thử nghiệm. Vì vậy cửa sổ mới luôn nhận output vừa sinh, không cần build tay hay reload sau F5.
 4. Trong Extension Development Host, mở bộ chọn Color Theme bằng `Ctrl+K Ctrl+T` (Windows/Linux) hoặc `Cmd+K Cmd+T` (macOS).
 5. Gõ `MonRip -` để lọc danh sách, rồi chọn theme cần xem.
-6. Chỉnh nguồn trong `src/monrip/`, chạy lại `yarn build`, rồi dùng **Developer: Reload Window** trong Extension Development Host để nạp đầu ra mới.
+6. Khi sửa nguồn trong `src/monrip/`, đóng Extension Development Host rồi nhấn F5 lại từ cửa sổ chính để nhận output mới. Không cần chạy build riêng.
 
-Lệnh build của dự án là `node src/index.js && mkdir -p build`. Tác vụ F5 hiện tại được VS Code cấu hình là task `npm: build`; VS Code có thể tự chọn Yarn làm package manager khi workspace có `yarn.lock`. Nếu terminal báo `yarn: command not found`, hãy xử lý Corepack/Yarn như phần trên rồi chạy F5 lại.
+Repo chỉ có một cấu hình chạy thử là **Run Extension**, nên F5 luôn đi qua bước build và kiểm tra. VS Code có thể tự chọn Yarn làm package manager khi workspace có `yarn.lock`; nếu terminal báo `yarn: command not found`, hãy xử lý Corepack/Yarn như phần trên rồi chạy F5 lại.
 
 ### Khi nào cần build hoặc đóng gói?
 
-- **F5:** build trước khi khởi chạy vì cấu hình hiện tại có `preLaunchTask`.
-- **Sau khi sửa nguồn trong lúc Host đang mở:** chạy `yarn build`, rồi reload Extension Development Host.
+- **F5:** luôn chạy `theme:build` trước khi mở cửa sổ mới; không cần build hoặc reload thủ công sau F5.
+- **Sau khi sửa nguồn trong lúc Host đang mở:** chạy `yarn theme:watch` để tự build, sau đó reload Extension Development Host để VS Code đọc lại file theme.
 - **Cài hoặc chia sẻ:** chạy `yarn build` và `yarn package`, sau đó cài `build/monrip-vscode-themes.vsix` bằng lệnh **Extensions: Install from VSIX...**.
 - **Nếu muốn gộp hai bước trên thành một lệnh:** chạy `npm run build:package` (vừa build nguồn, vừa đóng gói `.vsix`).
 

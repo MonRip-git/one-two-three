@@ -31,6 +31,6 @@ Build tạo đúng ba file theme trong `themes/`. Kiểm tra xác nhận số l�
 
 Xem [scripts.md](./scripts.md) để biết toàn bộ lệnh và quy trình.
 
-Chỉnh sửa các file trong `src/monrip/`, build lại, rồi dùng **Developer: Reload Window** trong Extension Development Host để thử thay đổi. Không chỉnh file JSON đầu ra bằng tay.
+Sau khi chỉnh sửa file trong `src/monrip/`, nhấn **F5** để chạy `theme:build` và mở Extension Development Host với output mới; không cần build hay reload thủ công sau F5. Nếu cửa sổ thử nghiệm đang mở, dùng `npm run theme:watch` rồi **Developer: Reload Window**. Không chỉnh file JSON đầu ra bằng tay.
 
 Để build và đóng gói `.vsix` trong một bước, chạy `npm run theme:package` (hoặc `npm run build:package` nếu chỉ cần build + gói). Sau khi cài `.vsix`, chạy **Developer: Reload Window** để VS Code nạp lại màu.

@@ -50,7 +50,7 @@ yarn theme:build    # build + kiểm tra
 yarn theme:verify   # build + kiểm tra + test + lint trước khi commit
 ```
 
-Dùng **Developer: Reload Window** để thấy thay đổi. Không sửa tay file JSON trong `themes/` hay các file sinh tự động. Xem chi tiết tại [docs/scripts.md](./docs/scripts.md) và [docs/theme-source-and-build.md](./docs/theme-source-and-build.md).
+Nhấn **F5** để chạy thử: tác vụ `theme:build` tự build và kiểm tra trước khi mở Extension Development Host, nên cửa sổ mới luôn có màu vừa sinh và không cần reload sau F5. Nếu đang giữ cửa sổ thử nghiệm mở, dùng `theme:watch` rồi **Developer: Reload Window** để nạp output mới. Không sửa tay file JSON trong `themes/` hay các file sinh tự động. Xem chi tiết tại [docs/scripts.md](./docs/scripts.md) và [docs/theme-source-and-build.md](./docs/theme-source-and-build.md).
 
 ---
 

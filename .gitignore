@@ -4,6 +4,8 @@ node_modules/
 package-lock.json
 build
 *.vsix
-.vscode/
+.vscode/*
+!.vscode/launch.json
+!.vscode/tasks.json
 .clinerules
 config.yaml
