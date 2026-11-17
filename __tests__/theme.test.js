@@ -1,21 +1,55 @@
 const createTheme = require("../src/monrip/theme");
 const syntaxIvory = require("../src/monrip/syntax/ivory");
 
-describe("createTheme", () => {
-  const baseColors = {
-    foreground: "#34312B",
-    background: "#FAFAF8",
-  };
+const EDITOR_BACKGROUND = "#FAFAF8";
+const PEEK_BACKGROUND = "#F0EFEA";
+const AA_EXEMPT_ROLES = new Set(["comment"]);
 
+const relativeLuminance = (hex) => {
+  const value = parseInt(hex.slice(1), 16);
+  const channels = [value >> 16, (value >> 8) & 255, value & 255].map(
+    (channel) => {
+      const ratio = channel / 255;
+      return ratio <= 0.03928
+        ? ratio / 12.92
+        : Math.pow((ratio + 0.055) / 1.055, 2.4);
+    }
+  );
+  return 0.2126 * channels[0] + 0.7152 * channels[1] + 0.0722 * channels[2];
+};
+
+const contrastRatio = (foreground, background) => {
+  const [lighter, darker] = [
+    relativeLuminance(foreground),
+    relativeLuminance(background),
+  ].sort((a, b) => b - a);
+  return (lighter + 0.05) / (darker + 0.05);
+};
+
+const createTestTheme = () =>
+  createTheme({
+    name: "Test Theme",
+    colors: {
+      foreground: "#34312B",
+      background: EDITOR_BACKGROUND,
+    },
+    syntax: syntaxIvory,
+  });
+
+const ruleFor = (theme, scope) =>
+  theme.tokenColors.find(
+    (rule) => Array.isArray(rule.scope) && rule.scope.includes(scope)
+  );
+
+describe("createTheme", () => {
   it("creates a valid theme object", () => {
-    const theme = createTheme({
-      name: "Test Theme",
-      colors: baseColors,
-      syntax: syntaxIvory,
-    });
+    const theme = createTestTheme();
 
     expect(theme.name).toBe("Test Theme");
-    expect(theme.colors).toEqual(baseColors);
+    expect(theme.colors).toEqual({
+      foreground: "#34312B",
+      background: EDITOR_BACKGROUND,
+    });
     expect(theme.semanticHighlighting).toBe(true);
     expect(Array.isArray(theme.tokenColors)).toBe(true);
     expect(theme.tokenColors.length).toBeGreaterThan(0);
@@ -23,33 +57,124 @@ describe("createTheme", () => {
   });
 
   it("maps syntax roles to tokenColors foreground", () => {
-    const theme = createTheme({
-      name: "Test Theme",
-      colors: baseColors,
-      syntax: syntaxIvory,
-    });
+    const theme = createTestTheme();
 
-    const commentRule = theme.tokenColors.find((rule) =>
-      Array.isArray(rule.scope) && rule.scope.includes("comment")
-    );
-    expect(commentRule.settings.foreground).toBe("#9CA3AF");
-
-    const keywordRule = theme.tokenColors.find((rule) =>
-      Array.isArray(rule.scope) && rule.scope.includes("keyword")
-    );
-    expect(keywordRule.settings.foreground).toBe("#B45309");
+    expect(ruleFor(theme, "comment").settings.foreground).toBe("#9CA3AF");
+    expect(ruleFor(theme, "keyword").settings.foreground).toBe("#92400E");
   });
 
   it("includes semantic token colors for all major roles", () => {
-    const theme = createTheme({
-      name: "Test Theme",
-      colors: baseColors,
-      syntax: syntaxIvory,
-    });
+    const theme = createTestTheme();
 
     expect(theme.semanticTokenColors.class).toBe("#7C3AED");
     expect(theme.semanticTokenColors.function).toBe("#7C3AED");
     expect(theme.semanticTokenColors.variable).toBe("#4B5563");
+  });
+
+  it("separates numeric and language constants", () => {
+    const theme = createTestTheme();
+    const numericRule = ruleFor(theme, "constant.numeric");
+    const languageRule = ruleFor(theme, "constant.language");
+
+    expect(numericRule.settings.foreground).toBe(syntaxIvory.number);
+    expect(languageRule.settings.foreground).toBe(syntaxIvory.constant);
+    expect(languageRule.scope).toEqual(
+      expect.arrayContaining([
+        "constant.other",
+        "support.constant",
+        "variable.other.constant",
+      ])
+    );
+    expect(languageRule.scope).not.toContain("constant.numeric");
+  });
+
+  it("maps module scopes to the module role instead of namespace", () => {
+    const theme = createTestTheme();
+    const moduleRule = ruleFor(theme, "entity.name.module");
+    const namespaceRule = ruleFor(theme, "entity.name.namespace");
+
+    expect(moduleRule.settings.foreground).toBe(syntaxIvory.module);
+    expect(moduleRule.scope).toContain("support.module");
+    expect(namespaceRule.settings.foreground).toBe(syntaxIvory.namespace);
+    expect(namespaceRule.scope).not.toContain("entity.name.module");
+    expect(namespaceRule.scope).not.toContain("support.module");
+  });
+
+  it("maps specific variable and class scopes to their roles", () => {
+    const theme = createTestTheme();
+
+    expect(ruleFor(theme, "variable.function").settings.foreground).toBe(
+      syntaxIvory.function
+    );
+    expect(ruleFor(theme, "variable.language").settings.foreground).toBe(
+      syntaxIvory.keyword
+    );
+    expect(
+      ruleFor(theme, "entity.other.inherited-class").settings.foreground
+    ).toBe(syntaxIvory.class);
+    expect(ruleFor(theme, "entity.name.type.class").settings.foreground).toBe(
+      syntaxIvory.class
+    );
+  });
+
+  it("defines all required semantic token types", () => {
+    const theme = createTestTheme();
+    const requiredTypes = [
+      "namespace",
+      "type",
+      "class",
+      "enum",
+      "interface",
+      "struct",
+      "typeParameter",
+      "parameter",
+      "variable",
+      "property",
+      "enumMember",
+      "event",
+      "function",
+      "method",
+      "macro",
+      "keyword",
+      "modifier",
+      "comment",
+      "string",
+      "number",
+      "regexp",
+      "operator",
+      "decorator",
+      "label",
+    ];
+
+    for (const type of requiredTypes) {
+      expect(theme.semanticTokenColors[type]).toBeDefined();
+    }
+    expect(theme.semanticTokenColors.keyword).toBe(syntaxIvory.keyword);
+    expect(theme.semanticTokenColors.modifier).toBe(syntaxIvory.keyword);
+    expect(theme.semanticTokenColors.string).toBe(syntaxIvory.string);
+    expect(theme.semanticTokenColors.number).toBe(syntaxIvory.number);
+    expect(theme.semanticTokenColors.operator).toBe(syntaxIvory.operator);
+    expect(theme.semanticTokenColors.comment).toEqual({
+      foreground: syntaxIvory.comment,
+      italic: true,
+    });
+  });
+
+  it("keeps non-comment syntax roles at AA contrast on editor and peek backgrounds", () => {
+    const failures = Object.entries(syntaxIvory)
+      .filter(([role]) => !AA_EXEMPT_ROLES.has(role))
+      .flatMap(([role, color]) =>
+        [EDITOR_BACKGROUND, PEEK_BACKGROUND]
+          .map((background) => ({
+            role,
+            color,
+            background,
+            ratio: contrastRatio(color, background),
+          }))
+          .filter(({ ratio }) => ratio < 4.5)
+      );
+
+    expect(failures).toEqual([]);
   });
 
   it("throws on invalid UI color", () => {
@@ -66,7 +191,7 @@ describe("createTheme", () => {
     expect(() =>
       createTheme({
         name: "Test Theme",
-        colors: baseColors,
+        colors: { foreground: "#34312B", background: EDITOR_BACKGROUND },
         syntax: { comment: "not-hex" },
       })
     ).toThrow(/Invalid syntax color/);
