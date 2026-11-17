@@ -60,15 +60,15 @@ describe("createTheme", () => {
     const theme = createTestTheme();
 
     expect(ruleFor(theme, "comment").settings.foreground).toBe("#9CA3AF");
-    expect(ruleFor(theme, "keyword").settings.foreground).toBe("#92400E");
+    expect(ruleFor(theme, "keyword").settings.foreground).toBe("#9D174D");
   });
 
   it("includes semantic token colors for all major roles", () => {
     const theme = createTestTheme();
 
-    expect(theme.semanticTokenColors.class).toBe("#7C3AED");
+    expect(theme.semanticTokenColors.class).toBe("#6D28D9");
     expect(theme.semanticTokenColors.function).toBe("#7C3AED");
-    expect(theme.semanticTokenColors.variable).toBe("#4B5563");
+    expect(theme.semanticTokenColors.variable).toBe("#3730A3");
   });
 
   it("separates numeric and language constants", () => {
@@ -175,6 +175,20 @@ describe("createTheme", () => {
       );
 
     expect(failures).toEqual([]);
+  });
+
+  it("uses a distinct color for every syntax role", () => {
+    const colors = Object.values(syntaxIvory);
+
+    expect(new Set(colors).size).toBe(colors.length);
+  });
+
+  it("keeps variable at AAA contrast on editor and peek backgrounds", () => {
+    for (const background of [EDITOR_BACKGROUND, PEEK_BACKGROUND]) {
+      expect(
+        contrastRatio(syntaxIvory.variable, background)
+      ).toBeGreaterThanOrEqual(7);
+    }
   });
 
   it("throws on invalid UI color", () => {
