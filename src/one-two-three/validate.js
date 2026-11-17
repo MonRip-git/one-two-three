@@ -6,15 +6,15 @@ const manifest = require("./colors/vscode-color-manifest.json");
 const activeIds = new Set(Object.keys(manifest.colors));
 
 const expected = [
-  ["MonRip - Ivory", "./themes/monrip-ivory-color-theme.json", activeIds.size],
-  ["MonRip - Obsidian", "./themes/monrip-obsidian-color-theme.json", 276],
-  ["MonRip - Vibrant", "./themes/monrip-vibrant-color-theme.json", 276],
+  ["One-Ivory", "./themes/one-two-three-ivory-color-theme.json", activeIds.size],
+  ["Two-Obsidian", "./themes/one-two-three-obsidian-color-theme.json", 276],
+  ["Three-Vibrant", "./themes/one-two-three-vibrant-color-theme.json", 276],
 ];
 const contributions = packageJson.contributes.themes;
 assert.deepStrictEqual(
   contributions.map(({ label, path }) => [label, path]),
   expected.map(([label, path]) => [label, path]),
-  "The extension must contribute exactly the three MonRip themes in order"
+  "The extension must contribute exactly the three One Two Three themes in order"
 );
 
 for (const [name, path, colorCount] of expected) {
@@ -29,7 +29,7 @@ for (const [name, path, colorCount] of expected) {
   assert.ok(theme.tokenColors.length > 0, `${file} is missing syntax rules`);
   assert.ok(theme.semanticHighlighting, `${file} must enable semantic highlighting`);
 
-  if (name === "MonRip - Ivory") {
+    if (name === "One-Ivory") {
     const missing = [...activeIds].filter((id) => !(id in theme.colors));
     assert.deepStrictEqual(
       missing,
@@ -52,7 +52,7 @@ for (const [name, path, colorCount] of expected) {
         (typeof value === "string" && /^#[\da-f]{6}([\da-f]{2})?$/i.test(value)),
       `${file} has an invalid color for ${id}`
     );
-    if (name === "MonRip - Ivory") {
+  if (name === "One-Ivory") {
       assert.ok(
         typeof value === "string",
         `${file} must not rely on null colors (${id})`
@@ -76,7 +76,7 @@ for (const [name, path, colorCount] of expected) {
   }
 
   const coverage =
-    name === "MonRip - Ivory"
+    name === "One-Ivory"
       ? ` (${activeIds.size}/${manifest.total} manifest IDs)`
       : "";
   console.log(

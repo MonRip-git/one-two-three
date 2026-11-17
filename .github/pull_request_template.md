@@ -10,6 +10,6 @@ Please provide before/after screenshots for any visual changes
 
 - [ ] Added/updated colors
 - [ ] Added/updated documentation/README
-- [ ] Tested in MonRip - Ivory, Obsidian, or Vibrant
+- [ ] Tested in One-Ivory, Two-Obsidian, or Three-Vibrant
 
-Run `yarn build` and `yarn check:monrip`, then reload the Extension Development Host to verify visual changes.
+Run `yarn build` and `yarn check:one-two-three`, then reload the Extension Development Host to verify visual changes.

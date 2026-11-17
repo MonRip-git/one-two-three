@@ -26,7 +26,7 @@
       "group": "build",
       "problemMatcher": [],
       "label": "npm: theme:build",
-      "detail": "npm run build && npm run check:monrip"
+      "detail": "npm run build && npm run check:one-two-three"
     }
   ]
 }

@@ -1,20 +1,22 @@
 {
-  "name": "monrip-vscode-themes",
-  "description": "Three original MonRip color themes for Visual Studio Code",
+  "name": "one-two-three",
+  "displayName": "One Two Three",
+  "description": "Three original One Two Three color themes for Visual Studio Code",
   "version": "1.0.2",
   "packageManager": "yarn@1.22.22",
   "publisher": "MonRip-vscode",
   "license": "MIT",
+  "homepage": "https://github.com/MonRip-git/one-two-three",
   "galleryBanner": {
     "color": "#10101E",
     "theme": "dark"
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/MonRip-git/gitmon-vscode-theme"
+    "url": "https://github.com/MonRip-git/one-two-three"
   },
   "bugs": {
-    "url": "https://github.com/MonRip-git/gitmon-vscode-theme/issues"
+    "url": "https://github.com/MonRip-git/one-two-three/issues"
   },
   "engines": {
     "vscode": "^1.43.0"
@@ -24,7 +26,7 @@
   ],
   "keywords": [
     "theme",
-    "monrip",
+    "one-two-three",
     "light",
     "dark",
     "ivory",
@@ -34,42 +36,42 @@
   "contributes": {
     "themes": [
       {
-        "label": "MonRip - Ivory",
+        "label": "One-Ivory",
         "uiTheme": "vs",
-        "path": "./themes/monrip-ivory-color-theme.json"
+        "path": "./themes/one-two-three-ivory-color-theme.json"
       },
       {
-        "label": "MonRip - Obsidian",
+        "label": "Two-Obsidian",
         "uiTheme": "vs-dark",
-        "path": "./themes/monrip-obsidian-color-theme.json"
+        "path": "./themes/one-two-three-obsidian-color-theme.json"
       },
       {
-        "label": "MonRip - Vibrant",
+        "label": "Three-Vibrant",
         "uiTheme": "vs-dark",
-        "path": "./themes/monrip-vibrant-color-theme.json"
+        "path": "./themes/one-two-three-vibrant-color-theme.json"
       }
     ]
   },
   "devDependencies": {
-    "eslint": "^8.57.0",
-    "eslint-config-prettier": "^9.1.0",
-    "jest": "^29.7.0",
-    "nodemon": "^2.0.3",
-    "prettier": "^3.2.5",
-    "vsce": "^1.100.1",
-    "yarn": "^1.22.22"
+    "@vscode/vsce": "4.1.1",
+    "eslint": "8.57.1",
+    "eslint-config-prettier": "9.1.2",
+    "jest": "29.7.0",
+    "nodemon": "2.0.13",
+    "prettier": "3.10.1",
+    "yarn": "1.22.22"
   },
   "scripts": {
     "start": "nodemon --watch src src/index.js",
     "build": "node src/index.js && mkdir -p build",
-    "build:package": "npm run build && npx vsce package -o ./build/monrip-vscode-themes.vsix",
-    "check:monrip": "node src/monrip/validate.js",
+    "build:package": "npm run build && npx @vscode/vsce package -o ./build/one-two-three.vsix",
+    "check:one-two-three": "node src/one-two-three/validate.js",
     "lint": "eslint src __tests__ --ext .js",
     "test": "jest",
-    "package": "vsce package -o ./build/monrip-vscode-themes.vsix",
-    "theme:build": "npm run build && npm run check:monrip",
-    "theme:verify": "npm run build && npm run check:monrip && npm run test && npm run lint",
-    "theme:package": "npm run build && npm run check:monrip && npx vsce package -o ./build/monrip-vscode-themes.vsix",
+    "package": "npx @vscode/vsce package -o ./build/one-two-three.vsix",
+    "theme:build": "npm run build && npm run check:one-two-three",
+    "theme:verify": "npm run build && npm run check:one-two-three && npm run test && npm run lint",
+    "theme:package": "npm run build && npm run check:one-two-three && npx @vscode/vsce package -o ./build/one-two-three.vsix",
     "theme:watch": "nodemon --watch src --exec \"npm run theme:build\""
   },
   "publishConfig": {

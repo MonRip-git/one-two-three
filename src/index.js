@@ -1,8 +1,8 @@
 const fs = require("fs").promises;
 const themes = [
-  ["./monrip/ivory", "monrip-ivory-color-theme.json"],
-  ["./monrip/obsidian", "monrip-obsidian-color-theme.json"],
-  ["./monrip/vibrant", "monrip-vibrant-color-theme.json"],
+  ["./one-two-three/ivory", "one-two-three-ivory-color-theme.json"],
+  ["./one-two-three/obsidian", "one-two-three-obsidian-color-theme.json"],
+  ["./one-two-three/vibrant", "one-two-three-vibrant-color-theme.json"],
 ];
 
 async function build() {

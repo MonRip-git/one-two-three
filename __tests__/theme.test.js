@@ -1,6 +1,6 @@
-const createTheme = require("../src/monrip/theme");
-const syntaxIvory = require("../src/monrip/syntax/ivory");
-const ivoryColors = require("../src/monrip/colors/ivory");
+const createTheme = require("../src/one-two-three/theme");
+const syntaxIvory = require("../src/one-two-three/syntax/ivory");
+const ivoryColors = require("../src/one-two-three/colors/ivory");
 
 const EDITOR_BACKGROUND = "#FAFAF8";
 const PEEK_BACKGROUND = "#F0EFEA";

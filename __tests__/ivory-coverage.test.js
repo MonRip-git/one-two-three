@@ -1,5 +1,5 @@
-const manifest = require("../src/monrip/colors/vscode-color-manifest.json");
-const ivory = require("../src/monrip/colors/ivory");
+const manifest = require("../src/one-two-three/colors/vscode-color-manifest.json");
+const ivory = require("../src/one-two-three/colors/ivory");
 
 describe("Ivory color coverage", () => {
   it("defines every color ID from the VS Code manifest", () => {
