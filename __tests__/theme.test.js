@@ -1,5 +1,6 @@
 const createTheme = require("../src/monrip/theme");
 const syntaxIvory = require("../src/monrip/syntax/ivory");
+const ivoryColors = require("../src/monrip/colors/ivory");
 
 const EDITOR_BACKGROUND = "#FAFAF8";
 const PEEK_BACKGROUND = "#F0EFEA";
@@ -24,6 +25,41 @@ const contrastRatio = (foreground, background) => {
     relativeLuminance(background),
   ].sort((a, b) => b - a);
   return (lighter + 0.05) / (darker + 0.05);
+};
+
+const parseColor = (hex) => {
+  const value = hex.slice(1);
+  const channels = [0, 2, 4].map((offset) =>
+    parseInt(value.slice(offset, offset + 2), 16)
+  );
+  const alpha =
+    value.length === 8 ? parseInt(value.slice(6, 8), 16) / 255 : 1;
+  return { channels, alpha };
+};
+
+const compositeOver = (top, bottom) => {
+  const [topR, topG, topB] = parseColor(top).channels;
+  const topAlpha = parseColor(top).alpha;
+  const [bottomR, bottomG, bottomB] = parseColor(bottom).channels;
+  const channels = [topR, topG, topB].map((channel, index) => {
+    const base = [bottomR, bottomG, bottomB][index];
+    return Math.round(channel * topAlpha + base * (1 - topAlpha));
+  });
+  return `#${channels
+    .map((channel) => channel.toString(16).padStart(2, "0"))
+    .join("")}`;
+};
+
+const uiContrast = (foreground, background, base = EDITOR_BACKGROUND) => {
+  const resolvedBackground =
+    parseColor(background).alpha < 1
+      ? compositeOver(background, base)
+      : background;
+  const resolvedForeground =
+    parseColor(foreground).alpha < 1
+      ? compositeOver(foreground, resolvedBackground)
+      : foreground;
+  return contrastRatio(resolvedForeground, resolvedBackground);
 };
 
 const createTestTheme = () =>
@@ -209,5 +245,80 @@ describe("createTheme", () => {
         syntax: { comment: "not-hex" },
       })
     ).toThrow(/Invalid syntax color/);
+  });
+});
+
+describe("Ivory UI color contrast", () => {
+  const ui = ivoryColors;
+
+  it.each([
+    ["checkbox.foreground", "checkbox.background"],
+    ["checkbox.foreground", "checkbox.selectBackground"],
+    ["checkbox.disabled.foreground", "checkbox.disabled.background"],
+    ["inputOption.activeForeground", "inputOption.activeBackground"],
+    ["list.activeSelectionForeground", "list.activeSelectionBackground"],
+    ["list.inactiveSelectionForeground", "list.inactiveSelectionBackground"],
+    ["input.foreground", "input.background"],
+    ["settings.checkboxForeground", "settings.checkboxBackground"],
+  ])("keeps %s readable on %s", (foreground, background) => {
+    expect(
+      uiContrast(ui[foreground], ui[background])
+    ).toBeGreaterThanOrEqual(4.5);
+  });
+
+  it("keeps muted and disabled text readable on every light surface", () => {
+    const surfaces = ["#FAFAF8", "#F0EFEA", "#E8E6DF"];
+
+    for (const token of ["disabledForeground", "descriptionForeground"]) {
+      for (const surface of surfaces) {
+        expect(uiContrast(ui[token], surface)).toBeGreaterThanOrEqual(4.5);
+      }
+    }
+  });
+
+  it("keeps checkbox and picker borders at 3:1 against light surfaces", () => {
+    for (const token of ["checkbox.border", "pickerGroup.border"]) {
+      expect(uiContrast(ui[token], "#FAFAF8")).toBeGreaterThanOrEqual(3);
+    }
+  });
+
+  it("keeps selected-option borders visible against the accent fill", () => {
+    const pairs = [
+      ["checkbox.selectBorder", "checkbox.selectBackground"],
+      ["inputOption.activeBorder", "inputOption.activeBackground"],
+    ];
+
+    for (const [border, fill] of pairs) {
+      expect(uiContrast(ui[border], ui[fill])).toBeGreaterThanOrEqual(3);
+    }
+  });
+
+  it("keeps validation messages readable on tinted backgrounds", () => {
+    const pairs = [
+      ["inputValidation.errorForeground", "inputValidation.errorBackground"],
+      ["inputValidation.infoForeground", "inputValidation.infoBackground"],
+      ["inputValidation.warningForeground", "inputValidation.warningBackground"],
+    ];
+
+    for (const [foreground, background] of pairs) {
+      expect(uiContrast(ui[foreground], ui[background])).toBeGreaterThanOrEqual(
+        4.5
+      );
+    }
+  });
+
+  it("keeps drop prompt and inlay hint text readable", () => {
+    expect(
+      uiContrast(
+        ui["editorGroup.dropIntoPromptForeground"],
+        ui["editorGroup.dropIntoPromptBackground"]
+      )
+    ).toBeGreaterThanOrEqual(4.5);
+    expect(
+      uiContrast(
+        ui["editorInlayHint.parameterForeground"],
+        ui["editorInlayHint.parameterBackground"]
+      )
+    ).toBeGreaterThanOrEqual(4.5);
   });
 });
