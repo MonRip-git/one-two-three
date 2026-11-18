@@ -1,3 +1,5 @@
+[English](../en/test-themes-with-f5-and-yarn.md) | Tiếng Việt
+
 # Chạy extension bằng F5 và xem theme trực tiếp
 
 Tài liệu này hướng dẫn thử các theme trong VS Code, giải thích vai trò của build và ghi lại sự cố Yarn shim gặp trong Dev Container.

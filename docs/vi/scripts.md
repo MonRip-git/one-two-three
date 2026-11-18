@@ -1,3 +1,5 @@
+[English](../en/scripts.md) | Tiếng Việt
+
 # Lệnh và quy trình làm việc
 
 Tài liệu này mô tả các lệnh npm có trong repo, mục đích của từng lệnh và quy trình sử dụng tương ứng. Nội dung hướng tới mọi người đóng góp cho dự án, kể cả người mới làm quen với repo.

@@ -20,7 +20,7 @@ One Two Three VS Code Themes là một dự án cá nhân của tác giả, đư
 
 One-Ivory là giao diện sáng được tác giả chăm chút cho môi trường làm việc ban ngày, đặc biệt khi ánh sáng xung quanh cao. Trong trải nghiệm cá nhân của tác giả, giao diện hiển thị khá tốt và dễ đọc trên màn hình IPS.
 
-Cần lưu ý rằng đây mới chỉ là đánh giá cá nhân của tác giả. Giao diện chưa được kiểm thử trên nhiều loại màn hình khác nhau và có thể chưa được tối ưu tốt cho tất cả mọi người. Trải nghiệm thực tế có thể khác nhau tùy màn hình, ánh sáng môi trường và nhu cầu sử dụng của từng người.
+Cần lưu ý rằng đây mới chỉ là đánh giá cá nhân của tác giả. Giao diện chưa được kiểm thử trên nhiều loại màn hình khác nhau và có thể chưa được tối ưu tốt cho tất cả mọi người. Trải nghiệm thực tế có thể khác nhau tùy màn hình, ánh sáng môi trường và nhu cầu sử dụng của từng người. Ngoài ra, giao diện sáng có thể chưa hoàn chỉnh và có thể chưa đúng nghĩa với một số cá nhân khi sử dụng.
 
 Nếu bạn muốn một giao diện sáng dễ nhìn cho ban ngày, One-Ivory là lựa chọn phù hợp để bắt đầu. Nếu bạn cần giao diện tối, hãy chờ các session tiếp theo hoặc dùng thử với hiểu biết rằng phần đó chưa hoàn thiện.
 
@@ -184,6 +184,7 @@ src/
     └── validate.js          ← Kiểm tra tính hợp lệ của file đầu ra
 
 __tests__/                   ← Test Jest cho logic build và validate
+docs/en/                     ← Tài liệu tiếng Anh (bản chính)
 docs/vi/                     ← Tài liệu tiếng Việt
 build/                       ← Nơi chứa file .vsix (không commit)
 ```
@@ -271,6 +272,9 @@ Chi tiết về Corepack, Dev Container và F5 xem tại [test-themes-with-f5-an
 | [theme-source-and-build.md](./theme-source-and-build.md) | Kiến trúc nguồn theme và luồng build |
 | [test-themes-with-f5-and-yarn.md](./test-themes-with-f5-and-yarn.md) | Chạy thử bằng F5 và xử lý sự cố Yarn/Corepack |
 | [README.md](../../README.md) | Bản README chính (tiếng Anh) |
+| [docs/en/scripts.md](../en/scripts.md) | Bản tiếng Anh của scripts.md |
+| [docs/en/theme-source-and-build.md](../en/theme-source-and-build.md) | Bản tiếng Anh của theme-source-and-build.md |
+| [docs/en/test-themes-with-f5-and-yarn.md](../en/test-themes-with-f5-and-yarn.md) | Bản tiếng Anh của test-themes-with-f5-and-yarn.md |
 
 ---
 

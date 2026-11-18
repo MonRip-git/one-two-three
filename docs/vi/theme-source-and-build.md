@@ -1,3 +1,5 @@
+[English](../en/theme-source-and-build.md) | Tiếng Việt
+
 # Nguồn theme và quy trình build
 
 Ba theme được tạo hoàn toàn từ các định nghĩa One Two Three trong `src/one-two-three/`:

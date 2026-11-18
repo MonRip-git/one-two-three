@@ -20,7 +20,7 @@ This project is at **Session 1**, so it may not be complete and may still contai
 
 One-Ivory is a light theme the author crafted for daytime work, especially when ambient light is high. In the author's personal experience, it renders well and is easy to read on an IPS monitor.
 
-Note that this is only the author's personal assessment. The theme has not been tested across many different display types and may not be optimized for everyone. Actual experience may vary depending on your monitor, ambient lighting, and usage needs.
+Note that this is only the author's personal assessment. The theme has not been tested across many different display types and may not be optimized for everyone. Actual experience may vary depending on your monitor, ambient lighting, and usage needs. In addition, the light theme may not be complete and may not be the right fit for some individuals when using it.
 
 If you want a comfortable light theme for daytime use, One-Ivory is a good place to start. If you need a dark theme, wait for the next sessions or try it with the understanding that those parts are not yet complete.
 
@@ -184,6 +184,7 @@ src/
     └── validate.js          ← Validate output files
 
 __tests__/                   ← Jest tests for build and validation logic
+docs/en/                     ← English documentation
 docs/vi/                     ← Vietnamese documentation
 build/                       ← VSIX output (not committed)
 ```
@@ -259,7 +260,7 @@ Edit the TextMate rules in `src/one-two-three/syntax/` or the semantic tokens in
 | Lint or tests fail | Run `npm run lint` and `npm test` for details; fix the issues and run `npm run theme:verify` again. |
 | F5 reports a build task error | Make sure dependencies are installed in the same workspace environment and that `npm run theme:build` works in the terminal. |
 
-For details on Corepack, the Dev Container, and F5, see [test-themes-with-f5-and-yarn.md](./docs/vi/test-themes-with-f5-and-yarn.md) (Vietnamese).
+For details on Corepack, the Dev Container, and F5, see [test-themes-with-f5-and-yarn.md](./docs/en/test-themes-with-f5-and-yarn.md) (also available in [Vietnamese](./docs/vi/test-themes-with-f5-and-yarn.md)).
 
 ---
 
@@ -267,8 +268,11 @@ For details on Corepack, the Dev Container, and F5, see [test-themes-with-f5-and
 
 | Document | Content |
 | :--- | :--- |
+| [docs/en/scripts.md](./docs/en/scripts.md) | All commands and the build/validate/package workflow |
+| [docs/en/theme-source-and-build.md](./docs/en/theme-source-and-build.md) | Theme source architecture and build flow |
+| [docs/en/test-themes-with-f5-and-yarn.md](./docs/en/test-themes-with-f5-and-yarn.md) | Running with F5 and troubleshooting Yarn/Corepack |
 | [Tiếng Việt](./docs/vi/README.md) | Full README in Vietnamese |
-| [docs/vi/scripts.md](./docs/vi/scripts.md) | All commands and the build/validate/package workflow (Vietnamese) |
+| [docs/vi/scripts.md](./docs/vi/scripts.md) | Commands and workflow (Vietnamese) |
 | [docs/vi/theme-source-and-build.md](./docs/vi/theme-source-and-build.md) | Theme source architecture and build flow (Vietnamese) |
 | [docs/vi/test-themes-with-f5-and-yarn.md](./docs/vi/test-themes-with-f5-and-yarn.md) | Running with F5 and troubleshooting Yarn/Corepack (Vietnamese) |
 
