@@ -1,3 +1,5 @@
+[English](../../README.md) | Tiếng Việt
+
 # One Two Three VS Code Themes
 
 One Two Three VS Code Themes là một dự án cá nhân của tác giả, được tạo ra trước hết để sử dụng trong công việc hằng ngày và sau đó chia sẻ mã nguồn mở để bất kỳ ai muốn dùng đều có thể dùng. Mục tiêu của dự án là cung cấp một giao diện mã nguồn mở, dễ tiếp cận, giúp người dùng có thêm lựa chọn khi làm việc với Visual Studio Code.
@@ -182,7 +184,7 @@ src/
     └── validate.js          ← Kiểm tra tính hợp lệ của file đầu ra
 
 __tests__/                   ← Test Jest cho logic build và validate
-docs/                        ← Tài liệu chi tiết
+docs/vi/                     ← Tài liệu tiếng Việt
 build/                       ← Nơi chứa file .vsix (không commit)
 ```
 
@@ -218,7 +220,7 @@ Lệnh này chỉ thành công khi:
 3. Toàn bộ test Jest pass.
 4. ESLint không báo lỗi.
 
-Workflow GitHub Actions [`validate-themes.yml`](./.github/workflows/validate-themes.yml) chạy `yarn install`, `yarn build` và `yarn check:one-two-three` trên mỗi lần push và pull request.
+Workflow GitHub Actions [`validate-themes.yml`](../../.github/workflows/validate-themes.yml) chạy `yarn install`, `yarn build` và `yarn check:one-two-three` trên mỗi lần push và pull request.
 
 ---
 
@@ -257,7 +259,7 @@ Sửa quy tắc TextMate trong `src/one-two-three/syntax/` hoặc semantic token
 | Lint hoặc test thất bại | Chạy `npm run lint` và `npm test` để xem chi tiết; sửa rồi chạy lại `npm run theme:verify`. |
 | F5 báo lỗi tác vụ build | Đảm bảo dependencies đã cài trong cùng môi trường workspace và `npm run theme:build` chạy được trong terminal. |
 
-Chi tiết về Corepack, Dev Container và F5 xem tại [docs/test-themes-with-f5-and-yarn.md](./docs/test-themes-with-f5-and-yarn.md).
+Chi tiết về Corepack, Dev Container và F5 xem tại [test-themes-with-f5-and-yarn.md](./test-themes-with-f5-and-yarn.md).
 
 ---
 
@@ -265,9 +267,10 @@ Chi tiết về Corepack, Dev Container và F5 xem tại [docs/test-themes-with-
 
 | Tài liệu | Nội dung |
 | :--- | :--- |
-| [docs/scripts.md](./docs/scripts.md) | Toàn bộ lệnh và quy trình build/kiểm tra/đóng gói |
-| [docs/theme-source-and-build.md](./docs/theme-source-and-build.md) | Kiến trúc nguồn theme và luồng build |
-| [docs/test-themes-with-f5-and-yarn.md](./docs/test-themes-with-f5-and-yarn.md) | Chạy thử bằng F5 và xử lý sự cố Yarn/Corepack |
+| [scripts.md](./scripts.md) | Toàn bộ lệnh và quy trình build/kiểm tra/đóng gói |
+| [theme-source-and-build.md](./theme-source-and-build.md) | Kiến trúc nguồn theme và luồng build |
+| [test-themes-with-f5-and-yarn.md](./test-themes-with-f5-and-yarn.md) | Chạy thử bằng F5 và xử lý sự cố Yarn/Corepack |
+| [README.md](../../README.md) | Bản README chính (tiếng Anh) |
 
 ---
 
@@ -286,6 +289,6 @@ Khi báo lỗi, vui lòng ghi rõ theme đang dùng, phiên bản VS Code, hệ 
 
 ## Giấy phép
 
-Dự án được cấp phép theo giấy phép [MIT](./LICENSE), cho phép sử dụng, chỉnh sửa và chia sẻ mã nguồn.
+Dự án được cấp phép theo giấy phép [MIT](../../LICENSE), cho phép sử dụng, chỉnh sửa và chia sẻ mã nguồn.
 
-Lịch sử thay đổi chi tiết có trong [CHANGELOG.md](./CHANGELOG.md).
+Lịch sử thay đổi chi tiết có trong [CHANGELOG.md](../../CHANGELOG.md).
