@@ -11,8 +11,18 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     jq ripgrep fd-find fzf tmux tree file less lsof strace shellcheck \
     python3 python3-dev python3-venv pipx \
     openjdk-21-jdk maven \
-    nodejs npm \
     postgresql-client sqlite3 redis-tools \
+    && rm -rf /var/lib/apt/lists/*
+
+# Node.js version is explicit to keep the toolchain reproducible. Change NODE_VERSION only after validation.
+ARG NODE_VERSION=22
+RUN mkdir -p /etc/apt/keyrings \
+    && curl -fsSL https://deb.nodesource.com/gpgkey/nodesource-repo.gpg.key \
+       -o /etc/apt/keyrings/nodesource.asc \
+    && echo "deb [signed-by=/etc/apt/keyrings/nodesource.asc] https://deb.nodesource.com/node_${NODE_VERSION}.x nodistro main" \
+       > /etc/apt/sources.list.d/nodesource.list \
+    && apt-get update \
+    && apt-get install -y --no-install-recommends nodejs \
     && rm -rf /var/lib/apt/lists/*
 
 # Go version is explicit to make upgrades intentional. Change GO_VERSION only after validation.
