@@ -4,6 +4,8 @@
 
 One Two Three VS Code Themes là một dự án cá nhân của tác giả, được tạo ra trước hết để sử dụng trong công việc hằng ngày và sau đó chia sẻ mã nguồn mở để bất kỳ ai muốn dùng đều có thể dùng. Mục tiêu của dự án là cung cấp một giao diện mã nguồn mở, dễ tiếp cận, giúp người dùng có thêm lựa chọn khi làm việc với Visual Studio Code.
 
+> Dự án này là do cá nhân tạo nên và là dự án tập sự đầu tay của tác giả cho nên có thể chưa đúng với kỹ thuật lập trình hoặc chưa được tối ưu đúng nghĩa !
+
 Đây là dự án ở **Session 1**, nên có thể chưa hoàn chỉnh và vẫn còn một số lỗi ngoài mong muốn. Session 1 tập trung vào giao diện sáng **One-Ivory**. Hai giao diện tối **Two-Obsidian** và **Three-Vibrant** dự kiến sẽ được hoàn thiện trong Session 2 hoặc Session 3.
 
 | Theme | Kiểu giao diện | Trạng thái |

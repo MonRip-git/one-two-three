@@ -4,6 +4,8 @@
 
 One Two Three VS Code Themes is a personal project by the author, created first for daily use and then shared as open source so anyone who wants to use it can do so. The goal is to provide an approachable, open-source interface that gives users another choice when working with Visual Studio Code.
 
+> This project was created by an individual and is the author's first internship project, so it may not be technically correct or truly optimized!
+
 This project is at **Session 1**, so it may not be complete and may still contain some unwanted issues. Session 1 focuses on the light **One-Ivory** theme. The two dark themes, **Two-Obsidian** and **Three-Vibrant**, are planned for Session 2 or Session 3.
 
 | Theme | Style | Status |
