@@ -325,7 +325,7 @@ describe("Ivory UI color contrast", () => {
 
 describe("Ivory terminal ANSI colors", () => {
   const ui = ivoryColors;
-  const background = "#F0EFEA";
+  const background = ui["terminal.background"];
   const pairs = [
     ["ansiBlack", "ansiBrightBlack"],
     ["ansiRed", "ansiBrightRed"],
@@ -345,6 +345,11 @@ describe("Ivory terminal ANSI colors", () => {
     ansiCyan: [1, 2],
   };
   const terminalColor = (name) => ui[`terminal.${name}`];
+
+  it("shares the panel and editor background", () => {
+    expect(background).toBe(ui["panel.background"]);
+    expect(background).toBe(ui["editor.background"]);
+  });
 
   it.each(pairs)(
     "keeps %s and %s readable on the terminal background",

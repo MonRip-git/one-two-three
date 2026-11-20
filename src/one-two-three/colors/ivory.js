@@ -719,7 +719,7 @@ module.exports = {
   "keybindingTable.headerBackground": "#E8E6DF",
   "keybindingTable.rowsBackground": "#F0EFEA",
 
-  "terminal.background": "#F0EFEA",
+  "terminal.background": "#FAFAF8",
   "terminal.border": "#B9B2A4",
   "terminal.foreground": "#201B15",
   "terminal.ansiBlack": "#312B24",

@@ -32,7 +32,7 @@ Nếu bạn muốn một giao diện sáng dễ nhìn cho ban ngày, One-Ivory l
 
 - **Giao diện sáng Ivory được ưu tiên hoàn thiện** trong Session 1, với bảng màu giao diện và màu cú pháp được chỉnh riêng.
 - **Semantic highlighting** giúp phân biệt rõ `class`, `function`, `method`, `parameter`, `property`, `variable`…
-- **Peek View và Terminal được tùy chỉnh**: nền terminal trùng khớp với `sideBar.background`; màu peek editor được chỉnh riêng.
+- **Peek View và Terminal được tùy chỉnh**: nền terminal trùng khớp với `panel.background` và `editor.background`; màu peek editor được chỉnh riêng.
 - **Phủ đầy đủ giao diện**: Ivory khai báo 957 UI color ID của VS Code trong một file nguồn duy nhất.
 - **Chuẩn hóa màu**: toàn bộ mã màu dùng định dạng hex (`#RRGGBB` hoặc `#RRGGBBAA`) và được kiểm tra tự động.
 - **Quy trình build có kiểm chứng**: sinh JSON từ mã nguồn, xác thực file đầu ra, chạy test và lint trước khi đóng gói.
