@@ -322,3 +322,95 @@ describe("Ivory UI color contrast", () => {
     ).toBeGreaterThanOrEqual(4.5);
   });
 });
+
+describe("Ivory terminal ANSI colors", () => {
+  const ui = ivoryColors;
+  const background = "#F0EFEA";
+  const pairs = [
+    ["ansiBlack", "ansiBrightBlack"],
+    ["ansiRed", "ansiBrightRed"],
+    ["ansiGreen", "ansiBrightGreen"],
+    ["ansiYellow", "ansiBrightYellow"],
+    ["ansiBlue", "ansiBrightBlue"],
+    ["ansiMagenta", "ansiBrightMagenta"],
+    ["ansiCyan", "ansiBrightCyan"],
+    ["ansiWhite", "ansiBrightWhite"],
+  ];
+  const dominantChannels = {
+    ansiRed: [0],
+    ansiGreen: [1],
+    ansiYellow: [0, 1],
+    ansiBlue: [2],
+    ansiMagenta: [0, 2],
+    ansiCyan: [1, 2],
+  };
+  const terminalColor = (name) => ui[`terminal.${name}`];
+
+  it.each(pairs)(
+    "keeps %s and %s readable on the terminal background",
+    (base, bright) => {
+      expect(contrastRatio(terminalColor(base), background)).toBeGreaterThanOrEqual(
+        4.5
+      );
+      expect(
+        contrastRatio(terminalColor(bright), background)
+      ).toBeGreaterThanOrEqual(4.5);
+    }
+  );
+
+  it("makes every bright ANSI color lighter than its base", () => {
+    for (const [base, bright] of pairs) {
+      expect(relativeLuminance(terminalColor(bright))).toBeGreaterThan(
+        relativeLuminance(terminalColor(base))
+      );
+    }
+  });
+
+  it("uses a distinct color for every ANSI role", () => {
+    const colors = pairs.flatMap(([base, bright]) => [
+      terminalColor(base),
+      terminalColor(bright),
+    ]);
+
+    expect(new Set(colors).size).toBe(16);
+  });
+
+  it.each(Object.entries(dominantChannels))(
+    "keeps %s in its hue family",
+    (name, dominant) => {
+      for (const role of [name, `ansiBright${name.slice(4)}`]) {
+        const channels = parseColor(terminalColor(role)).channels;
+        const others = [0, 1, 2].filter((index) => !dominant.includes(index));
+        const secondary = Math.max(...others.map((index) => channels[index]));
+
+        for (const channel of dominant) {
+          expect(channels[channel]).toBeGreaterThan(secondary);
+        }
+      }
+    }
+  );
+
+  it("keeps the black and white roles neutral", () => {
+    for (const [base, bright] of [pairs[0], pairs[7]]) {
+      for (const role of [base, bright]) {
+        const channels = parseColor(terminalColor(role)).channels;
+        expect(Math.max(...channels) - Math.min(...channels)).toBeLessThanOrEqual(
+          25
+        );
+      }
+    }
+  });
+
+  it("keeps terminal highlights translucent", () => {
+    for (const role of [
+      "selectionBackground",
+      "inactiveSelectionBackground",
+      "findMatchBackground",
+      "findMatchHighlightBackground",
+      "hoverHighlightBackground",
+      "dropBackground",
+    ]) {
+      expect(parseColor(ui[`terminal.${role}`]).alpha).toBeLessThan(1);
+    }
+  });
+});

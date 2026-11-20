@@ -7,6 +7,7 @@
 - Chuyển công cụ đóng gói từ `vsce` sang `@vscode/vsce` 4.1.1
 - Pin chính xác phiên bản toàn bộ devDependencies
 - Cập nhật URL repository, bugs và homepage sang repository One Two Three
+- Chuẩn hóa bảng màu ANSI của giao diện sáng: đúng ngữ nghĩa, bright sáng hơn base và đạt độ tương phản AA 4.5:1
 
 ## 1.0.2
 
