@@ -20,6 +20,7 @@ This document describes the npm commands available in the repo, what each one do
 | `npm run theme:verify`        | Run `build`, `check:one-two-three`, `test`, and `lint` | Before committing or opening a PR       |
 | `npm run theme:package`       | Build, validate, and package the `.vsix` into `build/` | When you need to install a build        |
 | `npm run theme:watch`         | Watch `src/` and re-run `theme:build`                  | While tuning colors                     |
+| `npm run theme:terminal-demo` | Print simulated terminal output using ANSI colors      | Checking theme colors in VS Code        |
 | `npm run package`             | Package the `.vsix` without rebuilding                 | When the theme is already built         |
 | `npm run build:package`       | Run `build` then package the `.vsix`                   | When you only need to build and package |
 | `npm test`                    | Run the Jest test suite                                | Validate build logic                    |
@@ -51,6 +52,24 @@ npm run theme:package
 ```
 
 Runs `build`, `check:one-two-three`, then packages the theme as `build/one-two-three.vsix`. This file is used to install the theme into VS Code via **Extensions: Install from VSIX...**.
+
+### `npm run theme:terminal-demo`
+
+```sh
+npm run theme:terminal-demo
+```
+
+Prints simulated real command output — installs, CLI startup, builds, tests, git, logs, HTTP requests, prompts, suggestions, compiler errors, and colored badges — so every ANSI role can be checked in context. Run it inside the **VS Code integrated terminal** with **One-Ivory** selected, then use **Developer: Reload Window**. A terminal outside VS Code uses its own palette and will not show the theme's colors.
+
+```sh
+npm run theme:terminal-demo -- --section build
+npm run theme:terminal-demo -- --only ansiBrightCyan
+npm run theme:terminal-demo -- --legend
+npm run theme:terminal-demo -- --check
+npm run theme:terminal-demo -- --static
+```
+
+`--section` accepts `install`, `startup`, `build`, `test`, `git`, `logs`, `network`, `prompt`, `interactive`, `errors`, or `badges`. `--only` shows lines using one ANSI role, `--legend` appends hex values and contrast ratios from the Ivory source, `--check` verifies that all 16 roles are covered and exits with code 1 on failure, and `--static` disables spinner and progress animation. The script emits only standard ANSI 16-color codes, so VS Code maps them to the active theme.
 
 ### Adding a new color ID
 

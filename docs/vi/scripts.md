@@ -20,6 +20,7 @@ Tài liệu này mô tả các lệnh npm có trong repo, mục đích của t�
 | `npm run theme:verify` | Chạy `build`, `check:one-two-three`, `test` và `lint` | Trước khi commit hoặc tạo PR |
 | `npm run theme:package` | Build, kiểm tra và đóng gói `.vsix` vào `build/` | Khi cần cài thử theme |
 | `npm run theme:watch` | Theo dõi `src/` và tự chạy `theme:build` | Khi đang tinh chỉnh màu |
+| `npm run theme:terminal-demo` | In output terminal giả lập bằng màu ANSI | Kiểm tra màu theme trong VS Code |
 | `npm run package` | Đóng gói `.vsix` mà không build lại | Khi theme đã được build sẵn |
 | `npm run build:package` | Chạy `build` rồi đóng gói `.vsix` | Khi chỉ cần build và đóng gói |
 | `npm test` | Chạy bộ test Jest | Kiểm tra logic build |
@@ -51,6 +52,24 @@ npm run theme:package
 ```
 
 Chạy `build`, `check:one-two-three` rồi đóng gói theme thành file `build/one-two-three.vsix`. File này được dùng để cài đặt theme vào VS Code qua **Extensions: Install from VSIX...**.
+
+### `npm run theme:terminal-demo`
+
+```sh
+npm run theme:terminal-demo
+```
+
+Lệnh in output giả lập của các tình huống thật — cài đặt gói, khởi động CLI, build, test, git, log, HTTP, shell prompt, gợi ý lệnh, lỗi biên dịch và badge màu — để kiểm tra từng ANSI role trong ngữ cảnh. Hãy chạy trong **terminal tích hợp của VS Code** khi đang dùng **One-Ivory**, rồi dùng **Developer: Reload Window**. Terminal ngoài VS Code dùng bảng màu riêng nên sẽ không hiển thị màu của theme.
+
+```sh
+npm run theme:terminal-demo -- --section build
+npm run theme:terminal-demo -- --only ansiBrightCyan
+npm run theme:terminal-demo -- --legend
+npm run theme:terminal-demo -- --check
+npm run theme:terminal-demo -- --static
+```
+
+`--section` nhận một trong các giá trị `install`, `startup`, `build`, `test`, `git`, `logs`, `network`, `prompt`, `interactive`, `errors`, `badges`. `--only` chỉ in dòng dùng một ANSI role, `--legend` thêm bảng hex và độ tương phản lấy từ nguồn Ivory, `--check` kiểm tra đủ 16 role và trả mã 1 nếu thiếu, còn `--static` tắt hiệu ứng spinner/thanh tiến trình. Script chỉ phát mã ANSI 16 màu chuẩn để VS Code ánh xạ sang theme đang active.
 
 ### Cập nhật color ID mới
 

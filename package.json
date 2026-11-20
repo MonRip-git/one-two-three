@@ -73,7 +73,8 @@
     "theme:build": "npm run build && npm run check:one-two-three",
     "theme:verify": "npm run build && npm run check:one-two-three && npm run test && npm run lint",
     "theme:package": "npm run build && npm run check:one-two-three && npx @vscode/vsce package -o ./build/one-two-three.vsix",
-    "theme:watch": "nodemon --watch src --exec \"npm run theme:build\""
+    "theme:watch": "nodemon --watch src --exec \"npm run theme:build\"",
+    "theme:terminal-demo": "node src/one-two-three/terminal-demo.js"
   },
   "publishConfig": {
     "access": "public"
