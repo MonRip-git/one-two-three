@@ -347,9 +347,15 @@ describe("Ivory terminal ANSI colors", () => {
   const terminalColor = (name) => ui[`terminal.${name}`];
   const AA_EXEMPT_TERMINAL_ROLES = new Set(["ansiBrightYellow"]);
 
-  it("shares the panel and editor background", () => {
+  it("shares the side bar and panel background", () => {
+    expect(background).toBe(ui["sideBar.background"]);
     expect(background).toBe(ui["panel.background"]);
-    expect(background).toBe(ui["editor.background"]);
+  });
+
+  it("separates inactive list selection from active selection", () => {
+    expect(ui["list.inactiveSelectionBackground"]).not.toBe(
+      ui["list.activeSelectionBackground"]
+    );
   });
 
   it("keeps ansiBlack darker than the terminal foreground", () => {

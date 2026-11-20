@@ -146,7 +146,7 @@ const SCENARIOS = {
       `{"level":${paint("ansiBlue", '"info"')},"role":${paint(
         "ansiGreen",
         '"ansiBrightCyan"'
-      )},"contrast":${paint("ansiBrightYellow", "1.03")}}`
+      )},"contrast":${paint("ansiBrightYellow", "1.07")}}`
     ),
   ],
   network: [

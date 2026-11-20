@@ -9,8 +9,9 @@
 - Cập nhật URL repository, bugs và homepage sang repository One Two Three
 - Chuẩn hóa bảng màu ANSI của giao diện sáng: đúng ngữ nghĩa, bright sáng hơn base và base đạt độ tương phản AA 4.5:1
 - Thêm `npm run theme:terminal-demo` để kiểm tra thực tế 16 màu ANSI trong terminal của VS Code
-- Căn nền terminal Ivory với `panel.background` và `editor.background` (`#FAFAF8`)
+- Căn nền các panel Ivory (Problems, Output, Debug Console, Terminal, Ports) với `sideBar.background` (`#F0EFEA`) và tách `list.inactiveSelectionBackground` khỏi trạng thái active
 - Tối ưu nhận diện bảng màu ANSI Ivory: hue chuẩn hơn, trung tính tách biệt rõ, base đạt AA 4.5:1, riêng `ansiBrightYellow` dùng vàng thuần `#FFFF00` để nhấn mạnh
+- Điều chỉnh lại nhóm bright ANSI Ivory trên nền `#F0EFEA` để vẫn đạt AA 4.5:1 (trừ `ansiBrightYellow`)
 
 ## 1.0.2
 

@@ -32,7 +32,7 @@ If you want a comfortable light theme for daytime use, One-Ivory is a good place
 
 - **The Ivory light theme is the priority for Session 1**, with dedicated UI and syntax color palettes.
 - **Semantic highlighting** clearly distinguishes `class`, `function`, `method`, `parameter`, `property`, `variable`, and more.
-- **Customized Peek View and terminal**: the terminal background matches `panel.background` and `editor.background`; the peek editor colors are tuned separately.
+- **Customized Peek View and terminal**: the panel views and terminal background match `sideBar.background`; the peek editor colors are tuned separately.
 - **Full UI coverage**: Ivory declares 957 VS Code UI color IDs in a single source file.
 - **Normalized colors**: every color value uses hex format (`#RRGGBB` or `#RRGGBBAA`) and is validated automatically.
 - **Verified build pipeline**: generates JSON from source, validates the output, and runs tests and lint before packaging.
