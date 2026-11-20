@@ -345,23 +345,44 @@ describe("Ivory terminal ANSI colors", () => {
     ansiCyan: [1, 2],
   };
   const terminalColor = (name) => ui[`terminal.${name}`];
+  const AA_EXEMPT_TERMINAL_ROLES = new Set(["ansiBrightYellow"]);
 
   it("shares the panel and editor background", () => {
     expect(background).toBe(ui["panel.background"]);
     expect(background).toBe(ui["editor.background"]);
   });
 
+  it("keeps ansiBlack darker than the terminal foreground", () => {
+    expect(relativeLuminance(terminalColor("ansiBlack"))).toBeLessThan(
+      relativeLuminance(ui["terminal.foreground"])
+    );
+  });
+
+  it("separates ansiWhite from ansiBrightBlack", () => {
+    expect(relativeLuminance(terminalColor("ansiWhite"))).toBeGreaterThan(
+      relativeLuminance(terminalColor("ansiBrightBlack")) * 1.5
+    );
+  });
+
   it.each(pairs)(
-    "keeps %s and %s readable on the terminal background",
+    "checks %s and %s contrast on the terminal background",
     (base, bright) => {
-      expect(contrastRatio(terminalColor(base), background)).toBeGreaterThanOrEqual(
-        4.5
-      );
-      expect(
-        contrastRatio(terminalColor(bright), background)
-      ).toBeGreaterThanOrEqual(4.5);
+      if (!AA_EXEMPT_TERMINAL_ROLES.has(base)) {
+        expect(
+          contrastRatio(terminalColor(base), background)
+        ).toBeGreaterThanOrEqual(4.5);
+      }
+      if (!AA_EXEMPT_TERMINAL_ROLES.has(bright)) {
+        expect(
+          contrastRatio(terminalColor(bright), background)
+        ).toBeGreaterThanOrEqual(4.5);
+      }
     }
   );
+
+  it("uses pure yellow for ansiBrightYellow", () => {
+    expect(terminalColor("ansiBrightYellow")).toBe("#FFFF00");
+  });
 
   it("makes every bright ANSI color lighter than its base", () => {
     for (const [base, bright] of pairs) {

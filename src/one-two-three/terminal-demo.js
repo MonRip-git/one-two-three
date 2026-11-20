@@ -146,7 +146,7 @@ const SCENARIOS = {
       `{"level":${paint("ansiBlue", '"info"')},"role":${paint(
         "ansiGreen",
         '"ansiBrightCyan"'
-      )},"contrast":${paint("ansiBrightYellow", "5.23")}}`
+      )},"contrast":${paint("ansiBrightYellow", "1.03")}}`
     ),
   ],
   network: [
@@ -236,7 +236,7 @@ const legend = () => {
   const background = colors["terminal.background"];
 
   return [
-    title(`legend (One-Ivory source, AA on ${background})`),
+    title(`legend (One-Ivory source, contrast on ${background})`),
     ...Object.keys(ANSI_CODES).map((role) => {
       const hex = colors[`terminal.${role}`];
       return line(
