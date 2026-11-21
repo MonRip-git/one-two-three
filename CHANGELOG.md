@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Thêm workflow `release-vsix.yml`: mỗi lần push build, kiểm tra và đăng `one-two-three.vsix` lên release `latest` để cài trực tiếp không cần biên dịch
 - Đổi tên dự án và mã nguồn sang One Two Three
 - Đổi tên giao diện thành One-Ivory, Two-Obsidian và Three-Vibrant
 - Chuyển công cụ đóng gói từ `vsce` sang `@vscode/vsce` 4.1.1

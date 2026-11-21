@@ -1,0 +1,38 @@
+name: Release VSIX
+
+on: push
+
+permissions:
+  contents: read
+
+concurrency:
+  group: vsix-release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: yarn
+      - run: corepack enable
+      - run: yarn install --frozen-lockfile
+      - run: yarn theme:verify
+      - run: yarn package
+      - name: Verify VSIX
+        run: test -s build/one-two-three.vsix
+      - name: Publish VSIX to latest release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          SHA: ${{ github.sha }}
+        run: |
+          gh release delete latest --yes --cleanup-tag || true
+          gh release create latest build/one-two-three.vsix \
+            --title "Latest build (${SHA::7})" \
+            --notes "Auto-built from ${SHA::7}. Install with Extensions: Install from VSIX..., then run Developer: Reload Window." \
+            --target "$SHA"

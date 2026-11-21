@@ -59,36 +59,27 @@ yarn --version   # or: npm --version
 
 ### Install from a VSIX file
 
-The extension has not been published to the Marketplace. Build and package it first:
+The extension has not been published to the Marketplace. Every push builds a VSIX and attaches it to the `latest` release:
 
-```bash
-yarn install --frozen-lockfile   # install dependencies from yarn.lock
-yarn build                       # generate theme JSON in themes/
-yarn package                     # create build/one-two-three.vsix
-```
+**Download:** [one-two-three.vsix](https://github.com/MonRip-git/one-two-three/releases/latest/download/one-two-three.vsix)
 
 Then:
 
-1. Open VS Code, run **Extensions: Install from VSIX...**, and select `build/one-two-three.vsix`.
+1. Open VS Code, run **Extensions: Install from VSIX...**, and select the downloaded `one-two-three.vsix`.
 2. Open **Preferences: Color Theme** (`Ctrl+K Ctrl+T` / `Cmd+K Cmd+T`).
 3. Select **One-Ivory** to use the light theme completed in Session 1.
 4. Run **Developer: Reload Window** so VS Code fully loads the new colors.
 
 The two dark themes **Two-Obsidian** and **Three-Vibrant** may appear in the list, but they are not considered complete in Session 1.
 
-If you are not using Yarn:
+To build locally instead:
 
 ```bash
-npm install
-npm run build
-npx @vscode/vsce package -o ./build/one-two-three.vsix
+yarn install --frozen-lockfile
+yarn theme:package
 ```
 
-Build and package in a single command:
-
-```bash
-npm run build:package
-```
+With npm: `npm install && npm run theme:package`.
 
 ### Install from source (development mode)
 
@@ -223,7 +214,7 @@ This command only succeeds when:
 3. All Jest tests pass.
 4. ESLint reports no errors.
 
-The GitHub Actions workflow [`validate-themes.yml`](./.github/workflows/validate-themes.yml) runs `yarn install`, `yarn build`, and `yarn check:one-two-three` on every push and pull request.
+The GitHub Actions workflow [`validate-themes.yml`](./.github/workflows/validate-themes.yml) runs `yarn install`, `yarn build`, and `yarn check:one-two-three` on every push and pull request. The [`release-vsix.yml`](./.github/workflows/release-vsix.yml) workflow runs on every push, verifies the themes, packages `build/one-two-three.vsix`, and replaces the asset on the `latest` release.
 
 ---
 

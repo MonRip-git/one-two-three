@@ -59,36 +59,27 @@ yarn --version   # hoặc: npm --version
 
 ### Cài từ file VSIX
 
-Extension chưa được publish lên Marketplace. Hãy build và đóng gói trước:
+Extension chưa được publish lên Marketplace. Mỗi lần push sẽ build và đính kèm file VSIX vào release `latest`:
 
-```bash
-yarn install --frozen-lockfile   # cài dependencies theo yarn.lock
-yarn build                       # sinh JSON theme trong themes/
-yarn package                     # tạo build/one-two-three.vsix
-```
+**Tải xuống:** [one-two-three.vsix](https://github.com/MonRip-git/one-two-three/releases/latest/download/one-two-three.vsix)
 
 Sau đó:
 
-1. Mở VS Code, chạy **Extensions: Install from VSIX...** và chọn `build/one-two-three.vsix`.
+1. Mở VS Code, chạy **Extensions: Install from VSIX...** và chọn file `one-two-three.vsix` vừa tải.
 2. Mở **Preferences: Color Theme** (`Ctrl+K Ctrl+T` / `Cmd+K Cmd+T`).
 3. Chọn **One-Ivory** để dùng giao diện sáng đã hoàn thiện trong Session 1.
 4. Chạy **Developer: Reload Window** để VS Code nạp hoàn toàn màu mới.
 
 Hai theme tối **Two-Obsidian** và **Three-Vibrant** có thể xuất hiện trong danh sách, nhưng chưa được xem là hoàn chỉnh ở Session 1.
 
-Nếu không dùng Yarn:
+Nếu muốn tự build:
 
 ```bash
-npm install
-npm run build
-npx @vscode/vsce package -o ./build/one-two-three.vsix
+yarn install --frozen-lockfile
+yarn theme:package
 ```
 
-Gộp build và đóng gói trong một lệnh:
-
-```bash
-npm run build:package
-```
+Với npm: `npm install && npm run theme:package`.
 
 ### Cài từ mã nguồn (chế độ phát triển)
 
@@ -223,7 +214,7 @@ Lệnh này chỉ thành công khi:
 3. Toàn bộ test Jest pass.
 4. ESLint không báo lỗi.
 
-Workflow GitHub Actions [`validate-themes.yml`](../../.github/workflows/validate-themes.yml) chạy `yarn install`, `yarn build` và `yarn check:one-two-three` trên mỗi lần push và pull request.
+Workflow GitHub Actions [`validate-themes.yml`](../../.github/workflows/validate-themes.yml) chạy `yarn install`, `yarn build` và `yarn check:one-two-three` trên mỗi lần push và pull request. Workflow [`release-vsix.yml`](../../.github/workflows/release-vsix.yml) chạy trên mỗi lần push, kiểm tra theme, đóng gói `build/one-two-three.vsix` và thay thế asset trên release `latest`.
 
 ---
 
