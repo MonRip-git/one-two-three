@@ -1,10 +1,13 @@
 const { execFileSync } = require("child_process");
 const {
   ANSI_CODES,
+  PROGRESS_STEPS,
+  PROGRESS_STYLES,
   SCENARIOS,
   checkCoverage,
   filterEntries,
   legend,
+  parseDelay,
 } = require("../scripts/terminal-demo");
 
 const allEntries = Object.values(SCENARIOS).flat();
@@ -30,6 +33,18 @@ describe("terminal demo coverage", () => {
     expect(allEntries.some((entry) => entry.inline && entry.text.includes("█"))).toBe(
       true
     );
+  });
+
+  it("includes every progress style with full steps", () => {
+    const frames = SCENARIOS.progress.filter((entry) => entry.inline);
+
+    for (const style of Object.keys(PROGRESS_STYLES)) {
+      const styleFrames = frames.filter((entry) => entry.styles.includes(style));
+
+      expect(styleFrames).toHaveLength(PROGRESS_STEPS.length);
+      expect(styleFrames[0].text).toContain("  0%");
+      expect(styleFrames[styleFrames.length - 1].text).toContain("100%");
+    }
   });
 
   it("includes colored backgrounds in the badge section", () => {
@@ -69,6 +84,26 @@ describe("terminal demo coverage", () => {
     });
 
     expect(filtered.filter((entry) => entry.inline).length).toBe(1);
+  });
+
+  it("keeps one final frame per progress style in static mode", () => {
+    const filtered = filterEntries(SCENARIOS.progress, {
+      only: undefined,
+      animate: false,
+    });
+
+    expect(filtered.filter((entry) => entry.inline)).toHaveLength(
+      Object.keys(PROGRESS_STYLES).length
+    );
+  });
+
+  it("parses the delay option", () => {
+    expect(parseDelay(undefined)).toBe(80);
+    expect(parseDelay("150")).toBe(150);
+    expect(parseDelay("0")).toBe(0);
+    expect(parseDelay("-1")).toBeUndefined();
+    expect(parseDelay("12.5")).toBeUndefined();
+    expect(parseDelay("abc")).toBeUndefined();
   });
 
   it("builds a legend with contrast values", () => {

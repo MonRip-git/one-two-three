@@ -24,8 +24,20 @@ const ANSI_CODES = {
   ansiBrightWhite: 97,
 };
 
+const DEFAULT_FRAME_DELAY = 80;
+const SPINNER_SPEED = 0.6;
+const BAR_WIDTH = 24;
+const PROGRESS_STEPS = Array.from({ length: 11 }, (_, index) => index * 10);
+const SPINNER = ["⠋", "⠙", "⠹", "⠸", "⠼", "⠴", "⠦", "⠧", "⠇", "⠏"];
+
 const line = (roles, text) => ({ roles, text });
-const frame = (roles, text) => ({ roles, text, inline: true });
+const frame = (roles, text, { speed = 1, styles = [] } = {}) => ({
+  roles,
+  text,
+  inline: true,
+  speed,
+  styles,
+});
 
 const paint = (role, text, modifiers = []) => {
   return `${modifiers.join("")}${ESC}${ANSI_CODES[role]}m${text}${RESET}`;
@@ -38,23 +50,99 @@ const paintBg = (role, text, modifiers = []) => {
 const title = (text) =>
   line(["ansiBrightWhite"], `${paint("ansiBrightWhite", text, [BOLD])}`);
 
-const bar = (role, percent, width = 24) => {
-  const filled = Math.max(0, Math.min(width, Math.round((percent / 100) * width)));
-  return `${paint(role, "█".repeat(filled))}${paint(
-    "ansiBrightBlack",
-    "░".repeat(width - filled)
-  )} ${String(percent).padStart(3)}%`;
+const fillCount = (percent, width) =>
+  Math.max(0, Math.min(width, Math.round((percent / 100) * width)));
+
+const percentLabel = (percent) => `${String(percent).padStart(3)}%`;
+
+const PROGRESS_STYLES = {
+  blocks: (role, percent, width) => {
+    const filled = fillCount(percent, width);
+    return `${paint(role, "█".repeat(filled))}${paint(
+      "ansiBrightBlack",
+      "░".repeat(width - filled)
+    )} ${percentLabel(percent)}`;
+  },
+  segments: (role, percent, width) => {
+    const filled = fillCount(percent, width);
+    const chunkSize = 4;
+    const chunks = [];
+    for (let start = 0; start < width; start += chunkSize) {
+      chunks.push(
+        Array.from({ length: Math.min(chunkSize, width - start) }, (_, offset) =>
+          start + offset < filled
+            ? paint(role, "█")
+            : paint("ansiBrightBlack", "░")
+        ).join("")
+      );
+    }
+    return `${chunks.join(paint("ansiBrightBlack", "│"))} ${percentLabel(percent)}`;
+  },
+  dots: (role, percent, width) => {
+    const filled = fillCount(percent, width);
+    return `${paint(role, "●".repeat(filled))}${paint(
+      "ansiBrightBlack",
+      "○".repeat(width - filled)
+    )} ${percentLabel(percent)}`;
+  },
+  chevrons: (role, percent, width) => {
+    const filled = fillCount(percent, width);
+    const head = filled > 0 && percent < 100 ? paint("ansiBrightWhite", ">") : "";
+    const body = paint(role, "=".repeat(filled - (head ? 1 : 0)));
+    return `${body}${head}${paint(
+      "ansiBrightBlack",
+      " ".repeat(width - filled)
+    )} ${percentLabel(percent)}`;
+  },
+  inverse: (role, percent, width) => {
+    const filled = fillCount(percent, width);
+    return `${paint(role, " ".repeat(filled), [REVERSE])}${paint(
+      "ansiBrightBlack",
+      "░".repeat(width - filled)
+    )} ${percentLabel(percent)}`;
+  },
+  "spinner-bar": (role, percent, width, frameIndex = 0) => {
+    const glyph = SPINNER[frameIndex % SPINNER.length];
+    return `${paint("ansiBrightMagenta", glyph)} ${PROGRESS_STYLES.blocks(
+      role,
+      percent,
+      width
+    )}`;
+  },
 };
 
-const progress = (role, label, steps) =>
-  steps.map((percent) =>
-    frame([role, "ansiBrightBlack"], `${label} ${bar(role, percent)}`)
+const bar = (
+  role,
+  percent,
+  style = "blocks",
+  width = BAR_WIDTH,
+  frameIndex = 0
+) => PROGRESS_STYLES[style](role, percent, width, frameIndex);
+
+const progressRoles = (role, style) => {
+  const roles = [role, "ansiBrightBlack"];
+  if (style === "chevrons") roles.push("ansiBrightWhite");
+  if (style === "spinner-bar") roles.push("ansiBrightMagenta");
+  return roles;
+};
+
+const progress = (
+  role,
+  label,
+  { style = "blocks", steps = PROGRESS_STEPS } = {}
+) =>
+  steps.map((percent, index) =>
+    frame(
+      progressRoles(role, style),
+      `${label} ${bar(role, percent, style, BAR_WIDTH, index)}`,
+      { styles: [style] }
+    )
   );
 
-const SPINNER = ["⠋", "⠙", "⠹", "⠸", "⠼", "⠴", "⠦", "⠧", "⠇", "⠏"];
-
 const spinner = (role, label) =>
-  SPINNER.map((glyph) => frame([role], `${paint(role, glyph)} ${label}`));
+  SPINNER.map((glyph) =>
+    frame([role], `${paint(role, glyph)} ${label}`, { speed: SPINNER_SPEED })
+  );
 
 const SCENARIOS = {
   install: [
@@ -64,7 +152,7 @@ const SCENARIOS = {
       ["ansiYellow"],
       "npm WARN deprecated inflight@1.0.6: this module is no longer supported"
     ),
-    ...progress("ansiCyan", "fetch", [12, 36, 58, 79, 100]),
+    ...progress("ansiCyan", "fetch"),
     line(["ansiBrightGreen"], "added 318 packages in 8s"),
     line(["ansiGreen"], "✓ audit: 0 vulnerabilities"),
     line(["ansiBrightYellow"], "1 high severity vulnerability found"),
@@ -92,7 +180,7 @@ const SCENARIOS = {
     title("vite build"),
     line(["ansiBrightBlack"], "$ npm run build"),
     line(["ansiBlue"], "vite v6.0.1 building for production..."),
-    ...progress("ansiGreen", "transform", [10, 35, 60, 85, 100]),
+    ...progress("ansiGreen", "transform"),
     line(["ansiBrightGreen"], "✓ 142 modules transformed."),
     line(["ansiBrightBlack"], "dist/index.html                 0.46 kB │ gzip:  0.30 kB"),
     line(["ansiBrightYellow"], "dist/assets/index-Dx9k2L.js   184.22 kB │ gzip: 59.10 kB"),
@@ -125,7 +213,7 @@ const SCENARIOS = {
     line(["ansiGreen"], '+  "terminal.ansiRed": "#86130B",'),
     line(["ansiRed"], '-  "terminal.ansiRed": "#B21F16",'),
     title("git push"),
-    ...progress("ansiBlue", "writing objects", [20, 55, 80, 100]),
+    ...progress("ansiBlue", "writing objects"),
     line(["ansiGreen"], "To github.com:MonRip-git/one-two-three.git"),
     line(["ansiBrightGreen"], "   a45c9b8..c96f264  main -> main"),
   ],
@@ -159,8 +247,17 @@ const SCENARIOS = {
     line(["ansiYellow"], "HTTP/2 304 Not Modified"),
     line(["ansiRed"], "HTTP/2 503 Service Unavailable"),
     title("docker pull"),
-    ...progress("ansiBrightBlue", " Pulling fs layer ", [18, 44, 71, 93, 100]),
+    ...progress("ansiBrightBlue", " Pulling fs layer "),
     line(["ansiBrightGreen"], "Status: Downloaded newer image for node:22-alpine"),
+  ],
+  progress: [
+    title("progress styles"),
+    ...progress("ansiCyan", "blocks", { style: "blocks" }),
+    ...progress("ansiGreen", "segments", { style: "segments" }),
+    ...progress("ansiYellow", "dots", { style: "dots" }),
+    ...progress("ansiBlue", "chevrons", { style: "chevrons" }),
+    ...progress("ansiMagenta", "inverse", { style: "inverse" }),
+    ...progress("ansiBrightCyan", "spinner-bar", { style: "spinner-bar" }),
   ],
   prompt: [
     title("interactive shell"),
@@ -255,7 +352,11 @@ const allEntries = () => Object.values(SCENARIOS).flat();
 const checkCoverage = () => {
   const entries = allEntries();
   const used = new Set(entries.flatMap((entry) => entry.roles));
+  const styles = new Set(entries.flatMap((entry) => entry.styles));
   const missing = Object.keys(ANSI_CODES).filter((role) => !used.has(role));
+  const missingStyles = Object.keys(PROGRESS_STYLES).filter(
+    (style) => !styles.has(style)
+  );
   const empty = Object.entries(SCENARIOS)
     .filter(([, sectionEntries]) => sectionEntries.length === 0)
     .map(([name]) => name);
@@ -263,6 +364,8 @@ const checkCoverage = () => {
   const errors = [];
 
   if (missing.length) errors.push(`unused roles: ${missing.join(", ")}`);
+  if (missingStyles.length)
+    errors.push(`missing progress styles: ${missingStyles.join(", ")}`);
   if (empty.length) errors.push(`empty sections: ${empty.join(", ")}`);
   if (!text.includes("█")) errors.push("no progress bar frame");
   if (!text.includes(`${ESC}41m`)) errors.push("no background badge");
@@ -275,24 +378,32 @@ const filterEntries = (entries, { only, animate }) =>
   entries
     .map((entry, index) => ({ entry, index, next: entries[index + 1] }))
     .filter(({ entry }) => !only || entry.roles.includes(only))
-    .filter(
-      ({ entry, next }) => animate || !entry.inline || !next || !next.inline
-    )
+    .filter(({ entry, next }) => {
+      if (animate || !entry.inline || !next || !next.inline) return true;
+      return entry.styles.join("|") !== next.styles.join("|");
+    })
     .map(({ entry }) => entry);
 
-const render = async (entries, { animate }) => {
+const render = async (entries, { animate, delay = DEFAULT_FRAME_DELAY }) => {
   let inlinePending = false;
+  let pendingStyle = "";
 
   for (const entry of entries) {
     if (entry.inline) {
+      const styleKey = entry.styles.join("|");
+      if (inlinePending && styleKey !== pendingStyle) process.stdout.write("\n");
       process.stdout.write(`\r${CLEAR_LINE}${entry.text}`);
       inlinePending = true;
-      if (animate) await new Promise((resolve) => setTimeout(resolve, 25));
+      pendingStyle = styleKey;
+      const frameDelay = Math.max(0, Math.round(delay * (entry.speed ?? 1)));
+      if (animate && frameDelay > 0)
+        await new Promise((resolve) => setTimeout(resolve, frameDelay));
       continue;
     }
     if (inlinePending) process.stdout.write("\n");
     process.stdout.write(`${entry.text}\n`);
     inlinePending = false;
+    pendingStyle = "";
   }
   if (inlinePending) process.stdout.write("\n");
 };
@@ -305,12 +416,20 @@ Options:
   --legend          Append a swatch legend from the Ivory color source
   --check           Verify role/section coverage and exit
   --static          Disable spinner and progress animation
+  --delay <ms>      Set frame delay in ms (default: 80; 0 = instant)
   --help            Show this help
 `;
 
 const argValue = (args, flag) => {
   const index = args.indexOf(flag);
   return index >= 0 ? args[index + 1] : undefined;
+};
+
+const parseDelay = (value) => {
+  if (value === undefined) return DEFAULT_FRAME_DELAY;
+  const delay = Number(value);
+  if (!Number.isInteger(delay) || delay < 0) return undefined;
+  return delay;
 };
 
 const main = async () => {
@@ -330,6 +449,16 @@ const main = async () => {
     for (const error of coverage.errors) {
       process.stderr.write(`${paint("ansiRed", `✖ ${error}`)}\n`);
     }
+    process.exitCode = 1;
+    return;
+  }
+
+  const delayValue = argValue(args, "--delay");
+  const delay = parseDelay(delayValue);
+  if (delay === undefined) {
+    process.stderr.write(
+      `${paint("ansiRed", `✖ invalid --delay value: ${delayValue}`)}\n`
+    );
     process.exitCode = 1;
     return;
   }
@@ -355,7 +484,7 @@ const main = async () => {
     Boolean(process.stdout.isTTY) &&
     !process.env.NO_COLOR;
 
-  await render(filterEntries(entries, { only, animate }), { animate });
+  await render(filterEntries(entries, { only, animate }), { animate, delay });
 };
 
 if (require.main === module) {
@@ -368,6 +497,9 @@ if (require.main === module) {
 module.exports = {
   SCENARIOS,
   ANSI_CODES,
+  PROGRESS_STYLES,
+  PROGRESS_STEPS,
+  parseDelay,
   checkCoverage,
   filterEntries,
   legend,

@@ -69,9 +69,10 @@ npm run theme:terminal-demo -- --only ansiBrightCyan
 npm run theme:terminal-demo -- --legend
 npm run theme:terminal-demo -- --check
 npm run theme:terminal-demo -- --static
+npm run theme:terminal-demo -- --delay 150
 ```
 
-`--section` nhận một trong các giá trị `install`, `startup`, `build`, `test`, `git`, `logs`, `network`, `prompt`, `interactive`, `errors`, `badges`. `--only` chỉ in dòng dùng một ANSI role, `--legend` thêm bảng hex và độ tương phản lấy từ nguồn Ivory, `--check` kiểm tra đủ 16 role và trả mã 1 nếu thiếu, còn `--static` tắt hiệu ứng spinner/thanh tiến trình. Script chỉ phát mã ANSI 16 màu chuẩn để VS Code ánh xạ sang theme đang active.
+`--section` nhận một trong các giá trị `install`, `startup`, `build`, `test`, `git`, `logs`, `network`, `progress`, `prompt`, `interactive`, `errors`, `badges`. `--only` chỉ in dòng dùng một ANSI role, `--legend` thêm bảng hex và độ tương phản lấy từ nguồn Ivory, `--check` kiểm tra đủ 16 role và 6 kiểu thanh tiến trình rồi trả mã 1 nếu thiếu, còn `--static` tắt hiệu ứng spinner/thanh tiến trình. `--delay <ms>` đặt độ trễ mỗi khung (mặc định 80ms; `0` để chạy ngay) để đọc chậm hơn; spinner chạy nhanh hơn progress. Section `progress` trình diễn `blocks`, `segments`, `dots`, `chevrons`, `inverse` và `spinner-bar` với các mốc 0–100%. Script chỉ phát mã ANSI 16 màu chuẩn để VS Code ánh xạ sang theme đang active.
 
 ### Cập nhật color ID mới
 

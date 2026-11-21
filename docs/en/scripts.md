@@ -69,9 +69,10 @@ npm run theme:terminal-demo -- --only ansiBrightCyan
 npm run theme:terminal-demo -- --legend
 npm run theme:terminal-demo -- --check
 npm run theme:terminal-demo -- --static
+npm run theme:terminal-demo -- --delay 150
 ```
 
-`--section` accepts `install`, `startup`, `build`, `test`, `git`, `logs`, `network`, `prompt`, `interactive`, `errors`, or `badges`. `--only` shows lines using one ANSI role, `--legend` appends hex values and contrast ratios from the Ivory source, `--check` verifies that all 16 roles are covered and exits with code 1 on failure, and `--static` disables spinner and progress animation. The script emits only standard ANSI 16-color codes, so VS Code maps them to the active theme.
+`--section` accepts `install`, `startup`, `build`, `test`, `git`, `logs`, `network`, `progress`, `prompt`, `interactive`, `errors`, or `badges`. `--only` shows lines using one ANSI role, `--legend` appends hex values and contrast ratios from the Ivory source, `--check` verifies all 16 roles and 6 progress styles and exits with code 1 on failure, and `--static` disables spinner and progress animation. `--delay <ms>` sets the per-frame delay (default 80ms; `0` for instant) for slower inspection; spinner frames run faster than progress frames. The `progress` section demos `blocks`, `segments`, `dots`, `chevrons`, `inverse`, and `spinner-bar` with 0–100% steps. The script emits only standard ANSI 16-color codes, so VS Code maps them to the active theme.
 
 ### Adding a new color ID
 
