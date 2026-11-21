@@ -118,8 +118,8 @@ const SCENARIOS = {
     line(["ansiBrightGreen"], "## main...origin/main [ahead 1]"),
     line(["ansiGreen"], "M  src/one-two-three/colors/ivory.js"),
     line(["ansiRed"], " D docs/en/legacy.md"),
-    line(["ansiBrightBlack"], "?? src/one-two-three/terminal-demo.js"),
-    line(["ansiBrightCyan"], "?? docs/vi/terminal-demo.md"),
+    line(["ansiBrightBlack"], "?? scripts/terminal-demo/index.js"),
+    line(["ansiBrightCyan"], "?? docs/vi/scripts.md"),
     title("git diff"),
     line(["ansiCyan"], "@@ -725,7 +725,7 @@ module.exports = {"),
     line(["ansiGreen"], '+  "terminal.ansiRed": "#86130B",'),
@@ -232,7 +232,7 @@ const contrastRatio = (foreground, background) => {
 };
 
 const legend = () => {
-  const colors = require("./colors/ivory");
+  const colors = require("../../src/one-two-three/colors/ivory");
   const background = colors["terminal.background"];
 
   return [
@@ -297,7 +297,7 @@ const render = async (entries, { animate }) => {
   if (inlinePending) process.stdout.write("\n");
 };
 
-const HELP = `Usage: node src/one-two-three/terminal-demo.js [options]
+const HELP = `Usage: node scripts/terminal-demo/index.js [options]
 
 Options:
   --section <name>  Run one section: ${Object.keys(SCENARIOS).join(", ")}

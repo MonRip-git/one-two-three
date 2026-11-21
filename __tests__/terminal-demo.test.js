@@ -5,7 +5,7 @@ const {
   checkCoverage,
   filterEntries,
   legend,
-} = require("../src/one-two-three/terminal-demo");
+} = require("../scripts/terminal-demo");
 
 const allEntries = Object.values(SCENARIOS).flat();
 
@@ -83,7 +83,7 @@ describe("terminal demo coverage", () => {
   it("exits successfully in check mode", () => {
     const stdout = execFileSync(
       process.execPath,
-      ["src/one-two-three/terminal-demo.js", "--check"],
+      ["scripts/terminal-demo/index.js", "--check"],
       { cwd: `${__dirname}/..`, encoding: "utf8" }
     );
 

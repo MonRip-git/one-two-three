@@ -55,6 +55,8 @@ Chạy `build`, `check:one-two-three` rồi đóng gói theme thành file `build
 
 ### `npm run theme:terminal-demo`
 
+Script nằm riêng tại `scripts/terminal-demo/`, tách khỏi mã nguồn sinh theme trong `src/`.
+
 ```sh
 npm run theme:terminal-demo
 ```

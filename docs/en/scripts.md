@@ -55,6 +55,8 @@ Runs `build`, `check:one-two-three`, then packages the theme as `build/one-two-t
 
 ### `npm run theme:terminal-demo`
 
+The script lives in `scripts/terminal-demo/`, separate from the theme-generation code in `src/`.
+
 ```sh
 npm run theme:terminal-demo
 ```

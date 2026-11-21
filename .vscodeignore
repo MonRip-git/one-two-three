@@ -5,6 +5,7 @@
 node_modules/
 package-lock.json
 src/
+scripts/
 build/
 __tests__/
 docs/

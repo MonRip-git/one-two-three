@@ -67,14 +67,14 @@
     "build": "node src/index.js && mkdir -p build",
     "build:package": "npm run build && npx @vscode/vsce package -o ./build/one-two-three.vsix",
     "check:one-two-three": "node src/one-two-three/validate.js",
-    "lint": "eslint src __tests__ --ext .js",
+    "lint": "eslint src scripts __tests__ --ext .js",
     "test": "jest",
     "package": "npx @vscode/vsce package -o ./build/one-two-three.vsix",
     "theme:build": "npm run build && npm run check:one-two-three",
     "theme:verify": "npm run build && npm run check:one-two-three && npm run test && npm run lint",
     "theme:package": "npm run build && npm run check:one-two-three && npx @vscode/vsce package -o ./build/one-two-three.vsix",
     "theme:watch": "nodemon --watch src --exec \"npm run theme:build\"",
-    "theme:terminal-demo": "node src/one-two-three/terminal-demo.js"
+    "theme:terminal-demo": "node scripts/terminal-demo/index.js"
   },
   "publishConfig": {
     "access": "public"
