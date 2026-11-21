@@ -180,7 +180,7 @@ module.exports = {
   "profileBadge.foreground": "#FFF8EB",
   "profiles.sashBorder": "#B9B2A4",
 
-  "sideBar.background": "#F0EFEA",
+  "sideBar.background": "#F7F6F2",
   "sideBar.foreground": "#34312B",
   "sideBar.border": "#B9B2A4",
   "sideBar.dropBackground": "#356A9133",
@@ -585,7 +585,7 @@ module.exports = {
   "mergeEditor.conflict.input1.background": "#3E714933",
   "mergeEditor.conflict.input2.background": "#356A9133",
 
-  "panel.background": "#F0EFEA",
+  "panel.background": "#F7F6F2",
   "panel.border": "#B9B2A4",
   "panel.dropBorder": "#765522",
   "panelTitle.activeBorder": "#D4B86E",
@@ -719,7 +719,7 @@ module.exports = {
   "keybindingTable.headerBackground": "#E8E6DF",
   "keybindingTable.rowsBackground": "#F0EFEA",
 
-  "terminal.background": "#F0EFEA",
+  "terminal.background": "#F7F6F2",
   "terminal.border": "#B9B2A4",
   "terminal.foreground": "#201B15",
   "terminal.ansiBlack": "#171411",
@@ -746,7 +746,7 @@ module.exports = {
   "terminal.findMatchHighlightBackground": "#D4B86E55",
   "terminal.findMatchHighlightBorder": "#765522",
   "terminal.hoverHighlightBackground": "#D4B86E44",
-  "terminalCursor.background": "#F0EFEA",
+  "terminalCursor.background": "#F7F6F2",
   "terminalCursor.foreground": "#765522",
   "terminal.dropBackground": "#356A9133",
   "terminal.tab.activeBorder": "#D4B86E",
