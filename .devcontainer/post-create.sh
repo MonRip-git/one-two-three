@@ -20,7 +20,7 @@ yarn install --frozen-lockfile
 playwright_mcp_version="${PLAYWRIGHT_MCP_VERSION:-0.0.86}"
 playwright_version="${PLAYWRIGHT_VERSION:-1.66.0-alpha-2026-11-18}"
 npm install --global --prefix "$HOME/.local" "@playwright/mcp@${playwright_mcp_version}"
-npx --yes "playwright@${playwright_version}" install chromium
+npx --yes "playwright@${playwright_version}" install chrome
 
 echo "Dev Workbench ready."
 echo "Yarn $(yarn --version) enabled. Run: yarn build"
