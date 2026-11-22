@@ -25,6 +25,12 @@ RUN mkdir -p /etc/apt/keyrings \
     && apt-get install -y --no-install-recommends nodejs \
     && rm -rf /var/lib/apt/lists/*
 
+ARG PLAYWRIGHT_MCP_VERSION=0.0.86
+ARG PLAYWRIGHT_VERSION=1.66.0-alpha-2026-11-18
+ENV PLAYWRIGHT_MCP_VERSION=${PLAYWRIGHT_MCP_VERSION} \
+    PLAYWRIGHT_VERSION=${PLAYWRIGHT_VERSION}
+RUN npx --yes "playwright@${PLAYWRIGHT_VERSION}" install-deps chromium
+
 # Go version is explicit to make upgrades intentional. Change GO_VERSION only after validation.
 ARG GO_VERSION=1.25.3
 ARG TARGETARCH
