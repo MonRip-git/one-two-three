@@ -347,9 +347,15 @@ describe("Ivory terminal ANSI colors", () => {
   const terminalColor = (name) => ui[`terminal.${name}`];
   const AA_EXEMPT_TERMINAL_ROLES = new Set(["ansiBrightYellow"]);
 
-  it("shares the side bar and panel background", () => {
-    expect(background).toBe(ui["sideBar.background"]);
-    expect(background).toBe(ui["panel.background"]);
+  it("shares one background across the side bar, panel, terminal and output view", () => {
+    for (const token of [
+      "sideBar.background",
+      "panel.background",
+      "terminalCursor.background",
+      "outputView.background",
+    ]) {
+      expect(ui[token]).toBe(background);
+    }
   });
 
   it("separates inactive list selection from active selection", () => {

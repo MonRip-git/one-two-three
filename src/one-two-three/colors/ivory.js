@@ -603,7 +603,7 @@ module.exports = {
   "panelStickyScroll.border": "#B9B2A4",
   "panelStickyScroll.shadow": "#00000066",
   "panelSectionHeader.border": "#B9B2A4",
-  "outputView.background": "#FAFAF8",
+  "outputView.background": "#F7F6F2",
   "outputViewStickyScroll.background": "#F1E8D6",
 
   "statusBar.background": "#E8E6DF",
