@@ -37,6 +37,28 @@ const parseColor = (hex) => {
   return { channels, alpha };
 };
 
+const hue = (hex) => {
+  const [red, green, blue] = parseColor(hex).channels.map(
+    (channel) => channel / 255
+  );
+  const max = Math.max(red, green, blue);
+  const min = Math.min(red, green, blue);
+  const delta = max - min;
+  if (delta === 0) return 0;
+
+  let normalized;
+  if (max === red) normalized = ((green - blue) / delta) % 6;
+  else if (max === green) normalized = (blue - red) / delta + 2;
+  else normalized = (red - green) / delta + 4;
+
+  return (normalized * 60 + 360) % 360;
+};
+
+const hueDistance = (first, second) => {
+  const distance = Math.abs(first - second);
+  return Math.min(distance, 360 - distance);
+};
+
 const compositeOver = (top, bottom) => {
   const [topR, topG, topB] = parseColor(top).channels;
   const topAlpha = parseColor(top).alpha;
@@ -474,7 +496,14 @@ describe("Ivory terminal ANSI colors", () => {
     ansiCyan: [1, 2],
   };
   const terminalColor = (name) => ui[`terminal.${name}`];
-  const AA_EXEMPT_TERMINAL_ROLES = new Set(["ansiBrightYellow"]);
+  const HUE_ANCHORS = {
+    ansiRed: "error",
+    ansiGreen: "type",
+    ansiYellow: "attribute",
+    ansiBlue: "string",
+    ansiMagenta: "decorator",
+    ansiCyan: "constant",
+  };
 
   it("shares one background across the side bar, panel, terminal and output view", () => {
     for (const token of [
@@ -508,21 +537,45 @@ describe("Ivory terminal ANSI colors", () => {
   it.each(pairs)(
     "checks %s and %s contrast on the terminal background",
     (base, bright) => {
-      if (!AA_EXEMPT_TERMINAL_ROLES.has(base)) {
-        expect(
-          contrastRatio(terminalColor(base), background)
-        ).toBeGreaterThanOrEqual(4.5);
-      }
-      if (!AA_EXEMPT_TERMINAL_ROLES.has(bright)) {
-        expect(
-          contrastRatio(terminalColor(bright), background)
-        ).toBeGreaterThanOrEqual(4.5);
-      }
+      expect(
+        contrastRatio(terminalColor(base), background)
+      ).toBeGreaterThanOrEqual(4.5);
+      expect(
+        contrastRatio(terminalColor(bright), background)
+      ).toBeGreaterThanOrEqual(4.5);
     }
   );
 
-  it("uses pure yellow for ansiBrightYellow", () => {
-    expect(terminalColor("ansiBrightYellow")).toBe("#FFFF00");
+  it("keeps every chromatic ANSI role in its vivid AA contrast band", () => {
+    for (const [base, bright] of pairs.slice(1, 7)) {
+      const baseContrast = contrastRatio(terminalColor(base), background);
+      const brightContrast = contrastRatio(terminalColor(bright), background);
+
+      expect(baseContrast).toBeGreaterThanOrEqual(6.3);
+      expect(baseContrast).toBeLessThanOrEqual(7.0);
+      expect(brightContrast).toBeGreaterThanOrEqual(4.5);
+      expect(brightContrast).toBeLessThanOrEqual(5.0);
+    }
+  });
+
+  it("matches chromatic ANSI hues with the refreshed syntax palette", () => {
+    for (const [role, syntaxRole] of Object.entries(HUE_ANCHORS)) {
+      for (const ansiRole of [role, `ansiBright${role.slice(4)}`]) {
+        expect(
+          hueDistance(
+            hue(terminalColor(ansiRole)),
+            hue(syntaxIvory[syntaxRole])
+          )
+        ).toBeLessThanOrEqual(1);
+      }
+    }
+  });
+
+  it("keeps ansiBrightYellow readable instead of pure #FFFF00", () => {
+    expect(terminalColor("ansiBrightYellow")).not.toBe("#FFFF00");
+    expect(
+      contrastRatio(terminalColor("ansiBrightYellow"), background)
+    ).toBeGreaterThanOrEqual(4.5);
   });
 
   it("makes every bright ANSI color lighter than its base", () => {
