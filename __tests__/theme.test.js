@@ -357,7 +357,7 @@ describe("Ivory UI color contrast", () => {
     }
   });
 
-  it("keeps separator borders visible against light surfaces", () => {
+  it("keeps warm translucent separator borders visible against light surfaces", () => {
     const separatorTokens = [
       "surface.border",
       "editor.border",
@@ -394,7 +394,8 @@ describe("Ivory UI color contrast", () => {
     ];
 
     for (const token of separatorTokens) {
-      expect(ui[token]).toBe("#000000");
+      expect(ui[token]).toBe("#765522BF");
+      expect(parseColor(ui[token]).alpha).toBeCloseTo(0.75);
       for (const surface of ["#FAFAF8", "#F7F6F2", "#F0EFEA", "#E8E6DF"]) {
         expect(uiContrast(ui[token], surface)).toBeGreaterThanOrEqual(3);
       }
