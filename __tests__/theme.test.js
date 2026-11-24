@@ -95,16 +95,76 @@ describe("createTheme", () => {
   it("maps syntax roles to tokenColors foreground", () => {
     const theme = createTestTheme();
 
-    expect(ruleFor(theme, "comment").settings.foreground).toBe("#9CA3AF");
-    expect(ruleFor(theme, "keyword").settings.foreground).toBe("#9D174D");
+    expect(ruleFor(theme, "comment").settings.foreground).toBe(
+      syntaxIvory.comment
+    );
+    expect(ruleFor(theme, "keyword").settings.foreground).toBe(
+      syntaxIvory.keyword
+    );
+  });
+
+  it("emphasizes keyword, function, type and decorator scopes", () => {
+    const theme = createTestTheme();
+
+    for (const scope of [
+      "keyword",
+      "entity.name.function",
+      "entity.name.type",
+      "entity.name.class",
+      "entity.other.decorator",
+      "variable.function",
+      "variable.language",
+    ]) {
+      expect(ruleFor(theme, scope).settings.fontStyle).toBe("bold");
+    }
+
+    for (const scope of [
+      "markup.underline.link",
+      "markup.underline.link.url",
+    ]) {
+      expect(ruleFor(theme, scope).settings.fontStyle).toBe("underline");
+    }
+
+    expect(ruleFor(theme, "comment").settings.fontStyle).toBe("italic");
+    expect(ruleFor(theme, "invalid").settings.fontStyle).toBe("underline");
+    expect(ruleFor(theme, "markup.heading").settings.fontStyle).toBe("bold");
   });
 
   it("includes semantic token colors for all major roles", () => {
     const theme = createTestTheme();
 
-    expect(theme.semanticTokenColors.class).toBe("#6D28D9");
-    expect(theme.semanticTokenColors.function).toBe("#7C3AED");
-    expect(theme.semanticTokenColors.variable).toBe("#3730A3");
+    expect(theme.semanticTokenColors.class).toEqual({
+      foreground: syntaxIvory.class,
+      bold: true,
+    });
+    expect(theme.semanticTokenColors.function).toEqual({
+      foreground: syntaxIvory.function,
+      bold: true,
+    });
+    expect(theme.semanticTokenColors.variable).toBe(syntaxIvory.variable);
+  });
+
+  it("keeps semantic emphasis consistent with TextMate rules", () => {
+    const theme = createTestTheme();
+
+    for (const type of [
+      "class",
+      "enum",
+      "interface",
+      "type",
+      "typeParameter",
+      "struct",
+      "function",
+      "method",
+      "event",
+      "macro",
+      "decorator",
+      "label",
+      "keyword",
+      "modifier",
+    ]) {
+      expect(theme.semanticTokenColors[type].bold).toBe(true);
+    }
   });
 
   it("separates numeric and language constants", () => {
@@ -185,8 +245,14 @@ describe("createTheme", () => {
     for (const type of requiredTypes) {
       expect(theme.semanticTokenColors[type]).toBeDefined();
     }
-    expect(theme.semanticTokenColors.keyword).toBe(syntaxIvory.keyword);
-    expect(theme.semanticTokenColors.modifier).toBe(syntaxIvory.keyword);
+    expect(theme.semanticTokenColors.keyword).toEqual({
+      foreground: syntaxIvory.keyword,
+      bold: true,
+    });
+    expect(theme.semanticTokenColors.modifier).toEqual({
+      foreground: syntaxIvory.keyword,
+      bold: true,
+    });
     expect(theme.semanticTokenColors.string).toBe(syntaxIvory.string);
     expect(theme.semanticTokenColors.number).toBe(syntaxIvory.number);
     expect(theme.semanticTokenColors.operator).toBe(syntaxIvory.operator);
@@ -211,6 +277,15 @@ describe("createTheme", () => {
       );
 
     expect(failures).toEqual([]);
+  });
+
+  it("keeps comments muted but readable on editor and peek backgrounds", () => {
+    for (const background of [EDITOR_BACKGROUND, PEEK_BACKGROUND]) {
+      const ratio = contrastRatio(syntaxIvory.comment, background);
+
+      expect(ratio).toBeGreaterThan(3);
+      expect(ratio).toBeLessThan(4.5);
+    }
   });
 
   it("uses a distinct color for every syntax role", () => {
