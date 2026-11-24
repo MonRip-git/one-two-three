@@ -282,6 +282,59 @@ describe("Ivory UI color contrast", () => {
     }
   });
 
+  it("keeps separator borders visible against light surfaces", () => {
+    const separatorTokens = [
+      "surface.border",
+      "editor.border",
+      "modernPanel.border",
+      "modernActivityBar.border",
+      "titleBar.border",
+      "activityBar.border",
+      "sideBar.border",
+      "sideBarSectionHeader.border",
+      "sideBarActivityBarTop.border",
+      "sideBarTitle.border",
+      "profiles.sashBorder",
+      "editorGroup.border",
+      "editorGroupHeader.tabsBorder",
+      "editorGroupHeader.border",
+      "tab.border",
+      "tab.lastPinnedBorder",
+      "sideBySideEditor.horizontalBorder",
+      "sideBySideEditor.verticalBorder",
+      "diffEditor.border",
+      "multiDiffEditor.border",
+      "panel.border",
+      "panelTitle.border",
+      "panelSection.border",
+      "panelSectionHeader.border",
+      "statusBar.border",
+      "statusBar.noFolderBorder",
+      "terminal.border",
+      "editorStickyScroll.border",
+      "panelStickyScroll.border",
+      "terminalStickyScroll.border",
+      "settings.sashBorder",
+      "simpleFindWidget.sashBorder",
+    ];
+
+    for (const token of separatorTokens) {
+      expect(ui[token]).toBe("#000000");
+      for (const surface of ["#FAFAF8", "#F7F6F2", "#F0EFEA", "#E8E6DF"]) {
+        expect(uiContrast(ui[token], surface)).toBeGreaterThanOrEqual(3);
+      }
+    }
+  });
+
+  it("keeps modern UI shell backgrounds blended with the editor", () => {
+    for (const token of [
+      "modernUI.shellBackground",
+      "modernUI.inactiveShellBackground",
+    ]) {
+      expect(ui[token]).toBe("#FAFAF8");
+    }
+  });
+
   it("keeps selected-option borders visible against the accent fill", () => {
     const pairs = [
       ["checkbox.selectBorder", "checkbox.selectBackground"],
